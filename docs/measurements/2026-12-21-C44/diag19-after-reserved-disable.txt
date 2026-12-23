@@ -1,0 +1,25 @@
+usedMB=9318.7 freeMB=31523.3
+== ReserveManager ==
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager
+    BaseHardReserveSize    REG_QWORD    0x140000000
+    BaseSoftReserveSize    REG_QWORD    0x60000000
+    MinDiskSize    REG_QWORD    0x500000000
+    HardReserveAdjustment    REG_QWORD    0x2c0df000
+    DisableDeletes    REG_DWORD    0x1
+    ShippedWithReserves    REG_DWORD    0x1
+    SoftParentingValidated    REG_DWORD    0x1
+    PassedPolicy    REG_DWORD    0x0
+    TiAttemptedInitialization    REG_DWORD    0x1
+    MiscPolicyInfo    REG_DWORD    0x2
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager\OneSettings
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager\PendingAdjustments
+
+
+== services ==
+DoSvc=Running/Automatic, TrustedInstaller=Stopped/Manual, UsoSvc=Stopped/Disabled, WaaSMedicSvc=Stopped/Disabled, Windhawk=Running/Automatic, wuauserv=Running/Manual
+windhawk:2376:10.8, windhawk:2792:9.3
+procCount=85 runningServices=56
+usedRAM_MB=1257.9 uptimeSec=463
+now=2026-12-22T12:40:28.7009302+03:00

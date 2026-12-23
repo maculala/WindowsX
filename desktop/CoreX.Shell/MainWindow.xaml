@@ -1,0 +1,15 @@
+<Window
+    x:Class="CoreX.Shell.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+    <Grid>
+        <TextBlock
+            Text="Core X"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            FontSize="28" />
+    </Grid>
+</Window>

@@ -1,0 +1,29 @@
+{
+  "id": "windows-update",
+  "name": "Windows Update",
+  "version": "1.0.0",
+  "category": "System Services",
+  "description": "Servicing and update infrastructure.",
+  "protected": true,
+  "dependsOn": [
+    "networking",
+    "win32"
+  ],
+  "securityImpact": "protected",
+  "removal": {},
+  "restore": "Original install media or a known-good VM snapshot.",
+  "services": [
+    "wuauserv",
+    "BITS",
+    "UsoSvc"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "sizeMB": null,
+  "removable": false
+}

@@ -1,0 +1,67 @@
+== now ==
+2026-12-22T02:47:17.2530154+03:00
+== fsutil ==
+Total free bytes                : 25,413,668,864 (23.7 GB)
+Total bytes                     : 42,825,936,896 (39.9 GB)
+Total quota free bytes          : 25,413,668,864 (23.7 GB)
+Unavailable pool bytes          :              0 ( 0.0 KB)
+Quota unavailable pool bytes    :              0 ( 0.0 KB)
+Used bytes                      :  9,789,108,224 ( 9.1 GB)
+Total Reserved bytes            :  7,623,159,808 ( 7.1 GB)
+Volume storage reserved bytes   :  7,566,516,224 ( 7.0 GB)
+Available committed bytes       :              0 ( 0.0 KB)
+Pool available bytes            :              0 ( 0.0 KB)
+
+== vssadmin shadows ==
+vssadmin 1.1 - Volume Shadow Copy Service administrative command-line tool
+(C) Copyright 2001-2013 Microsoft Corp.
+
+No items found that satisfy the query.
+
+== vssadmin shadowstorage ==
+vssadmin 1.1 - Volume Shadow Copy Service administrative command-line tool
+(C) Copyright 2001-2013 Microsoft Corp.
+
+No items found that satisfy the query.
+
+== shadow copies cim ==
+
+== top-level root on-disk ==
+C:\$Recycle.Bin = 0 MB (1 files) attrs=Hidden, System, Directory
+C:\Documents and Settings = 0 MB (0 files) attrs=Hidden, System, Directory, ReparsePoint, NotContentIndexed
+C:\PerfLogs = 0 MB (0 files) attrs=Directory
+C:\Program Files = 902.8 MB (9494 files) attrs=ReadOnly, Directory
+C:\Program Files (x86) = 2184.6 MB (1488 files) attrs=ReadOnly, Directory
+C:\ProgramData = 369.2 MB (481 files) attrs=Hidden, Directory, NotContentIndexed
+C:\Recovery = 0 MB (1 files) attrs=Hidden, Directory
+C:\System Volume Information = 0 MB (0 files) attrs=Hidden, System, Directory
+C:\Users = 81.8 MB (432 files) attrs=ReadOnly, Directory
+C:\Windows = 9025 MB (96009 files) attrs=Directory
+== big files anywhere (on-disk > 100MB, admin scan) ==
+C:\swapfile.sys disk=4096MB log=256MB 22.12.2026 01:57
+C:\Windows\System32\Recovery\Winre.wim disk=508.1MB log=508.1MB 06.09.2024 06:53
+C:\Program Files (x86)\Microsoft\EdgeCore\122.0.2365.106\msedge.dll disk=251.4MB log=251.4MB 21.03.2024 10:19
+C:\Program Files (x86)\Microsoft\Edge\Application\122.0.2365.106\msedge.dll disk=251.4MB log=251.4MB 21.03.2024 10:19
+C:\Program Files (x86)\Microsoft\EdgeWebView\Application\122.0.2365.106\msedge.dll disk=251.4MB log=251.4MB 21.03.2024 10:19
+C:\Windows\System32\Microsoft-Edge-WebView\msedge.dll disk=142.9MB log=251.4MB 21.03.2024 10:19
+C:\Windows\WinSxS\amd64_microsoft-edge-webview_31bf3856ad364e35_10.0.26100.1_none_8fe1c356f34a19ca\msedge.dll disk=142.9MB log=251.4MB 21.03.2024 10:19
+C:\Program Files\Windhawk\UI\VSCodium.exe disk=124.3MB log=124.3MB 22.12.2026 04:42
+C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache\3238cee5-59af-4ed9-b622-2c5b24eb0596\content.bin disk=110MB log=509MB 22.12.2026 02:14
+C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache\2f0fca4b-2f3e-446e-bbde-a6c03380649a\content.bin disk=21MB log=274MB 22.12.2026 04:38
+C:\Users\corex\AppData\Local\Temp\DO9CAE.tmp disk=20MB log=274MB 22.12.2026 04:38
+C:\pagefile.sys disk=0MB log=1024MB 22.12.2026 01:57
+== disk ==
+usedMB=16605.6 freeMB=24236.4
+== cbs/logs sizes ==
+C:\Windows\Logs\CBS = 10.7 MB
+C:\Windows\Logs = 15 MB
+C:\Windows\CBS = 0 MB
+C:\Windows\ServiceProfiles = 826.5 MB
+C:\Windows\System32\config = 148.7 MB
+C:\Windows\SoftwareDistribution = 50.4 MB
+C:\Windows\SystemTemp = 0.2 MB
+C:\Windows\Temp = 0 MB
+C:\Windows\Minidump = 0 MB
+C:\Windows\LiveKernelReports = 0 MB
+C:\ProgramData\Microsoft\Windows\WER = 0 MB
+C:\Users\corex\AppData\Local\Temp = 274 MB

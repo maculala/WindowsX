@@ -1,0 +1,26 @@
+{
+  "id": "windows-installer",
+  "name": "Windows Installer (MSI)",
+  "version": "1.0.0",
+  "category": "Core Components",
+  "description": "MSI engine; removing it breaks installation of most Win32 software.",
+  "protected": true,
+  "dependsOn": [
+    "win32"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Core OS component.",
+  "services": [
+    "msiserver"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

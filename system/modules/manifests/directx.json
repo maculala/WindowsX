@@ -1,0 +1,25 @@
+{
+  "id": "directx",
+  "name": "DirectX runtime",
+  "version": "1.0.0",
+  "category": "Gaming Components",
+  "description": "D3D/DXGI user-mode runtime. Required by games and by the desktop compositor.",
+  "protected": true,
+  "dependsOn": [
+    "win32",
+    "drivers"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Part of the base image; never removed by Core X.",
+  "services": [],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

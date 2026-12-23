@@ -1,0 +1,42 @@
+== task paths test ==
+\Microsoft\Windows\UpdateOrchestrator\* -> 
+\Microsoft\Windows\UpdateOrchestrator\ -> 
+\Microsoft\Windows\WaaSMedic\* -> 
+\Microsoft\Windows\WaaSMedic\ -> 
+\Microsoft\Windows\WindowsUpdate\* -> Scheduled Start:Disabled
+== task files ==
+UpdateOrchestrator\Report policies
+UpdateOrchestrator\Schedule Scan Static Task
+UpdateOrchestrator\Start Oobe Expedite Work
+UpdateOrchestrator\StartOobeAppsScanAfterUpdate
+UpdateOrchestrator\StartOobeAppsScan_LicenseAccepted
+UpdateOrchestrator\StartOobeAppsScan_OobeAppReady
+UpdateOrchestrator\USO_UxBroker
+UpdateOrchestrator\UUS Failover Task
+WaaSMedic\PerformRemediation
+WindowsUpdate\Refresh Group Policy Cache
+WindowsUpdate\Scheduled Start
+== WU client events ==
+02:53:15 41 An update was downloaded.
+02:50:55 26 Windows Update successfully found 1 updates.
+02:50:44 26 Windows Update successfully found 0 updates.
+02:41:49 41 An update was downloaded.
+02:41:49 26 Windows Update successfully found 1 updates.
+02:41:36 41 An update was downloaded.
+02:41:14 26 Windows Update successfully found 1 updates.
+02:36:24 26 Windows Update successfully found 0 updates.
+02:36:03 26 Windows Update successfully found 0 updates.
+02:35:31 41 An update was downloaded.
+02:35:31 26 Windows Update successfully found 0 updates.
+02:35:27 26 Windows Update successfully found 1 updates.
+== hotfix ==
+KB5050575 12/21/2026 00:00:00
+KB5043113 09/06/2024 00:00:00
+KB5043080 09/06/2024 00:00:00
+KB5042098 09/06/2024 00:00:00
+== recent WU install log ==
+
+== current ==
+procCount=88 usedRAM_MB=2195.6 diskUsedMB=10253.2
+
+DoSvc=Running/Automatic, TrustedInstaller=Running/Manual, UsoSvc=Stopped/Disabled, WaaSMedicSvc=Stopped/Disabled, wuauserv=Running/Manual

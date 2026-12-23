@@ -1,0 +1,27 @@
+{
+  "id": "game-input",
+  "name": "Game Input",
+  "version": "1.0.0",
+  "category": "Gaming Components",
+  "description": "Game controllers and input drivers.",
+  "protected": true,
+  "dependsOn": [
+    "drivers",
+    "win32"
+  ],
+  "securityImpact": "protected",
+  "removal": {},
+  "restore": "Original install media or a known-good VM snapshot.",
+  "services": [
+    "GameInputSvc"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "sizeMB": null,
+  "removable": false
+}

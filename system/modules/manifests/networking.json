@@ -1,0 +1,28 @@
+{
+  "id": "networking",
+  "name": "System networking",
+  "version": "1.0.0",
+  "category": "Networking Components",
+  "description": "TCP/IP, DNS, DHCP, firewall integration. Required for updates and gaming.",
+  "protected": true,
+  "dependsOn": [
+    "drivers"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Core OS component.",
+  "services": [
+    "Dhcp",
+    "Dnscache",
+    "NlaSvc"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

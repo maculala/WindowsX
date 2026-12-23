@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Core X · Выбор оформления</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#eee;font:15px "Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:15px 3vw}header,.row,.foot,nav,.top,.group,.bottom,.title,.tools,.search,.line,.icons,.listrow{display:flex;align-items:center}header,.bottom,.foot,.top,.title{justify-content:space-between}h1{font-size:23px;font-weight:550;margin:0}header{margin-bottom:12px}button{background:#242730;font:inherit;color:#c5c6cf;border:1px solid transparent;padding:8px 14px;cursor:pointer;border-radius:6px;transition:background .16s}button:hover{background:#343949}button.on{color:#fff;border-color:#95b7e5;background:#2c3949}button:focus-visible{outline:2px solid #d5faff}.row{gap:9px;flex-wrap:wrap;margin:8px 0}.row>strong{font-weight:500;min-width:195px}.stage{container-type:inline-size;position:relative;overflow:hidden;aspect-ratio:16/9;width:100%;isolation:isolate;--tint:#e1e9e9;--edge:#ffffff26;--panel:#10171bc4;color:#edf2f2;font-family:'Segoe UI',sans-serif}.stage *{user-select:none}.desk{position:absolute;inset:0;font-size:1.13cqw}.desk:before{content:'';position:absolute;inset:-1px;z-index:-1;background:center/cover url(../../shell/desktop/dawn.jpg);filter:grayscale(.85) brightness(.77)}.b .desk:before{filter:brightness(.62) saturate(.72)}.c .desk:before{background-image:url(../../shell/desktop/summit.jpg);filter:saturate(.58) brightness(.86)}.b{--tint:#a0d4c2;--panel:#13171af7;--edge:#bed5df35}.c{--tint:#d7dcff;--panel:#14191cbd}.glass{background:var(--panel);border:1px solid var(--edge);backdrop-filter:blur(19px);box-shadow:0 12px 38px #0003}.group,.icons,.tools,.navitem,.line{gap:.95cqw}.top{margin:1.55cqw 2cqw}.group{height:2.9cqw;padding:0 1.4cqw;border-radius:3cqw;font-size:1cqw}.dot{display:block;width:.48cqw;height:.48cqw;border-radius:1cqw;background:#a0a9aa}.dot:first-child{background:white;width:1.35cqw}.ico{display:inline-flex;font:1.4cqw 'Segoe MDL2 Assets';line-height:1;align-items:center;justify-content:center;flex:none}.logo{width:1.8cqw;height:1.8cqw}.bottom{position:absolute;bottom:0;left:0;right:0;height:4cqw;padding:0 1.6cqw;font-size:1cqw}.bottom .icons{gap:1.8cqw}.bottom .ico{font-size:1.55cqw}.bottom .group{padding:0}.bottom .icons:has(svg){position:absolute;left:50%;transform:translateX(-50%)}.a .bottom{bottom:1.25cqw;left:50%;right:auto;transform:translateX(-50%);width:29cqw;border-radius:1cqw}.a .bottom .group,.a .bottom>span,.b .top,.c .top,.a .files,.c .terminal,.a .title,.b .launcher,.a .launcher,.b .audio,.c .audio{display:none}.a .bottom .icons{gap:2.15cqw}.window,.audio{position:absolute;border-radius:.72cqw;overflow:hidden}.terminal{left:5cqw;top:10cqw;width:26.3cqw;font:1.14cqw/1.76 Consolas,monospace}.term{padding:2cqw 2.2cqw 2.25cqw}.term em{color:var(--tint);font-style:normal}.term .key{display:inline-block;width:7.7cqw;color:#aab2b8}.prompt{margin-bottom:1cqw}.swatches{display:flex;margin-top:1.4cqw}.swatches i{width:1.7cqw;height:1cqw}.audio{right:4.7cqw;top:31cqw;width:23cqw;padding:1.6cqw 1.9cqw}.meter{height:4cqw;display:flex;align-items:end;gap:.32cqw;margin-top:1.3cqw}.meter i{flex:1;background:#e6eeed}.title{height:3.75cqw;padding:0 1.4cqw;font-weight:500;border-bottom:1px solid #ffffff0f}.title .ico{font-size:1cqw}.files{left:3cqw;top:6cqw;width:54cqw;height:39cqw}.b .files{border-color:#96cbb1b0}.b .terminal{top:6cqw;left:58.3cqw;width:38.7cqw;height:39cqw}.b .term{font-size:1.24cqw;line-height:2}.b .window{border-radius:.45cqw}.tools{height:4cqw;padding:0 1.4cqw;background:#ffffff06}.tools .ico{font-size:1.15cqw}.crumbs{margin-left:1cqw;letter-spacing:.01em}.split{display:grid;grid-template-columns:15.5cqw 1fr;height:100%}.side{background:#fff04a00;border-right:1px solid #ffffff14;padding:1.2cqw .8cqw}.navitem{padding:0 .9cqw;height:2.98cqw;display:flex;align-items:center}.navitem:first-child{background:#e2fff815;color:var(--tint);border-radius:.28cqw}.listing{padding:1cqw 1.45cqw}.listrow{height:3.45cqw;border-bottom:1px solid #ffffff0d;gap:1cqw}.listrow .ico{color:var(--tint)}.listrow small{margin-left:auto;color:#a5adb4}.caption{font-size:.94cqw;color:#abb4b5;height:2.35cqw}.c .files{left:8cqw;top:5.6cqw;width:64cqw;height:38cqw;opacity:.82}.launcher{position:absolute;left:32cqw;top:17cqw;width:47cqw;border-radius:.86cqw;background:#14181ce8;backdrop-filter:blur(24px);box-shadow:0 1cqw 5cqw #0009}.search{height:5.1cqw;padding:0 2cqw;gap:1.35cqw;font-size:1.6cqw;border-bottom:1px solid #ffffff18}.results{padding:.75cqw}.results .navitem{height:3.5cqw}.results small{margin-left:auto;opacity:.72}.c .bottom{margin:.8cqw;bottom:0;border-radius:.45cqw}.b .bottom{background:#13171bf7}.b .bottom .logo{color:var(--tint)}.foot{padding:9px 0 15px;gap:20px;color:#acb2be;font-size:14px}.foot a{color:#bccdea}#answer{color:#c4d6ef;font-size:16px}.cap{margin:25px 0 12px;font-size:14px;color:#9da4b1}.links a{color:#bad0e9;margin-right:20px}body.render main{max-width:none;padding:0}body.render main>*:not(.stage){display:none} @media(max-width:800px){header{flex-wrap:wrap;gap:15px}main{padding:14px}.row>strong{width:100%}.row{gap:5px}button{padding:7px 10px;font-size:13px}.foot{flex-wrap:wrap}}
+</style>
+<main><header><h1>Core X &nbsp; / &nbsp; Какой рабочий стол ближе?</h1><button id="replay">Повторить движение &nbsp; ↻</button></header>
+<div id="screen" class="stage a"><div class="desk">
+<div class="top"><div class="group glass" id="music"></div><div class="group glass"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="group glass" id="time"></div></div>
+<div class="window glass files"><div class="title">Файлы <span class="icons close"></span></div><div class="tools" id="path"></div><div class="split"><div class="side" id="nav"></div><div id="rows" class="listing"><div class="listrow caption">Имя<small>Изменено</small></div></div></div></div>
+<div class="window glass terminal"><div class="title">Terminal &nbsp; / &nbsp; ~ <span class="icons close"></span></div><div class="term"><div class="prompt"><em>alex@corex</em> &nbsp; ~ &nbsp; fastfetch</div><div id="data"></div><div class="swatches"></div></div></div>
+<div class="audio glass"><div class="title2">Nils Frahm &nbsp; / &nbsp; Says</div><div class="meter"></div></div>
+<div class="window glass launcher"><div class="search" id="find"></div><div class="results" id="results"></div></div>
+<div class="bottom glass"><span class="line" id="left"></span><div class="icons" id="pins"></div><div class="group" id="tray"></div></div></div></div>
+<div class="foot"><span>Эскиз оформления. Показания и имена файлов условные.</span><span id="answer"></span></div>
+<div class="row" data-name="Стиль"><strong>1. Рабочий стол</strong><button>А · Монохром</button><button>Б · Тайлинг</button><button>В · Стекло</button></div>
+<div class="row" data-name="Движение"><strong>2. Открытие окон</strong><button>1 · Быстрое</button><button>2 · Плавное</button><button>3 · Пружина</button></div>
+<div class="row" data-name="Панель"><strong>3. Панель</strong><button>По низу</button><button>Островки сверху и док</button><button>Плавающая снизу</button></div>
+<div class="row" data-name="Окна"><strong>4. Раскладка</strong><button>Свободно</button><button>Автоматически</button><button>По клавише</button></div>
+<div class="foot"><span>Выбери вариант в каждой строке и отправь ответ в чат. Форма ничего не отправляет.</span><button id="copy">Скопировать ответ</button></div>
+<div class="cap">Настоящие рабочие столы Linux для сравнения</div>
+<div class="links"><a target="_blank" rel="noreferrer" href="https://ml4w.com/os/screen-2171.jpg">ML4W Hyprland</a><a target="_blank" rel="noreferrer" href="https://kde.org/content/plasma-desktop/plasma-launcher.png">KDE Plasma</a><a target="_blank" rel="noreferrer" href="https://raw.githubusercontent.com/prasanthrangan/hyprdots/main/Source/assets/rofi_style_sel.png">HyDE / Rofi</a></div>
+</main><script>
+const el=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],i=code=>'<span class="ico">&#x'+code+';</span>',icons=s=>s.split(' ').map(i).join('');
+el('#music').innerHTML=icons('E8D6 E892 E769 E893');el('#time').innerHTML=i('E767')+'21:08'+i('E7E8');
+el('#pins').innerHTML='<svg class="logo" viewBox="0 0 28 28"><path d="M4 3L22 25M4 25L10 17M18 11L24 3" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>'+icons('E721 E737 E838 E756 E713 E9D9');
+el('#left').innerHTML='<b>01</b> &nbsp; 02 &nbsp; 03 &nbsp; 04'; el('#tray').innerHTML=icons('E701 E767 E83F')+'21:08';
+all('.close').forEach(e=>e.innerHTML=icons('E921 E922 E8BB'));
+el('#path').innerHTML=icons('E72B E72A E74A')+'<span class="crumbs">Домашняя папка &nbsp; / &nbsp; alex</span>';
+const paths=['Домашняя','Загрузки','Документы','Изображения','Музыка','Сеть','Корзина'];
+el('#nav').innerHTML=paths.map((v,n)=>'<div class="navitem">'+i(['E80F','E896','E8A5','EB9F','E8D6','E839','E74D'][n])+v+'</div>').join('');
+el('#rows').innerHTML+=['Загрузки','Документы','Изображения','Музыка','Проекты','Рабочий стол','Заметки.txt'].map((v,n)=>'<div class="listrow">'+i(n==6?'E8A5':'E838')+v+'<small>'+['21:04','20:14','19:45','Вчера','Вчера','16 дек','14 дек'][n]+'</small></div>').join('');
+el('#data').innerHTML=[['os','Core X'],['kernel','NT x64'],['shell','corex'],['wm','tiling'],['uptime','2h 17m'],['terminal','pwsh'],['display','2560 × 1440'],['theme','graphite']].map(([k,v])=>'<div><span class="key">'+k+'</span>'+v+'</div>').join('');
+el('.swatches').innerHTML=['#868991','#b4c6bf','#dfdad1','#bcbdba','#f3f4f4'].map(x=>'<i style="background:'+x+'"></i>').join('');
+el('.meter').innerHTML=Array.from({length:31},(_,n)=>'<i style="height:'+(8+Math.pow(Math.cos(n*1.41),2)*(40+40*Math.sin(n*.44)))+'%"></i>').join('');
+el('#find').innerHTML=i('E721')+'терм<span style="color:#aec8d7">│</span>';el('#results').innerHTML=['Терминал','Параметры терминала','Открыть в текущей папке'].map((v,n)=>'<div class="navitem">'+i(['E756','E713','E838'][n])+v+'<small>'+['Enter','Ctrl + ,','Shift + Enter'][n]+'</small></div>').join('');
+const params=new URLSearchParams(location.search),stage=el('.stage');
+if(params.has('render'))document.body.classList.add('render');
+let values=[Number(params.get('render'))||0,1,1,2],animations=[];
+function play(){
+  animations.forEach(a=>a.cancel());animations=[];
+  const id=values[1],duration=[165,280,415][id];
+  const windows=all('.window,.audio').filter(node=>node.getBoundingClientRect().width);
+  windows.forEach((node,n)=>{
+   let frames=id===0?[{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}]:id===1?[{opacity:0,transform:'translateY(32px) scale(.96)'},{opacity:1,transform:'none'}]:[{opacity:0,transform:'translateY(38px) scale(.91)'},{opacity:1,transform:'translateY(-3px) scale(1.014)',offset:.7},{opacity:1,transform:'none'}];
+   animations.push(node.animate(frames,{duration,easing:id===2?'ease-out':'cubic-bezier(.16,.76,.22,1)',delay:n*55,fill:'backwards'}));
+  });
+}
+function refresh(k=-1){
+  stage.className='stage '+'abc'[values[0]];
+  if(k===0||k===-1)values[2]=[1,0,2][values[0]];
+  el('.top').style.display=values[2]===1?'flex':'none';
+  const base=el('.bottom');base.style.cssText='';
+  if(values[2]!==1){base.style.cssText='transform:none;width:auto;left:0;right:0;bottom:0;'+(values[2]===0?'margin:0;border-radius:0':'margin:.8cqw;border-radius:.65cqw')}
+  else base.style.cssText='left:50%;right:auto;transform:translateX(-50%);bottom:1.25cqw;width:29cqw;border-radius:1cqw;margin:0';
+  el('#left').style.display=el('#tray').style.display=values[2]===1?'none':'flex';
+  all('.row').forEach((row,n)=>[...row.querySelectorAll('button')].forEach((btn,j)=>{btn.classList.toggle('on',values[n]===j);btn.onclick=()=>{values[n]=j;refresh(n);if(n<2)play()}}));
+  el('#answer').textContent=all('.row').map((row,n)=>row.dataset.name+' — '+row.querySelectorAll('button')[values[n]].textContent).join('  ·  ');
+}
+el('#replay').onclick=play;el('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('#answer').textContent);el('#copy').textContent='Скопировано'}catch{let r=document.createRange();r.selectNodeContents(el('#answer'));getSelection().removeAllRanges();getSelection().addRange(r)}};
+refresh();
+if(!params.has('render'))setTimeout(play,250);
+</script></html>

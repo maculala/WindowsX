@@ -1,0 +1,24 @@
+{
+  "id": "netfx",
+  "name": ".NET Framework 4.x",
+  "version": "1.0.0",
+  "category": "Core Components",
+  "description": "Managed runtime used by many Windows components and applications.",
+  "protected": true,
+  "dependsOn": [
+    "win32"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Enabled via DISM /Enable-Feature NetFx3 or Windows Update.",
+  "services": [],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

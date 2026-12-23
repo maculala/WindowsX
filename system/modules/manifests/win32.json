@@ -1,0 +1,24 @@
+{
+  "id": "win32",
+  "name": "Win32 and Win64",
+  "version": "1.0.0",
+  "category": "Core Components",
+  "description": "User-mode Windows compatibility subsystem.",
+  "protected": true,
+  "dependsOn": [
+    "nt-kernel"
+  ],
+  "securityImpact": "protected",
+  "removal": {},
+  "restore": "Original install media or a known-good VM snapshot.",
+  "services": [],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "sizeMB": null,
+  "removable": false
+}

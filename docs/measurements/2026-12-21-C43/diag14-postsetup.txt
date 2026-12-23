@@ -1,0 +1,204 @@
+== now ==
+2026-12-22T04:15:50.4296700+03:00
+== postsetup.log ==
+[Tue 12/22/2026  3:57:27.75] postsetup start 
+[22.12.2026  3:58:23.50] desktop-ready 
+The operation completed successfully.
+The operation completed successfully.
+[22.12.2026  3:58:23.51] wu-block 
+WARNING: Task may not run because /ST is earlier than current time.
+SUCCESS: The scheduled task "CoreXWUBlock" has successfully been created.
+SUCCESS: Attempted to run the scheduled task "CoreXWUBlock".
+SUCCESS: The scheduled task "CoreXWUBlock" was successfully deleted.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[22.12.2026  3:58:40.31] winsxs 
+[22.12.2026  3:58:52.64] reserved 
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+The operation completed successfully.
+[22.12.2026  3:58:52.86] winre 
+REAGENTC.EXE: Operation Successful.
+    
+Could Not Find C:\Windows\System32\Recovery\WinRE.wim
+[22.12.2026  3:58:53.09] cleanup 
+Deleted file - C:\Windows\SoftwareDistribution\Download\d7a29e2f7f5cecd5bb60019f58965893\Windows11.0-KB5050575-x64.cab
+Deleted file - C:\Windows\SoftwareDistribution\Download\d7a29e2f7f5cecd5bb60019f58965893\cbshandler\state
+Deleted file - C:\Windows\Temp\msedge_installer.log
+Deleted file - C:\Windows\Temp\MsEdgeCrashpad\metadata
+Deleted file - C:\Windows\Temp\MsEdgeCrashpad\settings.dat
+Deleted file - C:\Windows\Temp\MsEdgeCrashpad\throttle_store.dat
+[22.12.2026  3:58:53.10] compact 
+Completed Compressing OS binaries.
+
+39864 files within 18587 directories were compressed.
+7,479,151,591 total bytes of data are stored in 4,191,664,582 bytes.
+The compression ratio is 1.8 to 1.
+[22.12.2026  4:01:36.23] poststrip 
+[22.12.2026  4:01:40.13] windhawk 
+[22.12.2026  4:02:26.53] done 
+[22.12.2026  4:02:26.54] cleanup 
+[22.12.2026  4:02:26.56] end 
+
+== wublock.log ==
+[Tue 12/22/2026  3:58:26.07] wublock start 
+== "\Microsoft\Windows\UpdateOrchestrator\Report policies" 
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\UpdateOrchestrator\Report policies" have been changed.
+== "\Microsoft\Windows\UpdateOrchestrator\Schedule Scan Static Task" 
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\UpdateOrchestrator\Schedule Scan Static Task" have been changed.
+== "\Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work" 
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\UpdateOrchestrator\Start Oobe Expedite Work" have been changed.
+== "\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScanAfterUpdate" 
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScanAfterUpdate" have been changed.
+== "\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_LicenseAccepted" 
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_LicenseAccepted" have been changed.
+== "\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_OobeAppReady" 
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\UpdateOrchestrator\StartOobeAppsScan_OobeAppReady" have been changed.
+== "\Microsoft\Windows\UpdateOrchestrator\USO_UxBroker" 
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\UpdateOrchestrator\USO_UxBroker" have been changed.
+== "\Microsoft\Windows\UpdateOrchestrator\UUS Failover Task" 
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\UpdateOrchestrator\UUS Failover Task" have been changed.
+== "\Microsoft\Windows\WaaSMedic\PerformRemediation" 
+INFO: Scheduled task "\Microsoft\Windows\WaaSMedic\PerformRemediation" has already been disabled.
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\WaaSMedic\PerformRemediation" have been changed.
+== "\Microsoft\Windows\WindowsUpdate\Scheduled Start" 
+INFO: Scheduled task "\Microsoft\Windows\WindowsUpdate\Scheduled Start" has already been disabled.
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\WindowsUpdate\Scheduled Start" have been changed.
+== "\Microsoft\Windows\WindowsUpdate\Refresh Group Policy Cache" 
+SUCCESS: The parameters of scheduled task "\Microsoft\Windows\WindowsUpdate\Refresh Group Policy Cache" have been changed.
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+
+SERVICE_NAME: WaaSMedicSvc 
+        TYPE               : 30  WIN32  
+        STATE              : 3  STOP_PENDING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x2
+        WAIT_HINT          : 0x7530
+
+SERVICE_NAME: DoSvc 
+        TYPE               : 10  WIN32_OWN_PROCESS  
+        STATE              : 3  STOP_PENDING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x1
+        WAIT_HINT          : 0xea60
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ChangeServiceConfig SUCCESS
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[Tue 12/22/2026  3:58:26.59] wublock done 
+
+== tasks non-ms ==
+\CreateExplorerShellUnelevatedTask [Running]
+\WindhawkRunUITask [Ready]
+== files ==
+
+Name                      Length LastWriteTime   
+----                      ------ -------------   
+cx-bench.exe              309248 20.12.2026 23:37
+summit.jpg                132746 21.12.2026 15:03
+glass.jpg                 132746 21.12.2026 15:03
+cx-init.exe               134656 22.12.2026 03:44
+cx-desktop.exe            326656 22.12.2026 03:44
+CoreXBar.exe              324608 22.12.2026 03:44
+minimal.flag                   3 22.12.2026 03:44
+provision.cmd               5057 22.12.2026 03:44
+recover.cmd                  663 22.12.2026 03:44
+theme.cmd                   4968 22.12.2026 03:44
+theme.ps1                   2668 22.12.2026 03:44
+shell-install.cmd           3727 22.12.2026 03:44
+shell-install.vbs             96 22.12.2026 03:44
+postsetup.cmd               3367 22.12.2026 03:44
+windhawk.cmd                1703 22.12.2026 03:44
+shellrestart.cmd             958 22.12.2026 03:44
+shellrestart.vbs              95 22.12.2026 03:44
+wublock.cmd                 1983 22.12.2026 03:44
+glass.cmd                    589 22.12.2026 03:44
+measure.cmd                  315 22.12.2026 03:44
+theme.done                     6 22.12.2026 03:57
+wublock.log                 3560 22.12.2026 03:58
+windows-strip.state.json     560 22.12.2026 04:01
+strip.log                   1720 22.12.2026 04:01
+postsetup.log               1854 22.12.2026 04:02
+shell.mode                     5 22.12.2026 11:49
+service-policy.log          6843 22.12.2026 11:56
+service-policy.state.json   8776 22.12.2026 11:56
+provision.log               1652 22.12.2026 11:56
+
+
+
+shell dir: Engine(dir), Mods(dir), start2.bin(4.2KB), taskband.reg(33KB), windhawk-x64-helper.exe(18.4KB), windhawk.exe(815.6KB), windhawk.ini(0.3KB), windhawk.reg(14.9KB)
+theme.done=True shell.ready=False
+start2.bin local: 3964 12/22/2026 04:02:36
+start2.bin shell: 4284 12/21/2026 14:57:12
+== services ==
+Windhawk: status=Running start=Auto regStart=2
+WSearch: status=Stopped start=Disabled regStart=4
+wlidsvc: status=Running start=Manual regStart=3
+UsoSvc: status=Stopped start=Disabled regStart=4
+WaaSMedicSvc: status=Stopped start=Disabled regStart=4
+wuauserv: status=Running start=Manual regStart=3
+BITS: status=Stopped start=Manual regStart=3
+DoSvc: status=Running start=Auto regStart=2
+DiagTrack: status=Stopped start=Disabled regStart=4
+SysMain: status=Stopped start=Disabled regStart=4
+InstallService: status=Running start=Manual regStart=3
+edgeupdate: status=Stopped start=Auto regStart=2
+== tasks query protected ==
+
+== WU state ==
+C:\Windows\SoftwareDistribution = 50.4 MB
+C:\Windows\SoftwareDistribution\Download = 9.4 MB
+C:\Windows\SoftwareDistribution\DataStore = 40.8 MB
+== processes ==
+
+Name                      Id  WSMB
+----                      --  ----
+SearchHost              8016   177
+TiWorker                3864 170.1
+explorer                2648 155.1
+StartMenuExperienceHost 5024 107.1
+powershell               808 106.7
+dwm                     1152  99.2
+svchost                 5216  71.6
+Registry                 124  62.6
+svchost                 3444  52.6
+RuntimeBroker           6836  43.4
+ctfmon                  1436  40.1
+ShellHost               5136    40
+svchost                 4788  38.1
+svchost                 3300  37.1
+svchost                 6180  34.8
+RuntimeBroker           6780  33.8
+
+
+
+procCount=96 runningServices=68 totalServices=261
+usedRAM_MB=3024.4 uptimeSec=1157
+diskUsedMB=11385.2
+windhawk proc: windhawk:3984:9.3, windhawk:5764:10.5
+explorer: 2648@04:02:33 SearchHost: 8016@04:02:34

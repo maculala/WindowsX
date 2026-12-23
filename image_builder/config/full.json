@@ -1,0 +1,30 @@
+{
+  "$schema": "core-x/profile.v1",
+  "id": "full",
+  "description": "All Windows components retained. Core X desktop widgets visible by default.",
+  "remove": [],
+  "keep": [
+    "directx",
+    "gaming-services",
+    "store",
+    "xbox",
+    "netfx",
+    "windows-installer",
+    "msix-core",
+    "defender",
+    "audio",
+    "networking",
+    "wmp-legacy",
+    "teams",
+    "cortana",
+    "mixed-reality",
+    "win32",
+    "drivers",
+    "nt-kernel",
+    "hal",
+    "firewall",
+    "windows-update",
+    "game-input",
+    "corex-desktop"
+  ]
+}

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core X — Обзор (дизайн-референс)</title>
+<style>
+  :root{
+    --canvas:#1B1B1F;
+    --bg:#131315; --panel:#1F1F23; --panel-2:#19191C; --sunken:#161619;
+    --border:rgba(255,255,255,.07); --border-2:rgba(255,255,255,.11);
+    --text:#F4F4F5; --text-2:#A6A6AE; --text-3:#77777F;
+    --ok:#4ADE80; --warn:#FBBF24; --danger:#F87171;
+    --r-md:12px; --r-lg:16px; --r-sm:8px;
+    --sans:"Inter","Segoe UI Variable","Segoe UI",sans-serif;
+    --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--canvas); color:var(--text); font-family:var(--sans);
+    display:flex; align-items:center; justify-content:center; padding:32px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .frame{
+    width:1180px; max-width:100%; height:740px; display:grid;
+    grid-template-columns:260px 1fr; gap:12px;
+    background:linear-gradient(180deg,#17171A,#141417);
+    border:1px solid var(--border); border-radius:var(--r-lg);
+    padding:12px; overflow:hidden;
+  }
+  /* ---------------- sidebar ---------------- */
+  .side{
+    background:var(--panel-2); border:1px solid var(--border); border-radius:var(--r-md);
+    display:flex; flex-direction:column; padding:14px 12px; gap:14px; min-height:0;
+  }
+  .brand{display:flex; align-items:center; justify-content:space-between; padding:2px 4px}
+  .brand .logo{display:flex; align-items:center; gap:9px; font-weight:600; letter-spacing:-.2px}
+  .mark{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 220deg,#fff,#9a9aa2 40%,#2b2b30 80%,#fff);
+        box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
+  .icon-btn{width:26px;height:26px;border-radius:8px;border:1px solid var(--border);
+    background:var(--sunken);color:var(--text-2);display:grid;place-items:center;font-size:12px}
+  .search{
+    display:flex;align-items:center;gap:8px;background:var(--sunken);
+    border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 10px;
+    color:var(--text-3);font-size:12px;
+  }
+  .search kbd{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--text-3);
+    border:1px solid var(--border);border-radius:5px;padding:1px 5px}
+  .group-label{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--text-3);padding:8px 8px 6px}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-sm);
+    color:var(--text-2);text-decoration:none;font-size:13px;border:1px solid transparent}
+  .nav a:hover{background:var(--panel);color:var(--text)}
+  .nav a.active{background:var(--panel);border-color:var(--border);color:var(--text)}
+  .nav .dot{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.10)}
+  .nav a.active .dot{background:rgba(255,255,255,.22)}
+  .promo{
+    margin-top:auto;background:linear-gradient(180deg,#1D1D21,#17171A);
+    border:1px solid var(--border);border-radius:var(--r-md);padding:12px;
+  }
+  .promo h4{margin:0 0 8px;font-size:11px;color:var(--text-2);font-weight:500}
+  .promo ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .promo li{font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+  .promo li::before{content:"";width:3px;height:3px;border-radius:50%;background:#5E5E66}
+  .foot{display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--border)}
+  .foot a{font-size:11px;color:var(--text-3);text-decoration:none;display:flex;gap:8px;align-items:center}
+  .foot a:hover{color:var(--text-2)}
+  /* ---------------- main ---------------- */
+  .main{min-width:0;display:flex;flex-direction:column;gap:12px;overflow:auto;padding-right:4px}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;padding:4px 4px 0}
+  .head h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.3px}
+  .head .sub{font-size:11px;color:var(--text-3);margin-top:4px;font-family:var(--mono)}
+  .head-right{display:flex;align-items:center;gap:8px}
+  .chip{font-size:11px;color:var(--text-2);border:1px solid var(--border);background:var(--panel-2);
+    padding:6px 10px;border-radius:999px}
+  .lang{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--panel-2)}
+  .lang button{all:unset;cursor:pointer;font:600 10px var(--mono);color:var(--text-3);padding:6px 9px;letter-spacing:.4px}
+  .lang button.on{background:var(--panel);color:var(--text)}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r-md);padding:16px}
+  .kpi .label{font-size:11px;color:var(--text-2);display:flex;justify-content:space-between;align-items:center}
+  .kpi .metric{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-1px;margin:12px 0 6px}
+  .kpi .metric small{font-size:13px;color:var(--text-3);margin-left:4px;letter-spacing:0}
+  .delta{font-size:11px;font-family:var(--mono);display:flex;gap:6px;align-items:center}
+  .up{color:var(--ok)} .down{color:var(--danger)}
+  .badge{font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid var(--border);
+    color:var(--text-2);font-family:var(--mono)}
+  .badge.ok{color:var(--ok);border-color:rgba(74,222,128,.25);background:rgba(74,222,128,.06)}
+  .badge.warn{color:var(--warn);border-color:rgba(251,191,36,.25);background:rgba(251,191,36,.06)}
+  /* chart */
+  .chart-card{padding:16px 16px 8px}
+  .chart-head{display:flex;justify-content:space-between;align-items:flex-start}
+  .chart-head h3{margin:0;font-size:13px;font-weight:500;color:var(--text-2)}
+  .chart-head .val{font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.8px;margin-top:8px}
+  .chart-head .val span{font-size:13px;color:var(--text-3);letter-spacing:0;font-weight:400}
+  .legend{display:flex;gap:14px;font-size:10px;color:var(--text-3);margin-top:6px}
+  .legend i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--text);margin-right:6px}
+  .legend i.dim{background:#62626A}
+  .plot{position:relative;height:190px;margin-top:14px}
+  .plot svg{width:100%;height:100%;display:block}
+  .tooltip{
+    position:absolute;top:14px;left:52%;transform:translateX(-50%);
+    background:var(--text);color:var(--bg);border-radius:8px;padding:6px 9px;
+    font-family:var(--mono);font-size:10px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35)
+  }
+  .axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--text-3);padding:6px 2px 0}
+  /* lower grid */
+  .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+  .card h3{margin:0;font-size:13px;font-weight:500}
+  .card .card-sub{font-size:11px;color:var(--text-3);margin-top:4px}
+  .tabs{display:flex;gap:16px;margin-top:14px;border-bottom:1px solid var(--border);padding-bottom:8px}
+  .tabs span{font-size:11px;color:var(--text-3);padding-bottom:8px;margin-bottom:-9px;cursor:default}
+  .tabs span.on{color:var(--text);border-bottom:1px solid var(--text)}
+  .rows{margin-top:10px;display:flex;flex-direction:column}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--border);font-size:12px}
+  .row:last-child{border-bottom:0}
+  .row .name{display:flex;align-items:center;gap:8px;color:var(--text-2)}
+  .row .name b{color:var(--text);font-weight:500}
+  .row .val{font-family:var(--mono);font-size:11px;color:var(--text-2)}
+  .bar{width:74px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar i{display:block;height:100%;background:#D7D8DC}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:84px;margin-top:14px}
+  .bars i{flex:1;background:linear-gradient(180deg,#ECEDEF,#73737C);border-radius:2px 2px 0 0;opacity:.9}
+  .mini-stats{display:flex;gap:16px;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--text-3)}
+  .mini-stats b{color:var(--text);font-weight:600;font-size:14px;display:block;margin-bottom:2px}
+  .scroll::-webkit-scrollbar{width:8px}
+  .scroll::-webkit-scrollbar-thumb{background:#2B2B31;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="frame">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo"><span class="mark"></span>Core X</div>
+      <div class="icon-btn">▢</div>
+    </div>
+
+    <div class="search"><span>⌕</span><span data-ru="Поиск…" data-en="Search…">Поиск…</span><kbd>Ctrl K</kbd></div>
+
+    <div>
+      <div class="group-label" data-ru="Система" data-en="System">Система</div>
+      <nav class="nav">
+        <a class="active" href="#"><span class="dot"></span><span data-ru="Обзор" data-en="Dashboard">Обзор</span></a>
+        <a href="#"><span class="dot"></span><span data-ru="Модули" data-en="Modules">Модули</span></a>
+        <a href="#"><span class="dot"></span><span data-ru="Производительность" data-en="Performance">Производительность</span></a>
+        <a href="#"><span class="dot"></span><span data-ru="Игры" data-en="Gaming">Игры</span></a>
+        <a href="#"><span class="dot"></span><span data-ru="Накопители" data-en="Storage">Накопители</span></a>
+      </nav>
+    </div>
+
+    <div>
+      <div class="group-label" data-ru="Управление" data-en="Control">Управление</div>
+      <nav class="nav">
+        <a href="#"><span class="dot"></span><span data-ru="Настройки" data-en="Settings">Настройки</span></a>
+        <a href="#"><span class="dot"></span><span data-ru="Диагностика" data-en="Diagnostics">Диагностика</span></a>
+        <a href="#"><span class="dot"></span><span data-ru="Восстановление" data-en="Recovery">Восстановление</span></a>
+      </nav>
+    </div>
+
+    <div class="promo">
+      <h4 data-ru="Что нового?" data-en="What's new?">Что нового?</h4>
+      <ul>
+        <li data-ru="Журнал модулей и откат" data-en="Module journal and undo">Журнал модулей и откат</li>
+        <li data-ru="Сэмплер задержек v0.2" data-en="Latency sampler v0.2">Сэмплер задержек v0.2</li>
+        <li data-ru="Предпросмотр оболочки" data-en="Shell replace preview">Предпросмотр оболочки</li>
+      </ul>
+    </div>
+
+    <div class="foot">
+      <a href="#">◍ <span data-ru="Справка" data-en="Help center">Справка</span></a>
+      <a href="#">▤ <span data-ru="Документация" data-en="Documentation">Документация</span></a>
+      <a href="#">◎ <span data-ru="Сборка 0.5.0-dev" data-en="Build 0.5.0-dev">Сборка 0.5.0-dev</span></a>
+    </div>
+  </aside>
+
+  <main class="main scroll">
+    <div class="head">
+      <div>
+        <h1 data-ru="Обзор" data-en="Dashboard">Обзор</h1>
+        <div class="sub">COREX · LTSC 2024 · 26100.1742</div>
+      </div>
+      <div class="head-right">
+        <div class="chip" data-ru="NT backend · контракт 0.2" data-en="NT backend · contract 0.2">NT backend · контракт 0.2</div>
+        <div class="lang" role="group" aria-label="Язык интерфейса">
+          <button type="button" data-lang-btn="ru" class="on">RU</button>
+          <button type="button" data-lang-btn="en">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="kpis">
+      <div class="card kpi">
+        <div class="label"><span data-ru="Занято памяти" data-en="Memory in use">Занято памяти</span> <span class="badge ok" data-ru="стабильно" data-en="stable">стабильно</span></div>
+        <div class="metric">2.1<small>GB</small></div>
+        <div class="delta"><span class="up">↓ 0.4 GB</span><span style="color:var(--text-3)" data-ru="к прошлой загрузке" data-en="vs last boot">к прошлой загрузке</span></div>
+      </div>
+      <div class="card kpi">
+        <div class="label"><span data-ru="Процессы" data-en="Processes">Процессы</span> <span class="badge" data-ru="простой" data-en="idle">простой</span></div>
+        <div class="metric">47</div>
+        <div class="delta"><span class="up">↓ 12</span><span style="color:var(--text-3)" data-ru="к базовой линии" data-en="vs baseline">к базовой линии</span></div>
+      </div>
+      <div class="card kpi">
+        <div class="label"><span data-ru="Службы" data-en="Services running">Службы</span> <span class="badge warn" data-ru="внимание" data-en="watch">внимание</span></div>
+        <div class="metric">38</div>
+        <div class="delta"><span class="down">↑ 2</span><span style="color:var(--text-3)" data-ru="после обновления" data-en="since update">после обновления</span></div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3 data-ru="Загрузка CPU за час" data-en="CPU load over time">Загрузка CPU за час</h3>
+          <div class="val">3.8% <span data-ru="среднее" data-en="avg">среднее</span></div>
+          <div class="legend"><span><i></i><span data-ru="Всего" data-en="Total">Всего</span></span><span><i class="dim"></i><span data-ru="Ядро" data-en="Kernel">Ядро</span></span></div>
+        </div>
+        <span class="badge ok" data-ru="окно 1 ч" data-en="1 h window">окно 1 ч</span>
+      </div>
+      <div class="plot">
+        <div class="tooltip">14:20 · 4.2%</div>
+        <svg viewBox="0 0 900 190" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="rgba(255,255,255,.16)"/>
+              <stop offset="1" stop-color="rgba(255,255,255,0)"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(255,255,255,.06)">
+            <line x1="0" y1="40" x2="900" y2="40"/><line x1="0" y1="80" x2="900" y2="80"/>
+            <line x1="0" y1="120" x2="900" y2="120"/><line x1="0" y1="160" x2="900" y2="160"/>
+          </g>
+          <path d="M0,120 L60,116 L120,124 L180,110 L240,118 L300,104 L360,112 L420,96 L470,104 L520,88 L580,96 L640,82 L700,90 L760,76 L820,84 L900,72 L900,190 L0,190 Z" fill="url(#fill)"/>
+          <path d="M0,120 L60,116 L120,124 L180,110 L240,118 L300,104 L360,112 L420,96 L470,104 L520,88 L580,96 L640,82 L700,90 L760,76 L820,84 L900,72"
+                fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/>
+          <line x1="470" y1="20" x2="470" y2="170" stroke="rgba(255,255,255,.35)" stroke-dasharray="1 4"/>
+          <circle cx="470" cy="104" r="3.5" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="axis"><span>13:40</span><span>14:00</span><span>14:20</span><span>14:40</span><span>15:00</span></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3 data-ru="Топ процессов" data-en="Top processes">Топ процессов</h3>
+        <div class="card-sub" data-ru="по рабочему набору" data-en="by working set">по рабочему набору</div>
+        <div class="tabs"><span class="on" data-ru="Память" data-en="Memory">Память</span><span>CPU</span><span data-ru="Диск" data-en="I/O">Диск</span></div>
+        <div class="rows">
+          <div class="row"><span class="name"><b>explorer.exe</b><span style="color:var(--text-3)">1432</span></span><span class="val">184 MB</span></div>
+          <div class="row"><span class="name"><b>msedge.exe</b><span style="color:var(--text-3)">8920</span></span><span class="val">152 MB</span></div>
+          <div class="row"><span class="name"><b>dwm.exe</b><span style="color:var(--text-3)">1740</span></span><span class="val">96 MB</span></div>
+          <div class="row"><span class="name"><b>svchost.exe</b><span style="color:var(--text-3)">3124</span></span><span class="val">71 MB</span></div>
+          <div class="row"><span class="name"><b>System</b><span style="color:var(--text-3)">4</span></span><span class="val">48 MB</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-ru="Модули" data-en="Module footprint">Модули</h3>
+        <div class="card-sub" data-ru="установленные компоненты" data-en="installed components">установленные компоненты</div>
+        <div class="mini-stats">
+          <div><b>18</b><span data-ru="манифестов" data-en="manifests">манифестов</span></div>
+          <div><b>7</b><span data-ru="защищено" data-en="protected">защищено</span></div>
+          <div><b>0</b><span data-ru="ждёт отката" data-en="pending undo">ждёт отката</span></div>
+        </div>
+        <div class="rows" style="margin-top:12px">
+          <div class="row"><span class="name" data-ru="Игровой стек" data-en="Gaming stack">Игровой стек</span><span class="bar"><i style="width:82%"></i></span></div>
+          <div class="row"><span class="name" data-ru="Мультимедиа" data-en="Multimedia">Мультимедиа</span><span class="bar"><i style="width:56%"></i></span></div>
+          <div class="row"><span class="name" data-ru="Необязательные приложения" data-en="Optional apps">Необязательные приложения</span><span class="bar"><i style="width:24%"></i></span></div>
+        </div>
+        <div class="bars">
+          <i style="height:24%"></i><i style="height:38%"></i><i style="height:30%"></i><i style="height:52%"></i>
+          <i style="height:44%"></i><i style="height:68%"></i><i style="height:60%"></i><i style="height:82%"></i>
+          <i style="height:74%"></i><i style="height:96%"></i><i style="height:88%"></i><i style="height:70%"></i>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+(function () {
+  var KEY = 'corex.ui.lang';
+  function setLang(lang) {
+    document.querySelectorAll('[data-ru]').forEach(function (el) {
+      var value = el.getAttribute(lang === 'en' ? 'data-en' : 'data-ru');
+      if (value !== null) el.textContent = value;
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+      btn.classList.toggle('on', btn.getAttribute('data-lang-btn') === lang);
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang-btn')); });
+  });
+  var saved = 'ru';
+  try { saved = localStorage.getItem(KEY) || 'ru'; } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'ru');
+})();
+</script>
+</body>
+</html>

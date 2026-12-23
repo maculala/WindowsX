@@ -1,0 +1,29 @@
+{
+  "id": "wmp-legacy",
+  "name": "Windows Media Player (legacy)",
+  "version": "1.0.0",
+  "category": "Multimedia Components",
+  "description": "Legacy WMP. Modern media stack (Media Foundation) is kept.",
+  "protected": false,
+  "dependsOn": [
+    "audio"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {
+    "capabilities": [
+      "Media.WindowsMediaPlayer"
+    ]
+  },
+  "restore": "DISM /Add-Capability Media.WindowsMediaPlayer.",
+  "services": [],
+  "permissions": [
+    "inspect",
+    "offline-servicing"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": true
+}

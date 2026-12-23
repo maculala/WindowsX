@@ -1,0 +1,21 @@
+[package]
+name = "cx-shell"
+description = "Core X Desktop: own shell UI (egui/eframe) on top of cx-contracts"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+license = "proprietary"
+
+[[bin]]
+name = "cx-shell"
+path = "src/main.rs"
+
+# Separate workspace on purpose: GUI dependencies never leak into the system layer.
+[workspace]
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = ["glow", "default_fonts", "accesskit"] }
+egui = "0.38.0"
+cx-contracts = { path = "../../kernel_interfaces" }
+cx-nt-backend = { path = "../../kernel/nt_backend" }
+cx-perf = { path = "../../performance/engine" }

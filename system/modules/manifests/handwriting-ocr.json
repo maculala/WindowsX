@@ -1,0 +1,31 @@
+{
+  "id": "handwriting-ocr",
+  "name": "Handwriting, OCR and math recognition",
+  "version": "1.0.0",
+  "category": "Optional Applications",
+  "description": "Optional input and recognition components. Does not affect keyboard/mouse or TTS.",
+  "protected": false,
+  "dependsOn": [
+    "win32"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {
+    "capabilities": [
+      "Language.Handwriting",
+      "Language.OCR",
+      "MathRecognizer"
+    ]
+  },
+  "restore": "DISM /Add-Capability per component.",
+  "services": [],
+  "permissions": [
+    "inspect",
+    "offline-servicing"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": true
+}

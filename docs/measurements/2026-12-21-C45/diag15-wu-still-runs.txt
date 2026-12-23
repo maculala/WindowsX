@@ -1,0 +1,43 @@
+== now ==
+2026-12-22T16:28:22.3949269+03:00
+== SCM 7040/7036/7045 last 30 min (WU related) ==
+16:26:59 7040 The start type of the Windows Modules Installer service was changed from demand start to auto start.
+16:16:52 7040 The start type of the Windows Update service was changed from disabled to demand start.
+16:13:50 7040 The start type of the Windows Modules Installer service was changed from auto start to demand start.
+16:13:19 7040 The start type of the Windows Modules Installer service was changed from demand start to auto start.
+16:13:19 7040 The start type of the Windows Modules Installer service was changed from auto start to demand start.
+16:13:14 7040 The start type of the Windows Modules Installer service was changed from demand start to auto start.
+16:12:59 7040 The start type of the Windows Update service was changed from demand start to disabled.
+16:11:51 7040 The start type of the Delivery Optimization service was changed from demand start to auto start.
+16:11:20 7040 The start type of the Windows Update service was changed from disabled to demand start.
+00:10:51 7040 The start type of the Update Orchestrator Service service was changed from demand start to disabled.
+00:10:51 7040 The start type of the Windows Update service was changed from demand start to disabled.
+00:10:36 7040 The start type of the Update Orchestrator Service service was changed from auto start to demand start.
+== WU client events ==
+16:27:15 26 Windows Update successfully found 1 updates.
+16:27:04 26 Windows Update successfully found 0 updates.
+16:17:41 41 An update was downloaded.
+16:17:41 26 Windows Update successfully found 1 updates.
+16:17:26 41 An update was downloaded.
+16:17:02 26 Windows Update successfully found 1 updates.
+16:12:41 26 Windows Update successfully found 0 updates.
+16:12:17 26 Windows Update successfully found 0 updates.
+16:11:52 41 An update was downloaded.
+16:11:52 26 Windows Update successfully found 0 updates.
+16:11:48 26 Windows Update successfully found 1 updates.
+== Download ==
+608d1eebe94bb5dfc1922e2d5dbbe2f6 853.7MB created=22.12.2026 16:27 write=22.12.2026 16:27
+== hotfix ==
+KB5050575 12/22/2026 00:00:00
+KB5043113 09/06/2024 00:00:00
+KB5043080 09/06/2024 00:00:00
+KB5042098 09/06/2024 00:00:00
+== procs ==
+svchost:1420:38.4:start=16:11:57
+BITS=Stopped/Manual, DoSvc=Running/Automatic, edgeupdate=Stopped/Automatic, InstallService=Running/Manual, TrustedInstaller=Running/Automatic, UsoSvc=Stopped/Disabled, WaaSMedicSvc=Stopped/Disabled, wuauserv=Running/Manual
+SoftwareDistribution: 942.3 MB; diskUsedMB=11199.9 procCount=92
+== CBS tail ==
+
+== windhawk/StartMenu ==
+windhawk proc: windhawk:3016:10.6, windhawk:3580:9.4
+start2.bin local: 1612 12/22/2026 16:19:36

@@ -1,0 +1,25 @@
+{
+  "id": "store",
+  "name": "Microsoft Store",
+  "version": "1.0.0",
+  "category": "Optional Applications",
+  "description": "Store client and purchase app. Retained when present for application and game compatibility.",
+  "protected": true,
+  "dependsOn": [
+    "msix-core",
+    "networking"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Re-provision Store packages from the original media or reinstall via winget/Store bundle.",
+  "services": [],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

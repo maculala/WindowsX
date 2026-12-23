@@ -1,0 +1,55 @@
+== now ==
+2026-12-22T02:56:24.2322323+03:00
+== SCM service events (last 25 min) ==
+02:50:33 7040 The start type of the Windows Update service was changed from disabled to demand start.
+02:43:43 7040 The start type of the Update Orchestrator Service service was changed from demand start to disabled.
+02:43:43 7040 The start type of the Windows Update service was changed from demand start to disabled.
+10:34:21 7040 The start type of the Update Orchestrator Service service was changed from auto start to demand start.
+== TaskScheduler operational (last 25 min, name match) ==
+
+== tasks query UpdateOrchestrator ==
+
+== tasks query WaaSMedic ==
+
+== tasks query WindowsUpdate ==
+
+== SoftwareDistribution Download ==
+07b181f5ef4e315f587740d4cabde278 0MB created=22.12.2026 02:41 write=22.12.2026 02:41
+4c36e04dfcfd8733c2ddc71aa4618b3b 0MB created=22.12.2026 02:41 write=22.12.2026 02:41
+b170aecc0a6f06a57cbe5e849af861b2 0MB created=22.12.2026 02:35 write=22.12.2026 02:35
+d7a29e2f7f5cecd5bb60019f58965893 0MB created=22.12.2026 02:35 write=22.12.2026 02:37
+SharedFileCache 9.4MB created=22.12.2026 02:35 write=22.12.2026 02:50
+== service reg start values ==
+wuauserv: Start=3 ImagePath=C:\Windows\system32\svchost.exe -k netsvcs -p DelayedAutoStart=
+UsoSvc: Start=4 ImagePath=C:\Windows\system32\svchost.exe -k netsvcs -p DelayedAutoStart=0
+WaaSMedicSvc: Start=4 ImagePath=C:\Windows\system32\svchost.exe -k wusvcs -p DelayedAutoStart=
+DoSvc: Start=2 ImagePath=C:\Windows\System32\svchost.exe -k NetworkService -p DelayedAutoStart=1
+BITS: Start=3 ImagePath=C:\Windows\System32\svchost.exe -k netsvcs -p DelayedAutoStart=1
+InstallService: Start=3 ImagePath=C:\Windows\System32\svchost.exe -k netsvcs -p DelayedAutoStart=
+== processes wu/ti ==
+
+== proc with unexpected net/cpu? ==
+4164 ws=66.8 cmd=
+== WU policy/UX ==
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings
+    PauseUpdatesExpiryTime    REG_SZ    2099-12-31T00:00:00Z
+    PauseFeatureUpdatesStartTime    REG_SZ    2026-12-21T00:00:00Z
+    PauseQualityUpdatesStartTime    REG_SZ    2026-12-21T00:00:00Z
+
+
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+    NoAutoUpdate    REG_DWORD    0x1
+
+
+== scheduled task files WaaSMedic/UpdateOrchestrator ==
+WaaSMedic\PerformRemediation 12/22/2026 10:33:24
+UpdateOrchestrator\Report policies 12/22/2026 10:33:25
+UpdateOrchestrator\Schedule Scan Static Task 12/22/2026 10:33:23
+UpdateOrchestrator\Start Oobe Expedite Work 12/22/2026 10:33:23
+UpdateOrchestrator\StartOobeAppsScanAfterUpdate 12/22/2026 10:33:25
+UpdateOrchestrator\StartOobeAppsScan_LicenseAccepted 12/22/2026 10:33:25
+UpdateOrchestrator\StartOobeAppsScan_OobeAppReady 12/22/2026 10:33:24
+UpdateOrchestrator\USO_UxBroker 12/22/2026 10:33:25
+UpdateOrchestrator\UUS Failover Task 12/22/2026 10:33:24

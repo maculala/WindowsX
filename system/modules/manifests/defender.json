@@ -1,0 +1,28 @@
+{
+  "id": "defender",
+  "name": "Microsoft Defender",
+  "version": "1.0.0",
+  "category": "Security Components",
+  "description": "Antivirus and tamper protection. Core X never disables it.",
+  "protected": true,
+  "dependsOn": [
+    "nt-kernel",
+    "networking"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Security baseline; cannot be removed.",
+  "services": [
+    "WinDefend",
+    "WdNisSvc"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

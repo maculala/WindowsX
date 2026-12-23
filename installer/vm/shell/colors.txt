@@ -1,0 +1,1 @@
+bg=0D1626;line=22314A;hover=18263E;active=223A5C;accent=6CC7FF;text=F4F8FF;dim=8FA3BF;

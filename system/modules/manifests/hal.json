@@ -1,0 +1,24 @@
+{
+  "id": "hal",
+  "name": "Hardware Abstraction Layer",
+  "version": "1.0.0",
+  "category": "Core Components",
+  "description": "Hardware abstraction and interrupts.",
+  "protected": true,
+  "dependsOn": [
+    "nt-kernel"
+  ],
+  "securityImpact": "protected",
+  "removal": {},
+  "restore": "Original install media or a known-good VM snapshot.",
+  "services": [],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "sizeMB": null,
+  "removable": false
+}

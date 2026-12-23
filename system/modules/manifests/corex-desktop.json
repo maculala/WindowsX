@@ -1,0 +1,25 @@
+{
+  "id": "corex-desktop",
+  "name": "Core X Desktop",
+  "version": "1.0.0",
+  "category": "Desktop Components",
+  "description": "Primary graphical shell.",
+  "protected": true,
+  "dependsOn": [
+    "win32",
+    "drivers"
+  ],
+  "securityImpact": "protected",
+  "removal": {},
+  "restore": "Original install media or a known-good VM snapshot.",
+  "services": [],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "sizeMB": null,
+  "removable": false
+}

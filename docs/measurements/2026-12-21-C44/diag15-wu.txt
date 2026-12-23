@@ -1,0 +1,49 @@
+== now ==
+2026-12-22T12:42:19.2443292+03:00
+== SCM 7040/7036/7045 last 30 min (WU related) ==
+12:32:54 7040 The start type of the Windows Modules Installer service was changed from auto start to demand start.
+12:36:37 7040 The start type of the Update Orchestrator Service service was changed from disabled to demand start.
+12:36:37 7040 The start type of the Windows Update service was changed from disabled to demand start.
+12:36:29 7040 The start type of the Update Orchestrator Service service was changed from auto start to disabled.
+12:36:29 7040 The start type of the Windows Update service was changed from demand start to disabled.
+== WU client events ==
+02:15:11 41 An update was downloaded.
+02:13:08 26 Windows Update successfully found 1 updates.
+02:13:08 26 Windows Update successfully found 0 updates.
+02:12:49 41 An update was downloaded.
+02:12:42 26 Windows Update successfully found 1 updates.
+02:12:42 26 Windows Update successfully found 0 updates.
+04:53:11 26 Windows Update successfully found 1 updates.
+04:52:53 26 Windows Update successfully found 0 updates.
+04:38:19 26 Windows Update successfully found 0 updates.
+04:38:01 26 Windows Update successfully found 0 updates.
+04:37:39 41 An update was downloaded.
+04:37:39 26 Windows Update successfully found 0 updates.
+04:37:34 26 Windows Update successfully found 1 updates.
+== Download ==
+SharedFileCache 9.4MB created=22.12.2026 04:52 write=22.12.2026 04:52
+== hotfix ==
+KB5050575 12/22/2026 00:00:00
+KB5043113 09/06/2024 00:00:00
+KB5043080 09/06/2024 00:00:00
+KB5042098 09/06/2024 00:00:00
+== procs ==
+svchost:1628:35.7:start=12:37:18
+BITS=Stopped/Manual, DoSvc=Running/Automatic, edgeupdate=Stopped/Automatic, InstallService=Stopped/Manual, TrustedInstaller=Running/Manual, UsoSvc=Stopped/Disabled, WaaSMedicSvc=Stopped/Disabled, wuauserv=Running/Manual
+SoftwareDistribution: 50.4 MB; diskUsedMB=9318.9 procCount=87
+== CBS tail ==
+2026-12-22 12:42:20, Info                  CBS    =================
+2026-12-22 12:42:20, Info                  CBS    Operations recap:
+2026-12-22 12:42:20, Info                  CBS    =================
+2026-12-22 12:42:20, Info                  CBS    Session: 31298040_3169084825
+2026-12-22 12:42:20, Info                  CBS    Correlation Vector: 4N1YR9ej+ESLOGFF.0
+2026-12-22 12:42:20, Info                  CBS    =================
+2026-12-22 12:42:20, Info                  CBS    =================
+2026-12-22 12:42:20, Info                  CBS    Total time: 0ms
+2026-12-22 12:42:20, Info                  CBS    =================
+2026-12-22 12:42:20, Info                  CBS    Session: 31298040_3169084825 finalized. Reboot required: no [HRESULT = 0x00000000 - S_OK]
+2026-12-22 12:42:20, Info                  CSI    00000004 Perf: LRU Cache Clear @0x220c1cc0c70
+2026-12-22 12:42:20, Info                  CBS    Priority: Restoring default priority
+== windhawk/StartMenu ==
+windhawk proc: windhawk:2376:10.9, windhawk:2792:9.3
+start2.bin local: 4284 12/22/2026 12:37:24

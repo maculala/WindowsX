@@ -1,0 +1,28 @@
+{
+  "id": "gaming-services",
+  "name": "Gaming Services",
+  "version": "1.0.0",
+  "category": "Gaming Components",
+  "description": "Broker used by Game Pass and some store games. Retained when present for application and game compatibility.",
+  "protected": true,
+  "dependsOn": [
+    "msix-core",
+    "networking"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Reinstall from Store or provision the appx package again.",
+  "services": [
+    "GamingServices",
+    "GamingServicesNet"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

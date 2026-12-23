@@ -1,0 +1,28 @@
+{
+  "id": "xbox",
+  "name": "Xbox apps and overlays",
+  "version": "1.0.0",
+  "category": "Gaming Components",
+  "description": "Consumer Xbox apps, Game Bar overlays and identity provider. Retained when present for application and game compatibility.",
+  "protected": true,
+  "dependsOn": [
+    "msix-core",
+    "gaming-services"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Add-AppxProvisionedPackage with the original package, or reinstall from Store.",
+  "services": [
+    "XblAuthManager",
+    "XblGameSave"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

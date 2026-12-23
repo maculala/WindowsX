@@ -1,0 +1,30 @@
+# Build artifacts
+/build/
+/run/
+/out/
+*.iso
+*.wim
+*.esd
+*.vhdx
+*.vhd
+
+# Rust
+target/
+**/*.rs.bk
+
+# PowerShell
+*.log
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Промежуточные тулзы (не часть исходников)
+/tools/qemu/
+/tools/qemu10/
+
+# Desktop CoreX.Shell build artifacts
+/desktop/CoreX.Shell/bin/
+/desktop/CoreX.Shell/obj/
+/desktop/CoreX.Shell/publish/

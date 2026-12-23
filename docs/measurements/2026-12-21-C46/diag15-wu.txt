@@ -1,0 +1,57 @@
+== now ==
+2026-12-22T14:44:19.6190715+03:00
+== SCM 7040/7036/7045 last 30 min (WU related) ==
+14:23:38 7040 The start type of the Windows Modules Installer service was changed from demand start to auto start.
+17:11:09 7040 The start type of the Windows Modules Installer service was changed from demand start to auto start.
+17:01:45 7040 The start type of the Windows Update service was changed from disabled to demand start.
+16:57:56 7040 The start type of the Windows Modules Installer service was changed from auto start to demand start.
+16:57:28 7040 The start type of the Windows Modules Installer service was changed from demand start to auto start.
+16:57:28 7040 The start type of the Windows Modules Installer service was changed from auto start to demand start.
+16:57:24 7040 The start type of the Windows Modules Installer service was changed from demand start to auto start.
+16:57:12 7040 The start type of the Windows Update service was changed from demand start to disabled.
+16:56:03 7040 The start type of the Delivery Optimization service was changed from demand start to auto start.
+16:56:03 7040 The start type of the Windows Modules Installer service was changed from auto start to demand start.
+16:55:56 7040 The start type of the Windows Update service was changed from disabled to demand start.
+00:55:26 7040 The start type of the Update Orchestrator Service service was changed from demand start to disabled.
+00:55:26 7040 The start type of the Windows Update service was changed from demand start to disabled.
+00:55:08 7040 The start type of the Update Orchestrator Service service was changed from auto start to demand start.
+== WU client events ==
+14:43:35 26 Windows Update successfully found 1 updates.
+14:43:35 26 Windows Update successfully found 0 updates.
+14:28:22 26 Windows Update successfully found 1 updates.
+14:28:22 26 Windows Update successfully found 0 updates.
+17:11:36 26 Windows Update successfully found 1 updates.
+17:11:14 26 Windows Update successfully found 0 updates.
+17:06:29 26 Windows Update successfully found 0 updates.
+17:06:29 26 Windows Update successfully found 0 updates.
+17:06:29 26 Windows Update successfully found 0 updates.
+17:06:17 26 Windows Update successfully found 0 updates.
+17:02:07 31 Windows Update failed to download an update.
+17:02:02 26 Windows Update successfully found 1 updates.
+== Download ==
+608d1eebe94bb5dfc1922e2d5dbbe2f6 611.5MB created=22.12.2026 17:11 write=22.12.2026 14:44
+SharedFileCache 9.4MB created=22.12.2026 14:13 write=22.12.2026 14:13
+== hotfix ==
+KB5043113 09/06/2024 00:00:00
+KB5043080 09/06/2024 00:00:00
+KB5042098 09/06/2024 00:00:00
+== procs ==
+svchost:864:36.9:start=14:13:14
+BITS=Stopped/Manual, DoSvc=Running/Automatic, edgeupdate=Stopped/Automatic, InstallService=Running/Manual, TrustedInstaller=Running/Automatic, UsoSvc=Stopped/Disabled, WaaSMedicSvc=Stopped/Disabled, wuauserv=Running/Manual
+SoftwareDistribution: 826.5 MB; diskUsedMB=10631.2 procCount=92
+== CBS tail ==
+2026-12-22 14:44:23, Info                  CBS    Operations recap:
+2026-12-22 14:44:23, Info                  CBS    =================
+2026-12-22 14:44:23, Info                  CBS    Session: 31298078_1254957284
+2026-12-22 14:44:23, Info                  CBS    Correlation Vector: maOQfRDFjkWNB7o2.0
+2026-12-22 14:44:23, Info                  CBS    =================
+2026-12-22 14:44:23, Info                  CBS    =================
+2026-12-22 14:44:23, Info                  CBS    Total time: 0ms
+2026-12-22 14:44:23, Info                  CBS    =================
+2026-12-22 14:44:23, Info                  CBS    Session: 31298078_1254957284 finalized. Reboot required: no [HRESULT = 0x00000000 - S_OK]
+2026-12-22 14:44:23, Info                  CBS    Priority: Restoring default priority
+2026-12-22 14:44:24, Info                  CBS    FC:   FCAcquirerWUClient: WULib DownloadProgress: [50 / 100]
+2026-12-22 14:44:26, Info                  CBS    FC:   FCAcquirerWUClient: WULib DownloadProgress: [50 / 100]
+== windhawk/StartMenu ==
+windhawk proc: windhawk:2764:9.4, windhawk:3116:10.6
+start2.bin local: 1612 12/22/2026 17:03:19

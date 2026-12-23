@@ -1,0 +1,29 @@
+{
+  "id": "wordpad",
+  "name": "WordPad",
+  "version": "1.0.0",
+  "category": "Optional Applications",
+  "description": "Legacy rich text editor.",
+  "protected": false,
+  "dependsOn": [
+    "win32"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {
+    "capabilities": [
+      "Microsoft.Windows.WordPad"
+    ]
+  },
+  "restore": "DISM /Add-Capability Microsoft.Windows.WordPad.",
+  "services": [],
+  "permissions": [
+    "inspect",
+    "offline-servicing"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": true
+}

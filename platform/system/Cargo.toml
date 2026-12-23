@@ -1,0 +1,16 @@
+[package]
+name = "corex-system"
+description = "Core X system host: named-pipe JSON-RPC over cx-nt-backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "corex-system"
+path = "src/main.rs"
+
+[dependencies]
+cx-contracts = { path = "../../kernel_interfaces" }
+cx-nt-backend = { path = "../../kernel/nt_backend" }
+serde_json = "1"

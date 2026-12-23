@@ -1,0 +1,27 @@
+{
+  "id": "msix-core",
+  "name": "MSIX / AppX infrastructure",
+  "version": "1.0.0",
+  "category": "Core Components",
+  "description": "AppX deployment stack; required even when the Store app is removed.",
+  "protected": true,
+  "dependsOn": [
+    "win32"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Core OS component.",
+  "services": [
+    "AppXSvc",
+    "ClipSVC"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

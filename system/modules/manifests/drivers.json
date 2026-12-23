@@ -1,0 +1,27 @@
+{
+  "id": "drivers",
+  "name": "Windows driver infrastructure",
+  "version": "1.0.0",
+  "category": "Core Components",
+  "description": "PnP, WDM, WDF and GPU driver support.",
+  "protected": true,
+  "dependsOn": [
+    "nt-kernel",
+    "hal"
+  ],
+  "securityImpact": "protected",
+  "removal": {},
+  "restore": "Original install media or a known-good VM snapshot.",
+  "services": [
+    "PlugPlay"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "sizeMB": null,
+  "removable": false
+}

@@ -1,0 +1,39 @@
+now=2026-12-22T14:46:35.4150025+03:00
+== tcp connections ==
+10.0.2.15:49932 -> 23.12.157.220:443 pid=5880 svchost svc=DoSvc
+10.0.2.15:49931 -> 23.12.157.220:443 pid=5880 svchost svc=DoSvc
+10.0.2.15:49930 -> 23.12.157.220:443 pid=5880 svchost svc=DoSvc
+10.0.2.15:49872 -> 98.66.133.185:443 pid=2732 svchost svc=WpnService
+10.0.2.15:49868 -> 98.66.133.185:443 pid=2732 svchost svc=WpnService
+== dns cache (microsoft/update/delivery) ==
+fe3cr.delivery.mp.microsoft.com | ----------------------------------------     Record Name . . . . . : fe3cr.delivery.mp.microsoft.com
+Record Name . . . . . : fe3cr.delivery.mp.microsoft.com | Record Type . . . . . : 5     Time To Live  . . . . : 1895
+CNAME Record  . . . . : fe3.delivery.mp.microsoft.com | 
+Record Name . . . . . : fe3.delivery.mp.microsoft.com | Record Type . . . . . : 5     Time To Live  . . . . : 1895
+fe3cr.delivery.mp.microsoft.com | ----------------------------------------     Record Name . . . . . : fe3cr.delivery.mp.microsoft.com
+Record Name . . . . . : fe3cr.delivery.mp.microsoft.com | Record Type . . . . . : 5     Time To Live  . . . . : 1891
+CNAME Record  . . . . : fe3.delivery.mp.microsoft.com | 
+Record Name . . . . . : fe3.delivery.mp.microsoft.com | Record Type . . . . . : 5     Time To Live  . . . . : 1891
+storecatalogrevocation.storequality.microsoft.com | ----------------------------------------     Record Name . . . . . : storecatalogrevocation.storequality.microsoft.com
+Record Name . . . . . : storecatalogrevocation.storequality.microsoft.com | Record Type . . . . . : 5     Time To Live  . . . . : 630
+storecatalogrevocation.storequality.microsoft.com | ----------------------------------------     Record Name . . . . . : storecatalogrevocation.storequality.microsoft.com
+Record Name . . . . . : storecatalogrevocation.storequality.microsoft.com | Record Type . . . . . : 5     Time To Live  . . . . : 634
+sdx.microsoft.com | ----------------------------------------     No records of type AAAA
+Record Name . . . . . : sdx.microsoft.com | Record Type . . . . . : 1     Time To Live  . . . . : 604800
+licensing.mp.microsoft.com | ----------------------------------------     Record Name . . . . . : licensing.mp.microsoft.com
+Record Name . . . . . : licensing.mp.microsoft.com | Record Type . . . . . : 5     Time To Live  . . . . : 34
+CNAME Record  . . . . : consumer-licensing-aks2aks.md.mp.microsoft.com.akadns.net | 
+Record Name . . . . . : consumer-licensing-aks2aks.md.mp.microsoft.com.akadns.net | Record Type . . . . . : 5     Time To Live  . . . . : 34
+CNAME Record  . . . . : neu-3.frontdoor.licensing.commerce.microsoft.com | 
+licensing.mp.microsoft.com | ----------------------------------------     No records of type AAAA
+Record Name . . . . . : licensing.mp.microsoft.com | Record Type . . . . . : 5     Time To Live  . . . . : 44
+CNAME Record  . . . . : consumer-licensing-aks2aks.md.mp.microsoft.com.akadns.net | 
+Record Name . . . . . : consumer-licensing-aks2aks.md.mp.microsoft.com.akadns.net | Record Type . . . . . : 5     Time To Live  . . . . : 44
+CNAME Record  . . . . : neu-3.frontdoor.licensing.commerce.microsoft.com | 
+Record Name . . . . . : neu-3.frontdoor.licensing.commerce.microsoft.com | Record Type . . . . . : 1     Time To Live  . . . . : 44
+== firewall rules ==
+Rule Name:                            CoreX-WU-Block | Enabled:                              Yes | Direction:                            Out | Action:                               Block
+Rule Name:                            CoreX-DO-Block | Enabled:                              Yes | Direction:                            Out | Action:                               Block
+== procs big ==
+svchost:864:36.8:start=14:13:14
+Download size=9.4 MB

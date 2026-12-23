@@ -1,0 +1,15 @@
+<Application
+    x:Class="CoreX.Shell.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <Color x:Key="CoreXAccent">#FF6AA6FF</Color>
+            <SolidColorBrush x:Key="CoreXAccentBrush" Color="{StaticResource CoreXAccent}" />
+            <SolidColorBrush x:Key="CoreXGlassBrush" Color="#B0141A24" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

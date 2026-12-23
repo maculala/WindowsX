@@ -1,0 +1,71 @@
+{
+    "time":  "18:47:23",
+    "totalMB":  8186,
+    "usedMB":  1942,
+    "freeMB":  6244,
+    "diskUsedGB":  12.65,
+    "diskFreeGB":  27.24,
+    "windhawk":  "Running",
+    "procs":  [
+                  {
+                      "n":  "SearchHost",
+                      "mb":  176
+                  },
+                  {
+                      "n":  "explorer",
+                      "mb":  156
+                  },
+                  {
+                      "n":  "dwm",
+                      "mb":  122
+                  },
+                  {
+                      "n":  "StartMenuExperienceHost",
+                      "mb":  100
+                  },
+                  {
+                      "n":  "powershell",
+                      "mb":  84
+                  },
+                  {
+                      "n":  "RuntimeBroker",
+                      "mb":  42
+                  },
+                  {
+                      "n":  "ShellHost",
+                      "mb":  40
+                  },
+                  {
+                      "n":  "svchost",
+                      "mb":  39
+                  },
+                  {
+                      "n":  "ctfmon",
+                      "mb":  37
+                  },
+                  {
+                      "n":  "sihost",
+                      "mb":  33
+                  },
+                  {
+                      "n":  "MoUsoCoreWorker",
+                      "mb":  33
+                  },
+                  {
+                      "n":  "svchost",
+                      "mb":  31
+                  },
+                  {
+                      "n":  "svchost",
+                      "mb":  30
+                  },
+                  {
+                      "n":  "Registry",
+                      "mb":  29
+                  },
+                  {
+                      "n":  "RuntimeBroker",
+                      "mb":  28
+                  }
+              ]
+}

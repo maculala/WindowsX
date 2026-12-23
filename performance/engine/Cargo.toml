@@ -1,0 +1,10 @@
+[package]
+name = "cx-perf"
+description = "Core X performance measurement primitives (no policy, no magic tweaks)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+cx-contracts = { path = "../../kernel_interfaces" }

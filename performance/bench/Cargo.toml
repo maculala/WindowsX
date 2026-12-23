@@ -1,0 +1,16 @@
+[package]
+name = "cx-bench"
+description = "Core X benchmark suite: real counter snapshots, sampled reports, frametime statistics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cx-bench"
+path = "src/main.rs"
+
+[dependencies]
+cx-contracts = { path = "../../kernel_interfaces" }
+cx-nt-backend = { path = "../../kernel/nt_backend" }
+cx-perf = { path = "../engine" }

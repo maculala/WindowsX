@@ -1,0 +1,29 @@
+{
+  "id": "ie-legacy",
+  "name": "Internet Explorer 11 (legacy)",
+  "version": "1.0.0",
+  "category": "Compatibility",
+  "description": "Legacy IE engine. Edge IE-mode still uses the MSHTML engine, so remove only when unused.",
+  "protected": false,
+  "dependsOn": [
+    "win32"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {
+    "capabilities": [
+      "Browser.InternetExplorer"
+    ]
+  },
+  "restore": "DISM /Add-Capability Browser.InternetExplorer (requires source).",
+  "services": [],
+  "permissions": [
+    "inspect",
+    "offline-servicing"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": true
+}

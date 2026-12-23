@@ -1,0 +1,30 @@
+{
+  "id": "teams",
+  "name": "Microsoft Teams (consumer)",
+  "version": "1.0.0",
+  "category": "Optional Applications",
+  "description": "Preinstalled Teams client / chat integration.",
+  "protected": false,
+  "dependsOn": [
+    "msix-core"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {
+    "appx": [
+      "MicrosoftTeams",
+      "MSTeams"
+    ]
+  },
+  "restore": "Install Teams from the vendor if needed.",
+  "services": [],
+  "permissions": [
+    "inspect",
+    "offline-servicing"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": true
+}

@@ -1,0 +1,22 @@
+[package]
+name = "cx-native"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+r-efi = { version = "=6.0.0", default-features = false }
+
+[[bin]]
+name = "cx-native"
+path = "src/main.rs"
+test = false
+bench = false
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1

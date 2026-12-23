@@ -1,0 +1,326 @@
+{
+  "version": "1.0",
+  "comment": "Core X service budget, 2026-12-21 (stock shell pass). Defender/firewall/UAC stay untouched; Windows Update services are manual, not disabled; network, audio, input and notifications stay available. Apply only during Windows Setup specialize; rollback restores the recorded original start types. C47: Spooler off; Xbox services manual for games.",
+  "services": [
+    {
+      "name": "DiagTrack",
+      "start": 4,
+      "reason": "Connected User Experiences and Telemetry: not needed for updates or compatibility"
+    },
+    {
+      "name": "SysMain",
+      "start": 4,
+      "reason": "Superfetch: negligible on NVMe, keeps a svchost and disk I/O"
+    },
+    {
+      "name": "CDPSvc",
+      "start": 4,
+      "reason": "Connected Devices Platform: nearby sharing is not used"
+    },
+    {
+      "name": "CDPUserSvc",
+      "start": 4,
+      "reason": "Per-user Connected Devices Platform instance"
+    },
+    {
+      "name": "cbdhsvc",
+      "start": 4,
+      "reason": "Clipboard history (Win+V): the basic clipboard keeps working"
+    },
+    {
+      "name": "OneSyncSvc",
+      "start": 4,
+      "reason": "Sync host for mail and contacts: no account is configured"
+    },
+    {
+      "name": "UdkUserSvc",
+      "start": 4,
+      "reason": "Per-user UDK instance of the sync host"
+    },
+    {
+      "name": "SSDPSRV",
+      "start": 4,
+      "reason": "SSDP discovery: TCP/IP networking does not depend on it"
+    },
+    {
+      "name": "Spooler",
+      "start": 4,
+      "reason": "Print Spooler disabled; print stack stays installed"
+    },
+    {
+      "name": "PcaSvc",
+      "start": 3,
+      "reason": "Program Compatibility Assistant: on demand"
+    },
+    {
+      "name": "RmSvc",
+      "start": 3,
+      "reason": "Radio Management helper for Wi-Fi and Bluetooth UI"
+    },
+    {
+      "name": "lmhosts",
+      "start": 3,
+      "reason": "TCP/IP NetBIOS Helper: on demand"
+    },
+    {
+      "name": "NcbService",
+      "start": 3,
+      "reason": "Network Connection Broker: on demand"
+    },
+    {
+      "name": "DPS",
+      "start": 3,
+      "reason": "Diagnostic Policy Service: on demand"
+    },
+    {
+      "name": "WdiSystemHost",
+      "start": 3,
+      "reason": "Diagnostic System Host: on demand"
+    },
+    {
+      "name": "DusmSvc",
+      "start": 3,
+      "reason": "Data Usage: on demand"
+    },
+    {
+      "name": "ShellHWDetection",
+      "start": 3,
+      "reason": "AutoPlay and device notifications: on demand"
+    },
+    {
+      "name": "SENS",
+      "start": 3,
+      "reason": "System Event Notification Service: on demand"
+    },
+    {
+      "name": "TrkWks",
+      "start": 3,
+      "reason": "Distributed Link Tracking Client: on demand"
+    },
+    {
+      "name": "LanmanServer",
+      "start": 3,
+      "reason": "SMB server: the SMB client stays automatic"
+    },
+    {
+      "name": "BDESVC",
+      "start": 3,
+      "reason": "BitLocker Drive Encryption: on demand"
+    },
+    {
+      "name": "edgeupdate",
+      "start": 4,
+      "reason": "Microsoft Edge removed; update services disabled"
+    },
+    {
+      "name": "edgeupdatem",
+      "start": 4,
+      "reason": "Microsoft Edge removed; update services disabled"
+    },
+    {
+      "name": "MicrosoftEdgeElevationService",
+      "start": 4,
+      "reason": "Microsoft Edge removed; update services disabled"
+    },
+    {
+      "name": "WSearch",
+      "start": 4,
+      "reason": "Windows Search: Start menu search indexer is not needed"
+    },
+    {
+      "name": "wuauserv",
+      "start": 3,
+      "reason": "Windows Update: manual, so it does not keep a service resident"
+    },
+    {
+      "name": "UsoSvc",
+      "start": 3,
+      "reason": "Update Orchestrator: manual"
+    },
+    {
+      "name": "DoSvc",
+      "start": 3,
+      "reason": "Delivery Optimization: manual"
+    },
+    {
+      "name": "BITS",
+      "start": 3,
+      "reason": "Background Intelligent Transfer: manual"
+    },
+    {
+      "name": "MapsBroker",
+      "start": 4,
+      "reason": "Downloaded Maps Manager: no offline maps"
+    },
+    {
+      "name": "RetailDemo",
+      "start": 4,
+      "reason": "Retail demo mode: not needed"
+    },
+    {
+      "name": "Fax",
+      "start": 4,
+      "reason": "Fax: not needed"
+    },
+    {
+      "name": "PrintNotify",
+      "start": 4,
+      "reason": "Print notifier: start Spooler only if printing"
+    },
+    {
+      "name": "WMPNetworkSvc",
+      "start": 4,
+      "reason": "Windows Media Player network sharing: not needed"
+    },
+    {
+      "name": "WorkFolders",
+      "start": 4,
+      "reason": "Work Folders: not needed"
+    },
+    {
+      "name": "XblAuthManager",
+      "start": 3,
+      "reason": "Xbox services on demand: gaming/controller compatibility, no background load"
+    },
+    {
+      "name": "XblGameSave",
+      "start": 3,
+      "reason": "Xbox services on demand: gaming/controller compatibility, no background load"
+    },
+    {
+      "name": "XboxGipSvc",
+      "start": 3,
+      "reason": "Xbox services on demand: gaming/controller compatibility, no background load"
+    },
+    {
+      "name": "XboxNetApiSvc",
+      "start": 3,
+      "reason": "Xbox services on demand: gaming/controller compatibility, no background load"
+    },
+    {
+      "name": "SEMgrSvc",
+      "start": 4,
+      "reason": "Payments and NFC/SE Manager: not needed"
+    },
+    {
+      "name": "icssvc",
+      "start": 4,
+      "reason": "Windows Mobile Hotspot: not needed"
+    },
+    {
+      "name": "SharedAccess",
+      "start": 4,
+      "reason": "Internet Connection Sharing: not needed"
+    },
+    {
+      "name": "lltdsvc",
+      "start": 4,
+      "reason": "Link-Layer Topology Mapper: not needed"
+    },
+    {
+      "name": "FDResPub",
+      "start": 4,
+      "reason": "Function Discovery Resource Publication: not needed"
+    },
+    {
+      "name": "upnphost",
+      "start": 4,
+      "reason": "UPnP Device Host: not needed"
+    },
+    {
+      "name": "PeerDistSvc",
+      "start": 4,
+      "reason": "BranchCache: not needed"
+    },
+    {
+      "name": "RemoteAccess",
+      "start": 4,
+      "reason": "Routing and Remote Access: not needed"
+    },
+    {
+      "name": "SessionEnv",
+      "start": 4,
+      "reason": "Remote Desktop configuration: not needed"
+    },
+    {
+      "name": "UmRdpService",
+      "start": 4,
+      "reason": "Remote Desktop Services user mode port redirector: not needed"
+    },
+    {
+      "name": "EntAppSvc",
+      "start": 4,
+      "reason": "Enterprise App Management: not needed"
+    },
+    {
+      "name": "DsmSvc",
+      "start": 3,
+      "reason": "Device Setup Manager: on demand"
+    },
+    {
+      "name": "InstallService",
+      "start": 3,
+      "reason": "Microsoft Store Install Service: on demand"
+    },
+    {
+      "name": "ClipSVC",
+      "start": 3,
+      "reason": "Client License Service: on demand"
+    },
+    {
+      "name": "TokenBroker",
+      "start": 3,
+      "reason": "Token Broker for web account manager: on demand"
+    },
+    {
+      "name": "PimIndexMaintenanceSvc",
+      "start": 4,
+      "reason": "Contact data indexer: no mail or contacts account"
+    },
+    {
+      "name": "UnistoreSvc",
+      "start": 4,
+      "reason": "User Data Storage for contacts/mail: not needed"
+    },
+    {
+      "name": "UserDataSvc",
+      "start": 4,
+      "reason": "User Data Access for contacts/mail: not needed"
+    },
+    {
+      "name": "dmwappushservice",
+      "start": 4,
+      "reason": "WAP push message routing: legacy telemetry helper"
+    },
+    {
+      "name": "WerSvc",
+      "start": 3,
+      "reason": "Windows Error Reporting: on demand"
+    },
+    {
+      "name": "SensrSvc",
+      "start": 4,
+      "reason": "Sensor service: not needed"
+    },
+    {
+      "name": "WbioSrvc",
+      "start": 3,
+      "reason": "Windows Biometric Service: on demand"
+    },
+    {
+      "name": "RpcLocator",
+      "start": 4,
+      "reason": "Remote Procedure Call Locator: legacy"
+    },
+    {
+      "name": "WdiServiceHost",
+      "start": 3,
+      "reason": "Diagnostic Service Host: on demand"
+    },
+    {
+      "name": "diagnosticshub.standardcollector.service",
+      "start": 3,
+      "reason": "Diagnostic hub collector: on demand"
+    }
+  ]
+}

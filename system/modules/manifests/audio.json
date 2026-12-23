@@ -1,0 +1,27 @@
+{
+  "id": "audio",
+  "name": "Audio stack",
+  "version": "1.0.0",
+  "category": "Multimedia Components",
+  "description": "Audio services and drivers are required for games and communication.",
+  "protected": true,
+  "dependsOn": [
+    "drivers"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {},
+  "restore": "Core OS component.",
+  "services": [
+    "Audiosrv",
+    "AudioEndpointBuilder"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": false
+}

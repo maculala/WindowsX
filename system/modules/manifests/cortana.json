@@ -1,0 +1,29 @@
+{
+  "id": "cortana",
+  "name": "Cortana",
+  "version": "1.0.0",
+  "category": "Optional Applications",
+  "description": "Voice assistant app.",
+  "protected": false,
+  "dependsOn": [
+    "msix-core"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {
+    "appx": [
+      "Microsoft.549981C3F5F10"
+    ]
+  },
+  "restore": "Reinstall from Store.",
+  "services": [],
+  "permissions": [
+    "inspect",
+    "offline-servicing"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": true
+}

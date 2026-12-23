@@ -1,0 +1,30 @@
+{
+  "id": "powershell2",
+  "name": "Windows PowerShell 2.0 engine",
+  "version": "1.0.0",
+  "category": "Development Components",
+  "description": "Legacy PS2 engine. PowerShell 5.1 and 7 are unaffected.",
+  "protected": false,
+  "dependsOn": [
+    "netfx"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {
+    "capabilities": [
+      "MicrosoftWindowsPowerShellV2Root",
+      "MicrosoftWindowsPowerShellV2"
+    ]
+  },
+  "restore": "DISM /Add-Capability MicrosoftWindowsPowerShellV2Root.",
+  "services": [],
+  "permissions": [
+    "inspect",
+    "offline-servicing"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": true
+}

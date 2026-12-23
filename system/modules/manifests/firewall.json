@@ -1,0 +1,26 @@
+{
+  "id": "firewall",
+  "name": "Windows Firewall",
+  "version": "1.0.0",
+  "category": "Security Components",
+  "description": "Windows network protection.",
+  "protected": true,
+  "dependsOn": [
+    "networking"
+  ],
+  "securityImpact": "protected",
+  "removal": {},
+  "restore": "Original install media or a known-good VM snapshot.",
+  "services": [
+    "MpsSvc"
+  ],
+  "permissions": [
+    "inspect"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "sizeMB": null,
+  "removable": false
+}

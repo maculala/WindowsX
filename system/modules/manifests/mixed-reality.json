@@ -1,0 +1,29 @@
+{
+  "id": "mixed-reality",
+  "name": "Mixed Reality Portal",
+  "version": "1.0.0",
+  "category": "Optional Applications",
+  "description": "Windows Mixed Reality portal.",
+  "protected": false,
+  "dependsOn": [
+    "directx"
+  ],
+  "securityImpact": "none",
+  "sizeMB": null,
+  "removal": {
+    "appx": [
+      "Microsoft.MixedReality.Portal"
+    ]
+  },
+  "restore": "Reinstall from Store.",
+  "services": [],
+  "permissions": [
+    "inspect",
+    "offline-servicing"
+  ],
+  "requirements": {
+    "arch": "x64",
+    "minBuild": 26100
+  },
+  "removable": true
+}

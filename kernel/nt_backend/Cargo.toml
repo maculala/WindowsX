@@ -1,0 +1,10 @@
+[package]
+name = "cx-nt-backend"
+description = "Core X backend for Windows NT: Win32 implementation of cx-contracts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+cx-contracts = { path = "../../kernel_interfaces" }
