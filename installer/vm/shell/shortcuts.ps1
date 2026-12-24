@@ -23,6 +23,18 @@ $pins += New-Shortcut 'Control' (Join-Path $env:SystemRoot 'System32\control.exe
 $pins += New-Shortcut 'Registry' (Join-Path $env:SystemRoot 'System32\regedit.exe')
 $pins += New-Shortcut 'Paint' (Join-Path $env:SystemRoot 'System32\mspaint.exe')
 $pins += New-Shortcut 'Core X Components' 'C:\Windows\CoreX\shell\CoreXComponents.exe'
+$desktop = [Environment]::GetFolderPath('CommonDesktopDirectory')
+if ([string]::IsNullOrWhiteSpace($desktop)) { $desktop = Join-Path $env:PUBLIC 'Desktop' }
+if (-not [string]::IsNullOrWhiteSpace($desktop)) {
+    try {
+        New-Item -ItemType Directory -Force -Path $desktop | Out-Null
+        $deskShortcut = $wsh.CreateShortcut((Join-Path $desktop 'Core X Components.lnk'))
+        $deskShortcut.TargetPath = 'C:\Windows\CoreX\shell\CoreXComponents.exe'
+        $deskShortcut.WorkingDirectory = 'C:\Windows\CoreX\shell'
+        $deskShortcut.Description = 'Core X Components - remove/restore Windows components'
+        $deskShortcut.Save()
+    } catch { }
+}
 foreach ($old in 'Edge', 'Windows') {
     $stale = Join-Path $start ($old + '.lnk')
     if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Force }

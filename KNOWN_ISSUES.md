@@ -174,3 +174,26 @@
 - C70: `build/out/CoreX-11-0_70-c.iso`, SHA-256 `e7baba74524c533521cf2557e74032fd45bdf37638ff5cc1276997c92208bac4`.
 - C70 показал BitLocker Enabled: feature-блок postsetup выполнялся после WinSxS ResetBase. В C71 блок перенесён до ResetBase; проверить BitLocker/Speech на C71.
 - BitLocker: DISM /Disable-Feature (с /Remove и без) даёт 0x800f0813 на LTSC. Функционально отключён: BDESVC disabled + FVE\DisableFVE=1 (C72); feature state остаётся Enabled. WinSxS не удаляется полностью — только StartComponentCleanup /ResetBase.
+
+## 2026-12-25 · C73–C80 и открытые дефекты (перед Этапами A–B)
+
+Замеры C73–C80 и X-Lite на одной VM (8 ГБ RAM, 4 vCPU, WHPX) — в [docs/measurements/2026-12-24-XLite/README.md](docs/measurements/2026-12-24-XLite/README.md):
+- X-Lite Micro 11 24H2 V2 SE: 0,8 ГБ, 45 процессов; C75 ~1,8 ГБ; C77 ~1,9 ГБ (kill-loop не удерживает StartMenu); C79 ~1,8 ГБ (стоковый Explorer без WinRust — память не изменилась, 53 службы svchost / 856 МБ); C80 ~1,8 ГБ, 49 служб svchost / 713 МБ, `SearchHost` 176 МБ и `StartMenuExperienceHost` 100 МБ возвращаются.
+- C80 собран из базы Windows 11 Enterprise LTSC 2024 Evaluation x64, build 26100.1742. ISO `build/out/CoreX-11-0_80-c.iso`, 6 036 285 440 байт, SHA-256 `a6991fc719d21112d6a720ef66d953c07c932328fd5149ce3bbc6431598c7895` (сверено 25.12.2026).
+- В C73–C80 изменены (закоммичены в C80): `installer/pe/main.cpp` (10-й флажок «WinRust shell», включён по умолчанию; запись `keep_winrust`), `installer/vm/postsetup.cmd` (чтение `keep_winrust`; пропуск WU-блока при `keep_wu=1`; пропуск Edge-purge при `keep_edge=1`; отключение 18 фоновых служб + Xbox/Store/per-user по флагам; `ServicesTrim=1`; ярлыки Core X Components при `keep_winrust=0`), `installer/vm/activate.cmd` (не глушит `wuauserv` при `keep_wu=1`), `installer/vm/trim.cmd` (3-проходный kill-loop, C77), `installer/vm/shell/shortcuts.ps1` (ярлык Core X Components на рабочем столе, C75), `settings/CoreXComponents.ps1` и `shell/components/src/main.rs` (+8 тумблеров: Print Spooler, WER, Remote Registry, Media Sharing, Game DVR, Hibernation, Windows Search, Background services; всего 21 строка).
+- `MAS_AIO.cmd` удалён антивирусом хоста из `run\shellpayload-c56` 25.12.2026 в 01:44:45 (Defender ThreatID 2147916991). В ISO C80 файл есть; для пересборки нужна повторная загрузка и SHA-256 pin.
+
+Открытые дефекты (закрыть на Этапах A–B; нумерация этапов из плана 0–F):
+1. `components.cmd` читает только `postsetup.cmd` и `activate.cmd`; `provision.cmd` (specialize) безусловно сносит Defender-бинари (`Strip.ps1`), блокирует WU (`wublock.cmd`), `OneDrive` и `WSearch`. `keep_defender=1` не восстанавливает удалённые бинари (только `sc config auto` + удаление политик). **Открыт.**
+2. `keep_wu=1` и `Restore-WU` не снимают hosts-блок, firewall-правила `CoreX-WU-Block`/`CoreX-DO-Block`/`CoreX-USO-Block` и отключённые задачи; `trim.cmd` при каждом входе снова глушит `wuauserv`; `provision.cmd` вызывает `wublock.cmd` до чтения флагов. **Открыт.**
+3. BitLocker (`BDESVC` disabled + `DisableFVE=1`) отключается безусловно даже при `keep_features=1`. **Открыт.**
+4. При `keep_winrust=0` всё равно пишутся IFEO `SearchHost.exe` (в конце `postsetup.cmd`) и ярлыки WinRust (`shortcuts.ps1`); `CoreXTrim` не создаётся. **Открыт.**
+5. Статус WinSxS в `CoreXComponents.ps1` проверяется по `ClearPageFileAtShutdown` вместо реального состояния Component Store. **Открыт.**
+6. Нет подтверждения перед `diskpart clean` в установщике и перед удалением компонентов в приложении. **Открыт.**
+7. `selDisk` в `installer/pe/main.cpp` — сжатый индекс массива найденных дисков, а не реальный номер `PhysicalDriveN`; при пропуске номера `diskpart clean` сотрёт не тот диск. **Открыт.**
+8. Фоновые службы отключаются безусловно (18 служб + Store/Xbox/per-user) и ломают Store/Xbox/Defender; флага в установщике нет. **Открыт.**
+9. Захардкоженный админ `corex/CoreX!123` в `answer-full.xml`, `provision.cmd`, `postsetup.cmd`, `winrust.cmd`, `DefaultPassword` в офлайн-хайве (`main.cpp`), `/rp CoreX!123` в задачах. **Открыт.**
+10. Рассинхрон README/IMPLEMENTATION/KNOWN_ISSUES закрыт в C80 (обновлены), но воспроизводимого скрипта сборки C80 нет; `image_builder/build.ps1` и `image_builder/vm.ps1` устарели; `scripts/vm-launch.ps1` по умолчанию TCG/6144 МБ/C55. **Открыт частично (доки — закрыто, сборка — Этап F).**
+11. UTF-8 без BOM в `.ps1` с кириллицей (`settings/CoreXComponents.ps1`, `system/services/Strip.ps1`, `deployment/Stage.ps1`) ломает PS 5.1 при прямом запуске из репозитория; в payload `Stage.ps1` перезаписывает их с BOM. **Открыт.**
+
+Дополнительно (вне списка 11): `Disable-Feature` в `CoreXComponents.ps1` использует `-Remove` для Hyper-V/WSL2/Speech — противоречит обратимости без ISO; `Restore-BackgroundServices` не запускает службы; `Remove-Edge` удаляет каталоги без бэкапа; `Remove-Defender`/`Restore-Defender` работают через `sc config` и не снимают PPL-защиту `WinDefend`.

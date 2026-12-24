@@ -2,10 +2,15 @@
 rem Runs once per logon from HKCU Run: removes the stock shell helpers that Windows starts
 rem again even though WinRust replaced the shell (saves ~250 MB RAM).
 ping.exe -n 15 127.0.0.1 >nul
-taskkill.exe /f /im StartMenuExperienceHost.exe >nul 2>&1
-taskkill.exe /f /im SearchHost.exe >nul 2>&1
-taskkill.exe /f /im ShellExperienceHost.exe >nul 2>&1
-taskkill.exe /f /im WindowsTerminal.exe >nul 2>&1
+rem Kill stock shell helpers a few times: WinRust starts the stock Start menu at logon,
+rem and it respawns once after the first kill. Three passes cover the first ~2 minutes.
+for /l %%i in (1,1,3) do (
+  taskkill.exe /f /im StartMenuExperienceHost.exe >nul 2>&1
+  taskkill.exe /f /im SearchHost.exe >nul 2>&1
+  taskkill.exe /f /im ShellExperienceHost.exe >nul 2>&1
+  taskkill.exe /f /im WindowsTerminal.exe >nul 2>&1
+  ping.exe -n 31 127.0.0.1 >nul
+)
 sc.exe stop wuauserv >nul 2>&1
 sc.exe config wuauserv start= disabled >nul 2>&1
 reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\wuauserv" /v Start /t REG_DWORD /d 4 /f >nul 2>&1

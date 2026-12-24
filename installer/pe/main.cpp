@@ -25,8 +25,8 @@ int selDisk=0,diskCount=0;
 ULONGLONG diskSizes[8]{};
 bool compSel=0;
 int compIndex=0;
-bool keepComp[9]={false,false,false,false,false,false,false,false,false};
-const wchar_t* compNames[9]={L"Store",L"Xbox / GamingServices / GameInput",L"Photos, Calculator, Notepad, Paint, Terminal",L"Microsoft Defender",L"Microsoft Edge",L"OneDrive",L"BitLocker / Hyper-V / WSL2",L"Speech",L"Windows Update"};
+bool keepComp[10]={false,false,false,false,false,false,false,false,false,true};
+const wchar_t* compNames[10]={L"Store",L"Xbox / GamingServices / GameInput",L"Photos, Calculator, Notepad, Paint, Terminal",L"Microsoft Defender",L"Microsoft Edge",L"OneDrive",L"BitLocker / Hyper-V / WSL2",L"Speech",L"Windows Update",L"WinRust shell (снять = Explorer)"};
 float scale=1,ox=0,oy=0;
 wstring status,media;
 struct View {
@@ -92,7 +92,7 @@ struct View {
                 if(selected){SolidBrush b(accent);g.FillEllipse(&b,689.f,y+32,10.f,10.f);}
             }
         } else if(step==1){
-            for(int i=0;i<9;++i){
+            for(int i=0;i<10;++i){
                 int col=i/5,row=i%5;
                 float x=44+col*350.f,y=176+row*42.f;
                 if(i==compIndex)box(x-6,y-4,338,30,8,0x00000000,0x55bbd6ff);
@@ -101,7 +101,7 @@ struct View {
                 if(on)label(L"✓",x,y,22,22,16,0xff121b27,true,true);
                 label(compNames[i],x+30,y-2,300,26,13,0xfff4f6ff);
             }
-            label(L"По умолчанию всё вырезано. Пробел/↑↓ — выбрать, клик — переключить.",44,384,690,24,13,muted);
+            label(L"По умолчанию всё вырезано, WinRust оставлен. Пробел/↑↓ — выбрать, клик — переключить.",44,384,690,24,13,muted);
         } else {
             int rows=std::min(diskCount,4);
             for(int i=0;i<rows;++i){
@@ -259,7 +259,8 @@ void StartInstall(HWND window){
            <<"set \"keep_onedrive="<<(keepComp[5]?1:0)<<"\"\r\n"
            <<"set \"keep_features="<<(keepComp[6]?1:0)<<"\"\r\n"
            <<"set \"keep_speech="<<(keepComp[7]?1:0)<<"\"\r\n"
-           <<"set \"keep_wu="<<(keepComp[8]?1:0)<<"\"\r\n";
+           <<"set \"keep_wu="<<(keepComp[8]?1:0)<<"\"\r\n"
+           <<"set \"keep_winrust="<<(keepComp[9]?1:0)<<"\"\r\n";
     }
     setStatus(L"Подготовка ответов…");
     std::error_code ec;fs::create_directories(L"C:\\Windows\\Panther",ec);
@@ -306,7 +307,7 @@ LRESULT CALLBACK proc(HWND window,UINT msg,WPARAM key,LPARAM data){
         if(key==VK_RETURN)proceed(window);
         else if((key==VK_LEFT||key==VK_BACK||key==VK_ESCAPE)&&step){--step;syncChoice();}
         else if((key==VK_UP||key==VK_DOWN||key==VK_SPACE||key==VK_TAB)&&step==0)select(1-choice);
-        else if((key==VK_UP||key==VK_DOWN)&&step==1){ compIndex=(compIndex+(key==VK_DOWN?1:8))%9; }
+        else if((key==VK_UP||key==VK_DOWN)&&step==1){ compIndex=(compIndex+(key==VK_DOWN?1:9))%10; }
         else if((key==VK_SPACE||key==VK_TAB)&&step==1){ keepComp[compIndex]=!keepComp[compIndex]; }
         else if((key==VK_UP||key==VK_DOWN)&&step==2&&diskCount>1){ selDisk=(selDisk+(key==VK_DOWN?1:diskCount-1))%diskCount; }
         else return 0;
@@ -316,7 +317,7 @@ LRESULT CALLBACK proc(HWND window,UINT msg,WPARAM key,LPARAM data){
         float x=(LOWORD(data)-ox)/scale,y=(HIWORD(data)-oy)/scale;
         if(step==0&&x>=40&&x<730&&y>=207&&y<281)select(0);
         else if(step==0&&x>=40&&x<730&&y>=293&&y<367)select(1);
-        else if(step==1&&y>=170&&y<176+5*42){ int col=(x>=394)?1:0; int row=int((y-176)/42.f); int i=col*5+row; if(i>=0&&i<9){compIndex=i;keepComp[i]=!keepComp[i];} }
+        else if(step==1&&y>=170&&y<176+5*42){ int col=(x>=394)?1:0; int row=int((y-176)/42.f); int i=col*5+row; if(i>=0&&i<10){compIndex=i;keepComp[i]=!keepComp[i];} }
         else if(step==2&&x>=40&&x<730&&y>=176&&y<176+std::min(diskCount,4)*56.f){int i=int((y-176)/56.f);if(i>=0&&i<diskCount)selDisk=i;}
         else if(step&&x>=436&&x<558&&y>=419&&y<=463){--step;syncChoice();}
         else if(x>=570&&x<730&&y>=419&&y<=463)proceed(window);

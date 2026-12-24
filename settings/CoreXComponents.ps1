@@ -24,14 +24,16 @@ function Defender-On { (Get-Service WinDefend -ErrorAction SilentlyContinue).Sta
 
 function Remove-Store {
     L 'remove store'
+    foreach ($n in 'InstallService','storsvc','ClipSVC','wlidsvc') { Stop-Svc $n }
     foreach ($n in 'Microsoft.WindowsStore','Microsoft.StorePurchaseApp','Microsoft.DesktopAppInstaller') {
         Get-AppxPackage -AllUsers -Name $n -ErrorAction SilentlyContinue | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName -AllUsers -ErrorAction SilentlyContinue }
         Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $n | ForEach-Object { Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -ErrorAction SilentlyContinue }
     }
 }
-function Restore-Store { L 'restore store'; if (Test-Path $store) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $store } }
+function Restore-Store { L 'restore store'; foreach ($n in 'InstallService','storsvc','ClipSVC','wlidsvc') { & sc.exe config $n start= demand 2>$null | Out-Null }; if (Test-Path $store) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $store } }
 function Remove-Xbox {
     L 'remove xbox'
+    foreach ($n in 'XblAuthManager','XblGameSave','XboxNetApiSvc','XboxGipSvc','GamingServices','GameInputSvc') { Stop-Svc $n }
     foreach ($n in 'Microsoft.GamingServices','Microsoft.XboxIdentityProvider','Microsoft.Xbox.TCUI','Microsoft.GamingApp') {
         Get-AppxPackage -AllUsers -Name $n -ErrorAction SilentlyContinue | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName -AllUsers -ErrorAction SilentlyContinue }
         Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq $n | ForEach-Object { Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -ErrorAction SilentlyContinue }
@@ -39,7 +41,7 @@ function Remove-Xbox {
     $msi = Join-Path $payload 'GameInputRedist.msi'
     if (Test-Path $msi) { Start-Process msiexec.exe -ArgumentList "/x `"$msi`" /qn /norestart" -Wait }
 }
-function Restore-Xbox { L 'restore xbox'; if (Test-Path $store) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $store }; $msi = Join-Path $payload 'GameInputRedist.msi'; if (Test-Path $msi) { Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart" -Wait } }
+function Restore-Xbox { L 'restore xbox'; foreach ($n in 'XblAuthManager','XblGameSave','XboxNetApiSvc','XboxGipSvc','GamingServices','GameInputSvc') { & sc.exe config $n start= demand 2>$null | Out-Null }; if (Test-Path $store) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $store }; $msi = Join-Path $payload 'GameInputRedist.msi'; if (Test-Path $msi) { Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart" -Wait } }
 function Remove-Apps {
     L 'remove apps'
     foreach ($n in 'Microsoft.Windows.Photos','Microsoft.WindowsCalculator','Microsoft.WindowsNotepad','Microsoft.Paint','Microsoft.WindowsTerminal') {
@@ -108,6 +110,55 @@ function Restore-WU {
 }
 function Remove-WinSxS { L 'winsxs cleanup'; & dism.exe /Online /Cleanup-Image /StartComponentCleanup /ResetBase /NoRestart | Out-String | Out-Null }
 function Restore-WinSxS { [Windows.Forms.MessageBox]::Show('Component Store нельзя вернуть кнопкой: он удаляется безвозвратно. Восстановление возможно только установкой/обновлением Windows или из ISO (DISM /RestoreHealth /Source).', 'Core X') | Out-Null }
+function Stop-Svc([string]$n, [string]$start='disabled') { & sc.exe stop $n 2>$null | Out-Null; & sc.exe config $n start= $start 2>$null | Out-Null }
+function Start-Svc([string]$n, [string]$start='demand') { & sc.exe config $n start= $start 2>$null | Out-Null; Start-Service $n -ErrorAction SilentlyContinue }
+function Remove-PrintSpooler { L 'disable spooler'; Stop-Svc Spooler }
+function Restore-PrintSpooler { L 'enable spooler'; Start-Svc Spooler 'auto' }
+function Remove-WER { L 'disable wer'; Stop-Svc WerSvc }
+function Restore-WER { L 'enable wer'; Start-Svc WerSvc 'manual' }
+function Remove-RemoteRegistry { L 'disable remoteregistry'; Stop-Svc RemoteRegistry }
+function Restore-RemoteRegistry { L 'enable remoteregistry'; Start-Svc RemoteRegistry 'demand' }
+function Remove-MediaSharing { L 'disable wmpnetworksvc'; Stop-Svc WMPNetworkSvc }
+function Restore-MediaSharing { L 'enable wmpnetworksvc'; Start-Svc WMPNetworkSvc 'manual' }
+function Remove-GameDVR {
+    L 'disable gamedvr'
+    New-Item 'HKCU:\System\GameConfigStore' -Force | Out-Null
+    Set-ItemProperty 'HKCU:\System\GameConfigStore' GameDVR_Enabled 0 -Type DWord -Force
+    New-Item 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR' -Force | Out-Null
+    Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR' AllowGameDVR 0 -Type DWord -Force
+}
+function Restore-GameDVR {
+    L 'enable gamedvr'
+    Set-ItemProperty 'HKCU:\System\GameConfigStore' GameDVR_Enabled 1 -Type DWord -Force -ErrorAction SilentlyContinue
+    Remove-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR' AllowGameDVR -ErrorAction SilentlyContinue
+}
+function Remove-Hibernation { L 'hibernation off'; & powercfg.exe /h off }
+function Restore-Hibernation { L 'hibernation on'; & powercfg.exe /h on }
+function Remove-Search { L 'disable wsearch'; Stop-Svc WSearch }
+function Restore-Search { L 'enable wsearch'; Start-Svc WSearch 'auto' }
+$bgServices = @(
+    @('CDPSvc','demand'), @('WpnService','demand'), @('MapsBroker','auto'), @('RetailDemo','demand'),
+    @('WalletService','demand'), @('SCardSvr','demand'), @('ScDeviceEnum','demand'), @('WbioSrvc','demand'),
+    @('SensorService','demand'), @('SensorDataService','demand'), @('SensrSvc','demand'), @('PhoneSvc','demand'),
+    @('RmSvc','demand'), @('WpcMonSvc','demand'), @('DPS','auto'), @('WdiServiceHost','demand'),
+    @('WdiSystemHost','auto'), @('diagtrack','auto'), @('UnistoreSvc','demand'), @('UserDataSvc','demand'),
+    @('OneSyncSvc','demand'), @('PimIndexMaintenanceSvc','demand'), @('BcastDVRUserService','demand'),
+    @('XblAuthManager','demand'), @('XblGameSave','demand'), @('XboxNetApiSvc','demand'), @('XboxGipSvc','demand'),
+    @('GamingServices','demand'), @('GameInputSvc','demand'), @('InstallService','demand'), @('storsvc','demand'),
+    @('ClipSVC','demand'), @('wlidsvc','demand')
+)
+function Remove-BackgroundServices {
+    L 'disable background services'
+    foreach ($s in $bgServices) { Stop-Svc $s[0] }
+    New-Item 'HKLM:\SOFTWARE\CoreX' -Force | Out-Null
+    Set-ItemProperty 'HKLM:\SOFTWARE\CoreX' ServicesTrim 1 -Type DWord -Force
+}
+function Restore-BackgroundServices {
+    L 'enable background services'
+    foreach ($s in $bgServices) { & sc.exe config $s[0] start= $s[1] 2>$null | Out-Null }
+    New-Item 'HKLM:\SOFTWARE\CoreX' -Force | Out-Null
+    Set-ItemProperty 'HKLM:\SOFTWARE\CoreX' ServicesTrim 0 -Type DWord -Force
+}
 
 $items = @(
     @{Name='Microsoft Store'; Status={ if (Appx-Installed 'Microsoft.WindowsStore') {'Установлен'} else {'Удалён'} }; Del='Remove-Store'; Res='Restore-Store'},
@@ -122,6 +173,14 @@ $items = @(
     @{Name='WSL2'; Status={ if (Feature-Name 'Microsoft-Windows-Subsystem-Linux') {'Включён'} else {'Отключён'} }; Del='Remove-WSL'; Res='Restore-WSL'},
     @{Name='Speech'; Status={ if (Feature-Name 'Speech') {'Включён'} else {'Отключён'} }; Del='Remove-Speech'; Res='Restore-Speech'},
     @{Name='Windows Update'; Status={ if ((Get-Service wuauserv -ErrorAction SilentlyContinue).StartType -eq 'Disabled') {'Выключен'} else {'Включён'} }; Del='Remove-WU'; Res='Restore-WU'},
+    @{Name='Print Spooler'; Status={ if ((Get-Service Spooler -ErrorAction SilentlyContinue).StartType -eq 'Disabled') {'Выключен'} else {'Включён'} }; Del='Remove-PrintSpooler'; Res='Restore-PrintSpooler'},
+    @{Name='Windows Error Reporting'; Status={ if ((Get-Service WerSvc -ErrorAction SilentlyContinue).StartType -eq 'Disabled') {'Выключен'} else {'Включён'} }; Del='Remove-WER'; Res='Restore-WER'},
+    @{Name='Remote Registry'; Status={ if ((Get-Service RemoteRegistry -ErrorAction SilentlyContinue).StartType -eq 'Disabled') {'Выключен'} else {'Включён'} }; Del='Remove-RemoteRegistry'; Res='Restore-RemoteRegistry'},
+    @{Name='Media Sharing'; Status={ if ((Get-Service WMPNetworkSvc -ErrorAction SilentlyContinue).StartType -eq 'Disabled') {'Выключен'} else {'Включён'} }; Del='Remove-MediaSharing'; Res='Restore-MediaSharing'},
+    @{Name='Game DVR / Game Bar'; Status={ if ((Get-ItemProperty 'HKCU:\System\GameConfigStore' -Name GameDVR_Enabled -ErrorAction SilentlyContinue).GameDVR_Enabled -eq 0) {'Выключен'} else {'Включён'} }; Del='Remove-GameDVR'; Res='Restore-GameDVR'},
+    @{Name='Hibernation'; Status={ if (Test-Path "$env:SystemRoot\hiberfil.sys") {'Включена'} else {'Выключена'} }; Del='Remove-Hibernation'; Res='Restore-Hibernation'},
+    @{Name='Windows Search'; Status={ if ((Get-Service WSearch -ErrorAction SilentlyContinue).StartType -eq 'Disabled') {'Выключен'} else {'Включён'} }; Del='Remove-Search'; Res='Restore-Search'},
+    @{Name='Background services'; Status={ if ((Get-ItemProperty 'HKLM:\SOFTWARE\CoreX' -Name ServicesTrim -ErrorAction SilentlyContinue).ServicesTrim -eq 1) {'Выключены'} else {'Включены'} }; Del='Remove-BackgroundServices'; Res='Restore-BackgroundServices'},
     @{Name='Component Store (WinSxS)'; Status={ if ((Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management' -Name 'ClearPageFileAtShutdown' -ErrorAction SilentlyContinue)) {'Очищен'} else {'Присутствует'} }; Del='Remove-WinSxS'; Res='Restore-WinSxS'}
 )
 
