@@ -23,6 +23,10 @@ bool live=false,russian=true,installing=false,failed=false;
 int step=0,choice=0,percent=-1;
 int selDisk=0,diskCount=0;
 ULONGLONG diskSizes[8]{};
+bool compSel=0;
+int compIndex=0;
+bool keepComp[9]={false,false,false,false,false,false,false,false,false};
+const wchar_t* compNames[9]={L"Store",L"Xbox / GamingServices / GameInput",L"Photos, Calculator, Notepad, Paint, Terminal",L"Microsoft Defender",L"Microsoft Edge",L"OneDrive",L"BitLocker / Hyper-V / WSL2",L"Speech",L"Windows Update"};
 float scale=1,ox=0,oy=0;
 wstring status,media;
 struct View {
@@ -63,8 +67,8 @@ struct View {
         g.DrawLine(&mark,42,38,57,57);g.DrawLine(&mark,42,57,47,51);g.DrawLine(&mark,52,44,57,38);
         label(L"Core X",68,29,170,38,19,0xfff6f7fc,true);
         label(live?L"Установка":L"Предпросмотр",166,31,188,35,14,muted);
-        for(int i=0;i<2;i++)box(606.f+i*42,46,36,4,2,i<=step?accent:0x30ffffff);
-        const wchar_t* headings[]={L"Язык и клавиатура",L"Диск и установка"};
+        for(int i=0;i<3;i++)box(564.f+i*42,46,36,4,2,i<=step?accent:0x30ffffff);
+        const wchar_t* headings[]={L"Язык и клавиатура",L"Компоненты",L"Диск и установка"};
         label(headings[step],39,91,690,50,31,0xffffffff,true);
         const wchar_t* sub[]={
 #ifdef CX_WINDOWS
@@ -72,6 +76,7 @@ struct View {
 #else
             L"Рабочий стол Core X на русском. Язык базовой Windows — английский.",
 #endif
+            L"Отметьте, что нужно оставить. Всё остальное будет вырезано; вернуть можно в Core X Components.",
             L"Прямая установка через wimlib-imagex. Оболочка — Core X Shell (WinRust)"};
         label(sub[step],41,138,696,34,14,muted);
         if(step==0){
@@ -86,6 +91,17 @@ struct View {
                 Pen ring(selected?accent:muted,1.6f);g.DrawEllipse(&ring,685.f,y+28,18.f,18.f);
                 if(selected){SolidBrush b(accent);g.FillEllipse(&b,689.f,y+32,10.f,10.f);}
             }
+        } else if(step==1){
+            for(int i=0;i<9;++i){
+                int col=i/5,row=i%5;
+                float x=44+col*350.f,y=176+row*42.f;
+                if(i==compIndex)box(x-6,y-4,338,30,8,0x00000000,0x55bbd6ff);
+                bool on=keepComp[i];
+                box(x,y,22,22,6,on?0xffbbd6ff:0x18ffffff,on?0xffbbd6ff:0x40ffffff);
+                if(on)label(L"✓",x,y,22,22,16,0xff121b27,true,true);
+                label(compNames[i],x+30,y-2,300,26,13,0xfff4f6ff);
+            }
+            label(L"По умолчанию всё вырезано. Пробел/↑↓ — выбрать, клик — переключить.",44,384,690,24,13,muted);
         } else {
             int rows=std::min(diskCount,4);
             for(int i=0;i<rows;++i){
@@ -114,14 +130,14 @@ struct View {
             if(percent>=0)box(40,452,690*std::clamp(percent,0,100)/100.f,8,4,accent);
             label(percent>=0?std::to_wstring(percent)+L"%":L"",40,466,690,22,13,muted,false,true);
         } else {
-            label(failed?status:(L"Шаг "+std::to_wstring(step+1)+L" из 2"),40,410,690,34,15,failed?0xffff9a9a:muted);
+            label(failed?status:(L"Шаг "+std::to_wstring(step+1)+L" из 3"),40,410,690,34,15,failed?0xffff9a9a:muted);
             if(!failed){
                 if(step){
                     box(436,419,122,44,10,0x17ffffff,0x27ffffff);
                     label(L"Назад",436,419,122,44,15,0xffffffff,true,true);
                 }
                 box(570,419,160,44,10,accent);
-                label(step==1?(live?L"Установить":L"Закрыть"):L"Далее",570,419,160,44,16,0xff121b27,true,true);
+                label(step==2?(live?L"Установить":L"Закрыть"):L"Далее",570,419,160,44,16,0xff121b27,true,true);
             }
         }
     }
@@ -233,6 +249,18 @@ void StartInstall(HWND window){
         std::ofstream mode(L"C:\\Windows\\CoreX\\shell.mode",std::ios::binary);
         mode<<"corex";
     }
+    {
+        std::ofstream cfg(L"C:\\Windows\\CoreX\\components.cmd",std::ios::binary);
+        cfg<<"@echo off\r\nset \"keep_store="<<(keepComp[0]?1:0)<<"\"\r\n"
+           <<"set \"keep_xbox="<<(keepComp[1]?1:0)<<"\"\r\n"
+           <<"set \"keep_apps="<<(keepComp[2]?1:0)<<"\"\r\n"
+           <<"set \"keep_defender="<<(keepComp[3]?1:0)<<"\"\r\n"
+           <<"set \"keep_edge="<<(keepComp[4]?1:0)<<"\"\r\n"
+           <<"set \"keep_onedrive="<<(keepComp[5]?1:0)<<"\"\r\n"
+           <<"set \"keep_features="<<(keepComp[6]?1:0)<<"\"\r\n"
+           <<"set \"keep_speech="<<(keepComp[7]?1:0)<<"\"\r\n"
+           <<"set \"keep_wu="<<(keepComp[8]?1:0)<<"\"\r\n";
+    }
     setStatus(L"Подготовка ответов…");
     std::error_code ec;fs::create_directories(L"C:\\Windows\\Panther",ec);
     if(!fs::exists(base/L"answer-full.xml")){Fail(window,L"Нет answer-full.xml в CoreXSetup.");return;}
@@ -249,7 +277,7 @@ void syncChoice(){choice=russian?0:1;}
 void select(int value){choice=value;russian=!value;}
 void proceed(HWND window){
     if(installing||failed)return;
-    if(step<1){++step;syncChoice();return;}
+        if(step<2){++step;syncChoice();return;}
     if(!live){DestroyWindow(window);return;}
     StartInstall(window);
 }
@@ -278,7 +306,9 @@ LRESULT CALLBACK proc(HWND window,UINT msg,WPARAM key,LPARAM data){
         if(key==VK_RETURN)proceed(window);
         else if((key==VK_LEFT||key==VK_BACK||key==VK_ESCAPE)&&step){--step;syncChoice();}
         else if((key==VK_UP||key==VK_DOWN||key==VK_SPACE||key==VK_TAB)&&step==0)select(1-choice);
-        else if((key==VK_UP||key==VK_DOWN)&&step==1&&diskCount>1){ selDisk=(selDisk+(key==VK_DOWN?1:diskCount-1))%diskCount; }
+        else if((key==VK_UP||key==VK_DOWN)&&step==1){ compIndex=(compIndex+(key==VK_DOWN?1:8))%9; }
+        else if((key==VK_SPACE||key==VK_TAB)&&step==1){ keepComp[compIndex]=!keepComp[compIndex]; }
+        else if((key==VK_UP||key==VK_DOWN)&&step==2&&diskCount>1){ selDisk=(selDisk+(key==VK_DOWN?1:diskCount-1))%diskCount; }
         else return 0;
         break;
     case WM_LBUTTONUP:{
@@ -286,7 +316,8 @@ LRESULT CALLBACK proc(HWND window,UINT msg,WPARAM key,LPARAM data){
         float x=(LOWORD(data)-ox)/scale,y=(HIWORD(data)-oy)/scale;
         if(step==0&&x>=40&&x<730&&y>=207&&y<281)select(0);
         else if(step==0&&x>=40&&x<730&&y>=293&&y<367)select(1);
-        else if(step==1&&x>=40&&x<730&&y>=176&&y<176+std::min(diskCount,4)*56.f){int i=int((y-176)/56.f);if(i>=0&&i<diskCount)selDisk=i;}
+        else if(step==1&&y>=170&&y<176+5*42){ int col=(x>=394)?1:0; int row=int((y-176)/42.f); int i=col*5+row; if(i>=0&&i<9){compIndex=i;keepComp[i]=!keepComp[i];} }
+        else if(step==2&&x>=40&&x<730&&y>=176&&y<176+std::min(diskCount,4)*56.f){int i=int((y-176)/56.f);if(i>=0&&i<diskCount)selDisk=i;}
         else if(step&&x>=436&&x<558&&y>=419&&y<=463){--step;syncChoice();}
         else if(x>=570&&x<730&&y>=419&&y<=463)proceed(window);
         else return 0;
@@ -340,7 +371,7 @@ int run(HINSTANCE instance,wstring arg){
     sky=std::make_unique<Bitmap>((base/L"summit.jpg").c_str());
     glass=std::make_unique<Bitmap>((base/L"glass.jpg").c_str());
     if(arg.rfind(L"--render",0)==0){
-        if(arg.size()>8){step=arg[8]-L'0';if(step<0||step>1)step=0;}
+        if(arg.size()>8){step=arg[8]-L'0';if(step<0||step>2)step=0;}
         syncChoice();
         Bitmap bmp(1280,800,PixelFormat32bppPARGB);
         {Graphics g(&bmp);View{g}.draw(1280,800);}

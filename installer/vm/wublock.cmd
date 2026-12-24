@@ -49,8 +49,11 @@ sc.exe stop BITS >> "%log%" 2>&1
 sc.exe stop InstallService >> "%log%" 2>&1
 sc.exe config wuauserv start= disabled >> "%log%" 2>&1
 sc.exe config UsoSvc start= disabled >> "%log%" 2>&1
+sc.exe config WaaSMedicSvc start= disabled >> "%log%" 2>&1
+sc.exe config DoSvc start= disabled >> "%log%" 2>&1
 reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\wuauserv" /v Start /t REG_DWORD /d 4 /f >> "%log%" 2>&1
 reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\UsoSvc" /v Start /t REG_DWORD /d 4 /f >> "%log%" 2>&1
 reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\WaaSMedicSvc" /v Start /t REG_DWORD /d 4 /f >> "%log%" 2>&1
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\DoSvc" /v Start /t REG_DWORD /d 4 /f >> "%log%" 2>&1
 echo [%date% %time%] wublock done >> "%log%"
 exit /b 0

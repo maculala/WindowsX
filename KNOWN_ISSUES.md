@@ -1,5 +1,13 @@
 # KNOWN_ISSUES.md
 
+## 2026-12-24 · Core X WinRust C55–C64
+
+* **GameInput (GameInputRedist/GameInputSvc) отсутствует**: базовая LTSC его не содержит, пакет в Store/berrytool не найден. GamingServices, Xbox Identity, TCUI, Store установлены.
+* **TCUI автоматически**: `store.ps1` в session 0 не может `Add-AppxPackage`; исправлено установкой TCUI/Terminal из `trim.cmd` в задаче `CoreXTrim` с `/it` (проверено в C63 вручную; C64 не тестировался).
+* **StartMenuExperienceHost/SearchHost (100+174 МБ) возвращаются** при открытии «Пуска» WinRust; `CoreXTrim` убивает их только при входе.
+* **C64 не прогнан** полным циклом после последней правки; предыдущий C63 проверен (GamingServices OK, WU Start=4, TCUI после ручного trim /it OK).
+
+
 ## 2026-12-22 · Core X Matte C38–C46 (финал C46)
 
 * **OOBE «Still working…» (дефект 44) — причина найдена и закрыта в C41–C46.** `theme.cmd` (RunOnce первого
@@ -151,3 +159,18 @@
 ## Правило
 
 Любой новый блокер обязан попасть сюда в тот же день, когда обнаружен.
+
+
+## 2026-12-24 · C65
+
+* **GameInput решён**: GameInputRedist.msi из NuGet Microsoft.GameInput 4.0.302 установлен в postsetup; GameInputSvc Running.
+* **TCUI решён**: CoreXTrim с `/it` ставит TCUI/Terminal в сессии пользователя; C65 проверен, TCUI Status OK.
+* C65 проверен полным циклом; GameInput/TCUI/Store/GamingServices/WU подтверждены. StartMenu/SearchHost всё ещё возвращаются при открытии «Пуска» WinRust (память с Пуском ~1.9 ГБ).
+
+* C66: IFEO для SearchHost установлен, но Windows всё равно запускает SearchHost при поиске в «Пуске» WinRust; в покое CoreXTrim его убивает.
+
+## Ultra (C69/C70)
+- Кнопка «Вернуть Store»: исправлен `store.ps1` (`$pkgs += ,@(...)`), иначе пакеты не находились (`missing M`). Проверено в C69 после подмены скрипта.
+- C70: `build/out/CoreX-11-0_70-c.iso`, SHA-256 `e7baba74524c533521cf2557e74032fd45bdf37638ff5cc1276997c92208bac4`.
+- C70 показал BitLocker Enabled: feature-блок postsetup выполнялся после WinSxS ResetBase. В C71 блок перенесён до ResetBase; проверить BitLocker/Speech на C71.
+- BitLocker: DISM /Disable-Feature (с /Remove и без) даёт 0x800f0813 на LTSC. Функционально отключён: BDESVC disabled + FVE\DisableFVE=1 (C72); feature state остаётся Enabled. WinSxS не удаляется полностью — только StartComponentCleanup /ResetBase.

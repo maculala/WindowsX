@@ -1,5 +1,10 @@
 # PERFORMANCE.md — методика и результаты
 
+## 2026-12-24 · C57/C61 (WinRust v0.8.8)
+
+8 ГБ RAM, 4 vCPU, WHPX. C57 (без открытых PowerShell/Терминала/Пуска): **1177 МБ занято, 7009 МБ свободно**, Task Manager 13–14%. C61 с открытыми PowerShell/Терминалом/Пуском: **1897 МБ** (SearchHost 174, topbar 117, dwm 102, StartMenu 100, ShellAppRuntime 77, ShellHost 38, rust-explorer 32, rs-shell 8). WU/DoSvc/UsoSvc/edgeupdate disabled; Spooler/SysMain/WSearch/DiagTrack disabled.
+
+
 ## 2026-12-22 · C46: Core X Matte (стоковый Windows 11 Shell + Windhawk), финал
 
 8 ГБ RAM, 4 vCPU, IDE qcow2, QEMU 11.2 WHPX. Установка PE-мастером (wimlib apply ≈2:50), первый вход

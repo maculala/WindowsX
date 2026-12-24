@@ -2,7 +2,7 @@
 
 **Core X** — сборка Windows 11 Enterprise LTSC 2024 Evaluation x64 (build 26100) с собственным установщиком на WinPE (`cx-setup.exe`, без Windows Setup) и оболочкой **WinRust v0.8.8** (Core X Shell: topbar, rust-explorer, поиск, диспетчер задач, настройки) вместо стандартного Explorer.
 
-> Текущее состояние: **C56** (23.12.2026). Установщик, payload и ISO собраны; идёт проверка полного цикла установки в QEMU (TCG). Последние задокументированные измерения — C46, резервная копия C55 — `D:\CoreX-C55-backup.zip` (вне репозитория).  
+> Текущее состояние: **C66** (24.12.2026). WinRust v0.8.8, Store/Xbox/GamingServices, TSforge 90 дней. ISO: `build/out/CoreX-11-0_64-c.iso` (SHA-256 `5035b40a…c0cdf9`). C66 проверен в VM полным циклом. Измерения: `docs/measurements/2026-12-24-C63/ и C66/`.  
 > Подробное описание реализации: [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
 
 ## Что делает Core X

@@ -22,6 +22,7 @@ $pins += New-Shortcut 'Calculator' (Join-Path $env:SystemRoot 'System32\calc.exe
 $pins += New-Shortcut 'Control' (Join-Path $env:SystemRoot 'System32\control.exe')
 $pins += New-Shortcut 'Registry' (Join-Path $env:SystemRoot 'System32\regedit.exe')
 $pins += New-Shortcut 'Paint' (Join-Path $env:SystemRoot 'System32\mspaint.exe')
+$pins += New-Shortcut 'Core X Components' 'C:\Windows\CoreX\shell\CoreXComponents.exe'
 foreach ($old in 'Edge', 'Windows') {
     $stale = Join-Path $start ($old + '.lnk')
     if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Force }

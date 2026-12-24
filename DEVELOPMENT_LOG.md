@@ -1,5 +1,15 @@
 # DEVELOPMENT_LOG.md
 
+## 2026-12-24 · C55–C64: WinRust как Core X Shell, Store/Xbox, TSforge
+
+- **C56/C57**: установщик на 2 шага (язык → диск), чистый shell-payload, WinRust v0.8.8 ставится автоматически; TSforge даёт 90 дней (watermark снят), Edge удалён, автологин.
+- **C58–C60**: возвращены Store, StorePurchaseApp, DesktopAppInstaller, Xbox Identity/TCUI, Photos, Calculator, Notepad, Paint, Terminal (LTSC-база их не содержит). Нужны интерактивные задачи `CoreXStore` (`/it`) и `CoreXTrim` (`/it`) для Add-AppxPackage в сессии пользователя.
+- **C61**: `wuauserv Start=4`; DoSvc/UsoSvc/edgeupdate disabled; память C57 ~1177 МБ (без окон), с открытым Пуском/терминалом ~1.9 ГБ.
+- **C62**: ретраи Store-пакетов (TCUI/Terminal).
+- **C63**: добавлен **GamingServices 39.120.8001.0** (197 МБ, скачан через berrytool API, sha256 совпал), TCUI ставится после исправления `CoreXTrim` с `/it`; WU disabled.
+- **C64** (финал): `build/out/CoreX-11-0_64-c.iso`, sha256 `5035b40a…c0cdf9`; включён `/it` для CoreXTrim. Полный цикл C64 не прогонялся.
+
+
 ## 2026-12-22 · C38–C46: финал ветки «матовое чёрное стекло» (Core X Shell, стоковый Shell + Windhawk)
 
 **C38:** `windhawk_setup` заменён на официальный офлайн-установщик `windhawk_setup_offline.exe /S /STANDARD`
