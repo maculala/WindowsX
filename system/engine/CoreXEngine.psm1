@@ -569,6 +569,7 @@ function Set-CxTaskDisabled {
     param([string]$Path, [string]$Module)
     $before = Get-CxTaskRaw -Path $Path
     if (-not $before.existed) { Write-CxLog "task not present: $Path [$Module]"; return }
+    if (-not $before.enabled) { return }
     $file = Get-CxTaskSnapshotFile -Path $Path -Before $before
     Add-CxChange @{ kind = 'task'; path = $Path; module = $Module; before = @{ existed = $true; enabled = $before.enabled }; beforeXml = $file }
     if ($before.enabled) { Stop-CxTaskRaw -Path $Path; Write-CxLog "task disabled: $Path [$Module]" }
@@ -579,6 +580,11 @@ function Restore-CxTaskBaseline {
     $entry = Find-CxBaselineTask -Baseline $Baseline -Path $Path
     if ($null -eq $entry) { Add-CxWarning "no task baseline for $Path"; return }
     $before = Get-CxTaskRaw -Path $Path
+    if ([bool]$entry.existed) {
+        if ($before.existed -and ($before.enabled -eq [bool]$entry.enabled)) { return }
+    } elseif (-not $before.existed) {
+        return
+    }
     $file = Get-CxTaskSnapshotFile -Path $Path -Before $before
     Add-CxChange @{ kind = 'task'; path = $Path; module = $Module; before = @{ existed = $before.existed; enabled = $before.enabled }; beforeXml = $file }
     Restore-CxTaskRaw -Path $Path -BaselineEntry $entry
@@ -609,6 +615,7 @@ function Write-CxHostsRaw {
 function Set-CxHostsBlock {
     param([string]$Marker, [string[]]$Domains, [string]$Module)
     $before = Read-CxHosts
+    if ($before -match [regex]::Escape($Marker)) { return }
     $file = Join-Path (Ensure-CxTxDir) ('hosts-' + ([guid]::NewGuid().ToString('N').Substring(0, 8)) + '.orig')
     [System.IO.File]::WriteAllText($file, $before, (New-Object System.Text.UTF8Encoding($false)))
     Add-CxChange @{ kind = 'hosts'; module = $Module; beforeFile = $file }
@@ -1898,8 +1905,19 @@ function Get-CxModuleRebootNeed {
     return $false
 }
 
+function Remove-CxSelfHealTask {
+    if ($script:Cx.Mode -ne 'Live') { return }
+    try {
+        $q = Invoke-CxNative -File "$env:SystemRoot\System32\schtasks.exe" -Arguments @('/query', '/tn', 'CoreXSelfHeal')
+        if ($q.Code -eq 0) {
+            [void](Invoke-CxNative -File "$env:SystemRoot\System32\schtasks.exe" -Arguments @('/delete', '/tn', 'CoreXSelfHeal', '/f'))
+            Write-CxLog 'self-heal task removed'
+        }
+    } catch { }
+}
+
 function Invoke-CxApplyPlan {
-    param([string]$SelectionPath = '', [string]$Profile = '', [switch]$DryRun, [switch]$NoReboot)
+    param([string]$SelectionPath = '', [string]$Profile = '', [switch]$DryRun, [switch]$NoReboot, [string]$InteractiveUser = '', [switch]$SkipIfNoChange, [string]$HistoryTag = '')
     $Catalog = Get-CxCatalog
     $Selection = Resolve-CxSelection -Catalog $Catalog -SelectionPath $SelectionPath -Profile $Profile
     $script:Cx.Selection = $Selection
@@ -1917,6 +1935,7 @@ function Invoke-CxApplyPlan {
     $prevModules = @{}
     if ($null -ne $prevState -and $null -ne (Get-CxProp $prevState 'modules')) { $prevModules = $prevState.modules }
     $prevShell = if ($prevState) { [string](Get-CxProp $prevState 'shellMode' '') } else { '' }
+    $prevRestored = if ($prevState) { [bool](Get-CxProp $prevState 'restoredAll' $false) } else { $false }
     $script:Cx.Changes = New-Object System.Collections.ArrayList
     $script:Cx.Warnings = New-Object System.Collections.ArrayList
     $script:Cx.TxId = $null; $script:Cx.TxDir = $null
@@ -1936,6 +1955,17 @@ function Invoke-CxApplyPlan {
         }
     }
     $finished = [DateTime]::UtcNow.ToString('o')
+    if ($SkipIfNoChange -and $errors.Count -eq 0 -and $script:Cx.Changes.Count -eq 0) {
+        if ($NoReboot -and $script:Cx.Mode -eq 'Live') {
+            $selfheal = Invoke-CxNative -File "$env:SystemRoot\System32\schtasks.exe" -Arguments @('/query', '/tn', 'CoreXSelfHeal')
+            if ($selfheal.Code -eq 0) {
+                [void](Invoke-CxNative -File "$env:SystemRoot\System32\schtasks.exe" -Arguments @('/delete', '/tn', 'CoreXSelfHeal', '/f'))
+                Write-CxLog 'self-heal task removed: no changes needed'
+            }
+        }
+        Write-CxLog ("apply skipped: no changes for selection (profile={0})" -f (Get-CxProp $Selection 'profile'))
+        return @{ ok = $true; skipped = $true; errors = @(); warnings = @($script:Cx.Warnings); activeControlSet = (Get-CxActiveControlSet); opsPlanned = $Plan.Count; opsApplied = $executed; changes = @(); stateChanged = $false; rebootScheduled = $false; transactionId = $null }
+    }
     $stateObj = @{
         schema = 'corex/state.v1'
         catalogVersion = $Catalog.CatalogVersion
@@ -1958,14 +1988,14 @@ function Invoke-CxApplyPlan {
         $hist = @{ schema = 'corex/history.v1'; transactions = New-CxList }
         $oldHist = Get-CxHistory
         if ($oldHist -and $oldHist.transactions) { $hist.transactions = $oldHist.transactions }
-        [void]$hist.transactions.Add(@{ id = $txId; action = 'apply'; startedAtUtc = $started; finishedAtUtc = $finished; status = 'failed'; undone = $false; shellMode = $Selection.shellMode; selectionProfile = (Get-CxProp $Selection 'profile'); changes = @($script:Cx.Changes); errors = @($errors); prevModules = $prevModules; prevShellMode = $prevShell })
+        [void]$hist.transactions.Add(@{ id = $txId; action = 'apply'; startedAtUtc = $started; finishedAtUtc = $finished; status = 'failed'; undone = $false; shellMode = $Selection.shellMode; selectionProfile = (Get-CxProp $Selection 'profile'); changes = @($script:Cx.Changes); errors = @($errors); prevModules = $prevModules; prevShellMode = $prevShell; prevRestoredAll = $prevRestored; tag = $HistoryTag })
         Write-CxHistory -History $hist
         return @{ ok = $false; errors = @($errors); warnings = @($script:Cx.Warnings); activeControlSet = (Get-CxActiveControlSet); opsApplied = $executed; changes = @($script:Cx.Changes); stateChanged = $false }
     }
     $hist = @{ schema = 'corex/history.v1'; transactions = New-CxList }
     $oldHist = Get-CxHistory
     if ($oldHist -and $oldHist.transactions) { $hist.transactions = $oldHist.transactions }
-    [void]$hist.transactions.Add(@{ id = $txId; action = 'apply'; startedAtUtc = $started; finishedAtUtc = $finished; status = 'applied'; undone = $false; shellMode = $Selection.shellMode; selectionProfile = (Get-CxProp $Selection 'profile'); changes = @($script:Cx.Changes); errors = @(); prevModules = $prevModules; prevShellMode = $prevShell })
+    [void]$hist.transactions.Add(@{ id = $txId; action = 'apply'; startedAtUtc = $started; finishedAtUtc = $finished; status = 'applied'; undone = $false; shellMode = $Selection.shellMode; selectionProfile = (Get-CxProp $Selection 'profile'); changes = @($script:Cx.Changes); errors = @(); prevModules = $prevModules; prevShellMode = $prevShell; prevRestoredAll = $prevRestored; tag = $HistoryTag })
     Write-CxHistory -History $hist
     Write-CxState -State $stateObj
     Save-CxFake
@@ -1984,8 +2014,8 @@ function Invoke-CxApplyPlan {
         if ($SelectionPath) { $selArg = ' -Selection "' + $SelectionPath + '"' }
         elseif ($Profile) { $selArg = ' -Profile "' + $Profile + '"' }
         try {
-            $taskArg = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $env:SystemRoot + '\CoreX\system\engine\CoreXEngine.ps1" -ApplyPlan' + $selArg + ' -Phases all -NoReboot'
-            $selfHealUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+            $taskArg = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $env:SystemRoot + '\CoreX\system\engine\CoreXEngine.ps1" -ApplyPlan' + $selArg + ' -Phases all -NoReboot -SkipIfNoChange -HistoryTag self-heal'
+            $selfHealUser = if ($InteractiveUser) { $InteractiveUser } else { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name }
             $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $taskArg
             $trg = New-ScheduledTaskTrigger -AtLogOn
             $prn = New-ScheduledTaskPrincipal -UserId $selfHealUser -LogonType Interactive -RunLevel Highest
@@ -2034,6 +2064,7 @@ function Get-CxBaselineNeedsVault {
 function Invoke-CxRestoreAll {
     param([switch]$NoReboot)
     $Catalog = Get-CxCatalog
+    Remove-CxSelfHealTask
     $Baseline = Get-CxBaseline
     if ($null -eq $Baseline) { throw 'baseline-online.json not found: nothing to restore' }
     if (Get-CxBaselineNeedsVault -Baseline $Baseline) { [void](Test-CxVault) }
@@ -2041,6 +2072,7 @@ function Invoke-CxRestoreAll {
     $prevModules = @{}
     if ($null -ne $prevState -and $null -ne (Get-CxProp $prevState 'modules')) { $prevModules = $prevState.modules }
     $prevShell = if ($prevState) { [string](Get-CxProp $prevState shellMode '') } else { '' }
+    $prevRestored = if ($prevState) { [bool](Get-CxProp $prevState 'restoredAll' $false) } else { $false }
     $script:Cx.Changes = New-Object System.Collections.ArrayList
     $script:Cx.Warnings = New-Object System.Collections.ArrayList
     $script:Cx.TxId = $null; $script:Cx.TxDir = $null
@@ -2073,6 +2105,9 @@ function Invoke-CxRestoreAll {
         try {
             $key = (Get-CxActiveControlSet) + '\Services\' + $s.name
             $cur = Get-CxRegEntryRaw -Hive 'SYSTEM' -Key $key -Name 'Start'
+            # Per-user template instances are ephemeral; restore them only if they still exist,
+            # never create stale Name_<hex> service keys.
+            if ([string]$s.name -match '_[0-9a-fA-F]{4,12}$' -and -not $cur.existed) { continue }
             $hint = Get-CxDefenderTargetHint -Hive 'SYSTEM' -Key $key -Name 'Start'
             $modName = if ($hint) { $hint } else { 'restore_all' }
             if ($null -ne $s.start) {
@@ -2212,7 +2247,7 @@ function Invoke-CxRestoreAll {
     $hist = @{ schema = 'corex/history.v1'; transactions = New-CxList }
     $oldHist = Get-CxHistory
     if ($oldHist -and $oldHist.transactions) { $hist.transactions = $oldHist.transactions }
-    [void]$hist.transactions.Add(@{ id = $txId; action = 'restore_all'; startedAtUtc = $started; finishedAtUtc = $finished; status = 'applied'; undone = $false; shellMode = (Get-CxCurrentShellMode); changes = @($script:Cx.Changes); errors = @(); prevModules = $prevModules; prevShellMode = $prevShell })
+    [void]$hist.transactions.Add(@{ id = $txId; action = 'restore_all'; startedAtUtc = $started; finishedAtUtc = $finished; status = 'applied'; undone = $false; shellMode = (Get-CxCurrentShellMode); changes = @($script:Cx.Changes); errors = @(); prevModules = $prevModules; prevShellMode = $prevShell; prevRestoredAll = $prevRestored; tag = $HistoryTag })
     Write-CxHistory -History $hist
     $stateObj = @{ schema = 'corex/state.v1'; catalogVersion = $Catalog.CatalogVersion; catalogSha256 = $Catalog.CatalogSha256; activeControlSet = (Get-CxActiveControlSet); shellMode = (Get-CxCurrentShellMode); modules = @{}; appliedPhases = @($script:Cx.Phases); baselineFile = $script:Cx.BaselinePath; lastTransaction = $txId; restoredAll = $true; updatedAtUtc = $finished }
     Write-CxState -State $stateObj
@@ -2223,32 +2258,35 @@ function Invoke-CxRestoreAll {
 function Invoke-CxUndoLast {
     param([switch]$NoReboot)
     $Catalog = Get-CxCatalog
+    Remove-CxSelfHealTask
     $hist = Get-CxHistory
     if ($null -eq $hist -or $null -eq $hist.transactions) { throw 'history.json not found: nothing to undo' }
     $arr = @($hist.transactions)
     $target = $null
     for ($i = $arr.Count - 1; $i -ge 0; $i--) {
-        if (-not [bool](Get-CxProp $arr[$i] 'undone' $false) -and [string]$arr[$i].action -ne 'undo') { $target = $arr[$i]; break }
+        if (-not [bool](Get-CxProp $arr[$i] 'undone' $false) -and [string]$arr[$i].action -ne 'undo' -and [string](Get-CxProp $arr[$i] 'tag' '') -ne 'self-heal') { $target = $arr[$i]; break }
     }
     if ($null -eq $target) { throw 'nothing to undo' }
     $script:Cx.Changes = New-Object System.Collections.ArrayList
     $script:Cx.Warnings = New-Object System.Collections.ArrayList
+    $reversedCount = @($target.changes).Count
     Undo-CxChanges -Changes ([array]$target.changes)
     $target.undone = $true
     $txList = New-Object System.Collections.ArrayList
     foreach ($t in $arr) { [void]$txList.Add($t) }
     $hist.transactions = $txList
     $txId = (Get-Date -Format 'yyyyMMddTHHmmssfff') + '-' + ([guid]::NewGuid().ToString('N').Substring(0, 8))
-    [void]$hist.transactions.Add(@{ id = $txId; action = 'undo'; undone = $false; targetTransaction = [string]$target.id; createdAtUtc = [DateTime]::UtcNow.ToString('o'); changes = @($script:Cx.Changes); errors = @() })
+    [void]$hist.transactions.Add(@{ id = $txId; action = 'undo'; undone = $false; targetTransaction = [string]$target.id; createdAtUtc = [DateTime]::UtcNow.ToString('o'); changes = @($target.changes); errors = @() })
     Write-CxHistory -History $hist
     $prevModules = Get-CxProp $target 'prevModules'
     $prevShell = [string](Get-CxProp $target 'prevShellMode' '')
+    $prevRestored = [bool](Get-CxProp $target 'prevRestoredAll' $false)
     if ($null -ne $prevModules) {
-        $stateObj = @{ schema = 'corex/state.v1'; catalogVersion = $Catalog.CatalogVersion; catalogSha256 = $Catalog.CatalogSha256; activeControlSet = (Get-CxActiveControlSet); shellMode = $prevShell; modules = $prevModules; appliedPhases = @($script:Cx.Phases); baselineFile = $script:Cx.BaselinePath; lastTransaction = $txId; restoredAll = $false; updatedAtUtc = [DateTime]::UtcNow.ToString('o') }
+        $stateObj = @{ schema = 'corex/state.v1'; catalogVersion = $Catalog.CatalogVersion; catalogSha256 = $Catalog.CatalogSha256; activeControlSet = (Get-CxActiveControlSet); shellMode = $prevShell; modules = $prevModules; appliedPhases = @($script:Cx.Phases); baselineFile = $script:Cx.BaselinePath; lastTransaction = $txId; restoredAll = $prevRestored; updatedAtUtc = [DateTime]::UtcNow.ToString('o') }
         Write-CxState -State $stateObj
     }
     Save-CxFake
-    return @{ ok = $true; undoneTransaction = [string]$target.id; action = [string]$target.action; undoTransaction = $txId; warnings = @($script:Cx.Warnings); changesReversed = @($script:Cx.Changes).Count }
+    return @{ ok = $true; undoneTransaction = [string]$target.id; action = [string]$target.action; undoTransaction = $txId; warnings = @($script:Cx.Warnings); changesReversed = $reversedCount; changes = @($target.changes) }
 }
 
 function Invoke-CxVerifySelection {
@@ -2292,6 +2330,9 @@ function Invoke-CxVerifyAll {
     }
     foreach ($s in @($Baseline.services)) {
         if (-not $s.existed) { continue }
+        # Per-user service template instances (Name_<hex>) are created/removed by Windows at
+        # logon/logoff; they are not stable factory state. Base templates are verified instead.
+        if ([string]$s.name -match '_[0-9a-fA-F]{4,12}$') { continue }
         $checked++
         $key = (Get-CxActiveControlSet) + '\Services\' + $s.name
         $cur = Get-CxRegEntryRaw -Hive 'SYSTEM' -Key $key -Name 'Start'
@@ -2341,6 +2382,42 @@ function Invoke-CxVerifyAll {
     return @{ ok = ($diffs.Count -eq 0); checked = $checked; diffs = @($diffs); activeControlSet = (Get-CxActiveControlSet); baselineFile = $script:Cx.BaselinePath }
 }
 
+function Invoke-CxVerifyDrift {
+    $Catalog = Get-CxCatalog
+    $State = Get-CxState
+    if ($null -eq $State) { throw 'state.json not found: nothing to verify for drift' }
+    if ([bool](Get-CxProp $State 'restoredAll' $false)) {
+        $r = Invoke-CxVerifyAll
+        return @{ ok = [bool]$r.ok; drift = (-not [bool]$r.ok); mode = 'baseline'; checkedConditions = [int]$r.checked; diffs = @($r.diffs); shellMode = (Get-CxCurrentShellMode); activeControlSet = [string]$r.activeControlSet; restoredAll = $true; source = 'state.json' }
+    }
+    $stateModules = Get-CxProp $State 'modules'
+    if ($null -eq $stateModules) { throw 'state.json has no modules map' }
+    $selShell = [string](Get-CxProp $State 'shellMode' '')
+    $enabled = New-Object System.Collections.ArrayList
+    foreach ($m in $Catalog.Modules) {
+        if ([bool](Get-CxProp $stateModules ([string]$m.id) $false)) { [void]$enabled.Add([string]$m.id) }
+    }
+    foreach ($o in $Catalog.ShellModes.options) {
+        if ($o.id -eq $selShell -and ($enabled -notcontains $o.module)) { [void]$enabled.Add($o.module) }
+    }
+    $sel = @{ schema = 'corex/selection.v1'; profile = $null; shellMode = $selShell; enabled = @($enabled) }
+    $Baseline = Get-CxBaseline -CreateIfMissing
+    $enabledSet = Get-CxSelectionEnabledSet -Selection $sel
+    $diffs = @()
+    $checked = 0
+    foreach ($m in $Catalog.Modules) {
+        $desired = if ($enabledSet.ContainsKey([string]$m.id)) { 'enabled' } else { 'disabled' }
+        foreach ($c in @($m.verify)) {
+            $when = Get-CxProp $c 'when'
+            if ($when -and ([string]$when -ne $desired)) { continue }
+            $checked++
+            try { $ok = Test-CxCondition -Condition $c -Catalog $Catalog -Baseline $Baseline } catch { $ok = $false }
+            if (-not $ok) { $diffs += @{ module = [string]$m.id; desired = $desired; condition = $c } }
+        }
+    }
+    return @{ ok = ($diffs.Count -eq 0); drift = ($diffs.Count -gt 0); mode = 'state'; checkedConditions = $checked; diffs = @($diffs); shellMode = $selShell; activeControlSet = (Get-CxActiveControlSet); restoredAll = $false; source = 'state.json' }
+}
+
 function Invoke-CxMain {
     param(
         [switch]$ApplyPlan,
@@ -2348,6 +2425,7 @@ function Invoke-CxMain {
         [switch]$UndoLast,
         [switch]$VerifyAll,
         [switch]$VerifySelection,
+        [switch]$VerifyDrift,
         [string]$Selection = '',
         [string]$Profile = '',
         [string]$Catalog = 'C:\Windows\CoreX\catalog\components.json',
@@ -2360,9 +2438,12 @@ function Invoke-CxMain {
         [string]$Phases = 'all',
         [switch]$DryRun,
         [switch]$NoReboot,
+        [switch]$SkipIfNoChange,
         [switch]$UseTi,
         [switch]$NoTi,
-        [switch]$VerboseTi
+        [switch]$VerboseTi,
+        [string]$InteractiveUser = '',
+        [string]$HistoryTag = ''
     )
     Initialize-CxEngine -StateDir $StateDir -CoreXRoot $CoreXRoot -CatalogPath $Catalog -VaultPath $VaultPath -ManifestPath $ManifestPath -OfflineBaselinePath $OfflineBaseline -FakeSystemPath $FakeSystem -Phases @($Phases) -UseTi:$UseTi
     $script:Cx.TiPath = Join-Path $CoreXRoot 'bin\corex-ti.exe'
@@ -2375,7 +2456,7 @@ function Invoke-CxMain {
     $code = 0
     try {
         if ($ApplyPlan) {
-            $result = Invoke-CxApplyPlan -SelectionPath $Selection -Profile $Profile -DryRun:$DryRun -NoReboot:$NoReboot
+            $result = Invoke-CxApplyPlan -SelectionPath $Selection -Profile $Profile -DryRun:$DryRun -NoReboot:$NoReboot -InteractiveUser $InteractiveUser -SkipIfNoChange:$SkipIfNoChange -HistoryTag $HistoryTag
             if (-not $result.ok) { $code = 1 }
         } elseif ($RestoreAll) {
             $result = Invoke-CxRestoreAll -NoReboot:$NoReboot
@@ -2388,8 +2469,11 @@ function Invoke-CxMain {
         } elseif ($VerifySelection) {
             $result = Invoke-CxVerifySelection -SelectionPath $Selection -Profile $Profile
             if (-not $result.ok) { $code = 1 }
+        } elseif ($VerifyDrift) {
+            $result = Invoke-CxVerifyDrift
+            if (-not $result.ok) { $code = 1 }
         } else {
-            throw 'one of -ApplyPlan, -RestoreAll, -UndoLast, -VerifyAll, -VerifySelection is required'
+            throw 'one of -ApplyPlan, -RestoreAll, -UndoLast, -VerifyAll, -VerifySelection, -VerifyDrift is required'
         }
     } catch {
         $result = @{ ok = $false; error = $_.Exception.Message }
@@ -2400,4 +2484,4 @@ function Invoke-CxMain {
     return @{ exitCode = $code; result = $result }
 }
 
-Export-ModuleMember -Function Initialize-CxEngine, Invoke-CxMain, Invoke-CxApplyPlan, Invoke-CxRestoreAll, Invoke-CxUndoLast, Invoke-CxVerifyAll, Invoke-CxVerifySelection, Get-CxBaseline, Get-CxCatalog, Resolve-CxSelection, Get-CxActiveControlSet, Test-CxVault, Write-CxTextAtomic, Write-CxJsonAtomic, Get-CxCurrentShellMode, Compare-CxValueEquals, Get-CxRegEntry, Set-CxRegEntryRaw, Get-CxState, Get-CxHistory
+Export-ModuleMember -Function Initialize-CxEngine, Invoke-CxMain, Invoke-CxApplyPlan, Invoke-CxRestoreAll, Invoke-CxUndoLast, Invoke-CxVerifyAll, Invoke-CxVerifySelection, Invoke-CxVerifyDrift, Get-CxBaseline, Get-CxCatalog, Resolve-CxSelection, Get-CxActiveControlSet, Test-CxVault, Write-CxTextAtomic, Write-CxJsonAtomic, Get-CxCurrentShellMode, Compare-CxValueEquals, Get-CxRegEntry, Set-CxRegEntryRaw, Get-CxState, Get-CxHistory

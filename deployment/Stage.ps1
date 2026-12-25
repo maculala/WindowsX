@@ -1,10 +1,10 @@
-# Stage the Core X A2 runtime for the WIM/ISO build paths. ASCII-only file; PowerShell 5.1/7 compatible.
+# Stage the Core X C runtime for the WIM/ISO build paths. ASCII-only file; PowerShell 5.1/7 compatible.
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$Bin,[Parameter(Mandatory)][string]$Destination,
       [ValidateSet('minimal','full','custom')][string]$Profile='full',[switch]$WindowsShell,
       [string]$ShellDir='',
       [string]$OfflineExe='',[string]$TiExe='',[string]$Catalog='',[string]$VaultWim='',[string]$VaultManifest='',
-      [string]$EngineSource='',[string]$WimlibDir='')
+      [string]$EngineSource='',[string]$WimlibDir='',[string]$ComponentsExe='')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot\..").Path
 if(Test-Path -LiteralPath $Destination){throw "Refusing to overwrite an existing deployment $Destination"}
@@ -19,11 +19,12 @@ if(!$VaultWim){$VaultWim=Join-Path $root 'run\vault\vault.wim'}
 if(!$VaultManifest){$VaultManifest=Join-Path $root 'catalog\vault.manifest.json'}
 if(!$EngineSource){$EngineSource=Join-Path $root 'system\engine'}
 if(!$WimlibDir){$WimlibDir=Join-Path $root 'run\wimlib145'}
-foreach($f in $OfflineExe,$TiExe,$Catalog,$VaultWim,$VaultManifest,(Join-Path $WimlibDir 'wimlib-imagex.exe'),(Join-Path $WimlibDir 'libwim-15.dll'),(Join-Path $EngineSource 'CoreXEngine.ps1'),(Join-Path $EngineSource 'CoreXEngine.psm1')){
+if(!$ComponentsExe){$ComponentsExe=Join-Path $root 'run\components-target\release\CoreXComponents.exe'}
+foreach($f in $OfflineExe,$TiExe,$Catalog,$VaultWim,$VaultManifest,(Join-Path $WimlibDir 'wimlib-imagex.exe'),(Join-Path $WimlibDir 'libwim-15.dll'),(Join-Path $EngineSource 'CoreXEngine.ps1'),(Join-Path $EngineSource 'CoreXEngine.psm1'),$ComponentsExe){
     if(!(Test-Path -LiteralPath $f)){throw "Required A2 file not found: $f"}
 }
-# Legacy desktop/theme binaries (theme, wallpaper, components helper).
-$binaries=if($WindowsShell){'cx-control.exe','cx-bench.exe','summit.jpg','glass.jpg'}else{'cx-init.exe','cx-desktop.exe','cx-bench.exe','CoreXBar.exe','summit.jpg','glass.jpg'}
+# Theme assets only; the Stage C UI is the single native CoreXComponents.exe (no legacy desktop/control binaries).
+$binaries='summit.jpg','glass.jpg'
 foreach($file in $binaries){
     [IO.File]::Copy((Join-Path $Bin $file),(Join-Path $dest $file),$false)
 }
@@ -60,27 +61,18 @@ if($ShellDir -and (Test-Path -LiteralPath $ShellDir)){
     $shellRoot=(Resolve-Path -LiteralPath $ShellDir).Path
     foreach($f in Get-ChildItem -LiteralPath $shellRoot -Recurse -File){
         if($f.Name -ieq 'MAS_AIO.cmd'){continue}
+        if($f.Name -ieq 'CoreXComponents.exe'){continue}
         $rel=$f.FullName.Substring($shellRoot.Length+1)
         $t=Join-Path $shellDest $rel
         [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($t))
         [IO.File]::Copy($f.FullName,$t,$false)
     }
 }
-# Legacy Core X Components UI support files (Stage B/C replaces the UI with the engine-backed one).
-$legacy='settings\CoreXComponents.ps1','settings\Control.ps1','security\Status.psm1','system\services\Services.psm1','system\services\Optimize.ps1','system\services\policy.json','system\services\Pagefile.ps1','system\services\Strip.ps1','system\modules\ModuleManager.psm1'
-foreach($file in $legacy){
-    $src=Join-Path $root $file
-    if(!(Test-Path -LiteralPath $src)){continue}
-    $target=Join-Path $dest $file
-    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target))
-    [IO.File]::WriteAllText($target,[IO.File]::ReadAllText($src),$utf8)
-}
-$catalog=Join-Path $dest 'system\modules\manifests'
-[void][IO.Directory]::CreateDirectory($catalog)
-foreach($file in Get-ChildItem "$root\system\modules\manifests" -File -Filter '*.json'){
-    if($file.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Linked manifest'}
-    [IO.File]::Copy($file.FullName,(Join-Path $catalog $file.Name),$false)
-}
+# Stage C: the native CoreXComponents.exe is the only UI; legacy PowerShell services/security/settings
+# modules and old manifests are intentionally no longer staged.
+$shellDest=Join-Path $dest 'shell'
+[void][IO.Directory]::CreateDirectory($shellDest)
+[IO.File]::Copy($ComponentsExe,(Join-Path $shellDest 'CoreXComponents.exe'),$false)
 Get-ChildItem -LiteralPath $dest -Recurse -File | Sort-Object FullName | ForEach-Object {
     [ordered]@{name=$_.FullName.Substring($dest.Length+1);bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName).Hash}
 }

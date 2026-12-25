@@ -226,6 +226,32 @@ Describe 'CoreXEngine apply, undo, restore, verify' {
         $vv.exitCode | Should Be 0
     }
 
+    It 'VerifyDrift checks state.json, detects manual drift, and uses baseline mode after RestoreAll' {
+        $env = New-CxTestEnv 'verify-drift'
+        $sel = Join-Path $selectionsDir 'remove_all_stock.json'
+        $r = Invoke-CxTestEngine $env @{ ApplyPlan = $true; Selection = $sel }
+        $r.exitCode | Should Be 0
+        $d0 = Invoke-CxTestEngine $env @{ VerifyDrift = $true }
+        $d0.exitCode | Should Be 0
+        $d0.result.ok | Should Be $true
+        $d0.result.mode | Should Be 'state'
+        @($d0.result.diffs).Count | Should Be 0
+        $f = Get-Content -LiteralPath $env.Fake -Raw -Encoding UTF8 | ConvertFrom-Json
+        $f.registry.'SYSTEM\ControlSet001\Services\Audiosrv'.Start.value = 2
+        $f | ConvertTo-Json -Depth 14 | Set-Content -LiteralPath $env.Fake -Encoding UTF8
+        $d1 = Invoke-CxTestEngine $env @{ VerifyDrift = $true }
+        $d1.exitCode | Should Be 1
+        $d1.result.ok | Should Be $false
+        $d1.result.drift | Should Be $true
+        (@($d1.result.diffs | Where-Object { $_.module -eq 'audio' }).Count -ge 1) | Should Be $true
+        $res = Invoke-CxTestEngine $env @{ RestoreAll = $true }
+        $res.exitCode | Should Be 0
+        $d2 = Invoke-CxTestEngine $env @{ VerifyDrift = $true }
+        $d2.exitCode | Should Be 0
+        $d2.result.ok | Should Be $true
+        $d2.result.mode | Should Be 'baseline'
+    }
+
     It 'missing vault fails ApplyPlan and RestoreAll without corrupting state.json' {
         $env = New-CxTestEnv 'vault-apply' -AppxPresent
         $sel = Join-Path $selectionsDir 'remove_all_stock.json'
@@ -250,6 +276,48 @@ Describe 'CoreXEngine apply, undo, restore, verify' {
         ($res.result.error -match 'vault') | Should Be $true
         (Get-FileSha $statePath) | Should Be $stateBefore
         (Get-FileSha $env.Fake) | Should Be $fakeBefore
+    }
+
+    It 'SkipIfNoChange (self-heal) does not add an empty transaction, so UndoLast targets the real apply' {
+        $env = New-CxTestEnv 'skip-nochange'
+        $sel = Join-Path $selectionsDir 'remove_all_stock.json'
+        $r = Invoke-CxTestEngine $env @{ ApplyPlan = $true; Selection = $sel }
+        $r.exitCode | Should Be 0
+        $histPath = Join-Path $env.Dir 'history.json'
+        $histBefore = Get-Content -LiteralPath $histPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $countBefore = @($histBefore.transactions).Count
+        $statePath = Join-Path $env.Dir 'state.json'
+        $stateBefore = Get-FileSha $statePath
+        $s = Invoke-CxTestEngine $env @{ ApplyPlan = $true; Selection = $sel; SkipIfNoChange = $true }
+        $s.exitCode | Should Be 0
+        $s.result.skipped | Should Be $true
+        (@((Get-Content -LiteralPath $histPath -Raw -Encoding UTF8 | ConvertFrom-Json).transactions).Count) | Should Be $countBefore
+        (Get-FileSha $statePath) | Should Be $stateBefore
+        $u = Invoke-CxTestEngine $env @{ UndoLast = $true }
+        $u.exitCode | Should Be 0
+        $u.result.changesReversed | Should Be ($r.result.changes.Count)
+        $vv = Invoke-CxTestEngine $env @{ VerifyAll = $true }
+        $vv.exitCode | Should Be 0
+    }
+
+    It 'UndoLast skips self-heal tagged transactions and restores restoredAll across undo' {
+        $env = New-CxTestEnv 'selfheal-tag'
+        $sel = Join-Path $selectionsDir 'remove_all_stock.json'
+        $r1 = Invoke-CxTestEngine $env @{ ApplyPlan = $true; Selection = $sel }
+        $r1.exitCode | Should Be 0
+        $rest = Invoke-CxTestEngine $env @{ RestoreAll = $true }
+        $rest.exitCode | Should Be 0
+        $r2 = Invoke-CxTestEngine $env @{ ApplyPlan = $true; Selection = $sel }
+        $r2.exitCode | Should Be 0
+        $sh = Invoke-CxTestEngine $env @{ ApplyPlan = $true; Selection = $sel; HistoryTag = 'self-heal' }
+        $sh.exitCode | Should Be 0
+        $u = Invoke-CxTestEngine $env @{ UndoLast = $true }
+        $u.exitCode | Should Be 0
+        $u.result.undoneTransaction | Should Be $r2.result.transactionId
+        $state = Get-Content -LiteralPath (Join-Path $env.Dir 'state.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+        $state.restoredAll | Should Be $true
+        $vv = Invoke-CxTestEngine $env @{ VerifyAll = $true }
+        $vv.exitCode | Should Be 0
     }
 
     It 'CLI entry point returns proper exit codes' {

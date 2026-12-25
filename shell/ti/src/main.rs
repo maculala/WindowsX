@@ -475,7 +475,7 @@ mod imp {
         let _ = run(&["/run", "/tn", &task]);
         let start = Instant::now();
         let mut result: Option<String> = None;
-        while start.elapsed() < Duration::from_secs(180) {
+        while start.elapsed() < Duration::from_secs(1800) {
             if res.exists() {
                 if let Ok(text) = fs::read_to_string(&res) {
                     if !text.trim().is_empty() {
@@ -496,7 +496,7 @@ mod imp {
             Some(t) => t,
             None => {
                 return Err(format!(
-                    "SYSTEM helper produced no result within 180s: {}",
+                    "SYSTEM helper produced no result within 1800s: {}",
                     out_text.trim()
                 ))
             }

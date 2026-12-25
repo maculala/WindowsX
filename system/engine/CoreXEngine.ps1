@@ -11,6 +11,7 @@ param(
     [switch]$UndoLast,
     [switch]$VerifyAll,
     [switch]$VerifySelection,
+    [switch]$VerifyDrift,
     [string]$Selection = '',
     [string]$Profile = '',
     [string]$Catalog = 'C:\Windows\CoreX\catalog\components.json',
@@ -23,17 +24,20 @@ param(
     [string]$Phases = 'all',
     [switch]$DryRun,
     [switch]$NoReboot,
+    [switch]$SkipIfNoChange,
     [switch]$UseTi,
     [switch]$NoTi,
     [switch]$VerboseTi,
+    [string]$InteractiveUser = '',
+    [string]$HistoryTag = '',
     [string]$OutFile = ''
 )
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'CoreXEngine.psm1') -Force
-$r = Invoke-CxMain -ApplyPlan:$ApplyPlan -RestoreAll:$RestoreAll -UndoLast:$UndoLast -VerifyAll:$VerifyAll -VerifySelection:$VerifySelection `
+$r = Invoke-CxMain -ApplyPlan:$ApplyPlan -RestoreAll:$RestoreAll -UndoLast:$UndoLast -VerifyAll:$VerifyAll -VerifySelection:$VerifySelection -VerifyDrift:$VerifyDrift `
     -Selection $Selection -Profile $Profile -Catalog $Catalog -StateDir $StateDir -CoreXRoot $CoreXRoot `
     -VaultPath $VaultPath -ManifestPath $ManifestPath -OfflineBaseline $OfflineBaseline -FakeSystem $FakeSystem `
-    -Phases $Phases -DryRun:$DryRun -NoReboot:$NoReboot -UseTi:$UseTi -NoTi:$NoTi -VerboseTi:$VerboseTi
+    -Phases $Phases -DryRun:$DryRun -NoReboot:$NoReboot -SkipIfNoChange:$SkipIfNoChange -UseTi:$UseTi -NoTi:$NoTi -VerboseTi:$VerboseTi -InteractiveUser $InteractiveUser -HistoryTag $HistoryTag
 $json = $r.result | ConvertTo-Json -Depth 14
 if ($OutFile) {
     $dir = Split-Path -Parent $OutFile

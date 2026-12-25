@@ -1,0 +1,377 @@
+{
+    "name":  "probe",
+    "time":  "2026-12-25T20:48:15.6364776+03:00",
+    "user":  "COREX\\bob",
+    "psroot":  "D:\\",
+    "applied":  "applied=2026-12-25T20:36:57.7208509+03:00 exe=F2AB3D0A6AE87B4217B62697E6EF8B072CC2DA0A60A0C4FF088D8BC1D485C563 psm1=60C2C219430AAD98DB46B773A0EB61F54A5DA618629226460423B4AC26C53AE0 ti=E00BDC647290319C24F6D6B2ABD73EB298AAF43639CD0E0D17121861745956F0",
+    "state":  {
+                  "appliedPhases":  [
+                                        "offline",
+                                        "postsetup",
+                                        "runtime"
+                                    ],
+                  "baselineFile":  "C:\\Windows\\CoreX\\baseline-online.json",
+                  "catalogSha256":  "d675c3c5d065b7faec1a584eac25a193ecc5017b2d65d528ff4d20eee2cb538f",
+                  "updatedAtUtc":  "2026-12-25T17:40:28.6307482Z",
+                  "restoredAll":  true,
+                  "shellMode":  "stock_explorer",
+                  "activeControlSet":  "ControlSet001",
+                  "schema":  "corex/state.v1",
+                  "lastTransaction":  "C:\\Windows\\CoreX\\transactions\\20261225T204023621-789a48ec",
+                  "modules":  {
+
+                              },
+                  "catalogVersion":  "2026-12-25-a2"
+              },
+    "history":  [
+                    {
+                        "id":  "20261225T194739491-e4790f74",
+                        "action":  "undo",
+                        "status":  null,
+                        "undone":  false,
+                        "changes":  0,
+                        "errors":  0,
+                        "started":  null,
+                        "finished":  null,
+                        "target":  "C:\\Windows\\CoreX\\transactions\\20261225T194418861-fc7b1d16",
+                        "prevShell":  null,
+                        "prevRestored":  null,
+                        "tag":  null
+                    },
+                    {
+                        "id":  "C:\\Windows\\CoreX\\transactions\\20261225T195414515-6f6642e8",
+                        "action":  "restore_all",
+                        "status":  "applied",
+                        "undone":  false,
+                        "changes":  119,
+                        "errors":  0,
+                        "started":  "2026-12-25T16:54:14.5485536Z",
+                        "finished":  "2026-12-25T16:54:39.6782564Z",
+                        "target":  null,
+                        "prevShell":  "light_explorer",
+                        "prevRestored":  false,
+                        "tag":  null
+                    },
+                    {
+                        "id":  "C:\\Windows\\CoreX\\transactions\\20261225T201616624-2325e46c",
+                        "action":  "restore_all",
+                        "status":  "applied",
+                        "undone":  false,
+                        "changes":  1,
+                        "errors":  0,
+                        "started":  "2026-12-25T17:16:16.7219916Z",
+                        "finished":  "2026-12-25T17:16:20.9304407Z",
+                        "target":  null,
+                        "prevShell":  "stock_explorer",
+                        "prevRestored":  true,
+                        "tag":  null
+                    },
+                    {
+                        "id":  "C:\\Windows\\CoreX\\transactions\\20261225T202612928-8586386f",
+                        "action":  "apply",
+                        "status":  "applied",
+                        "undone":  false,
+                        "changes":  25,
+                        "errors":  0,
+                        "started":  "2026-12-25T17:26:12.9570200Z",
+                        "finished":  "2026-12-25T17:26:33.8209133Z",
+                        "target":  null,
+                        "prevShell":  "stock_explorer",
+                        "prevRestored":  true,
+                        "tag":  null
+                    },
+                    {
+                        "id":  "C:\\Windows\\CoreX\\transactions\\20261225T202904294-34e5ab66",
+                        "action":  "apply",
+                        "status":  "applied",
+                        "undone":  true,
+                        "changes":  12,
+                        "errors":  0,
+                        "started":  "2026-12-25T17:29:04.3265524Z",
+                        "finished":  "2026-12-25T17:29:13.4354059Z",
+                        "target":  null,
+                        "prevShell":  "stock_explorer",
+                        "prevRestored":  false,
+                        "tag":  null
+                    },
+                    {
+                        "id":  "20261225T203000641-f7545b06",
+                        "action":  "undo",
+                        "status":  null,
+                        "undone":  false,
+                        "changes":  12,
+                        "errors":  0,
+                        "started":  null,
+                        "finished":  null,
+                        "target":  "C:\\Windows\\CoreX\\transactions\\20261225T202904294-34e5ab66",
+                        "prevShell":  null,
+                        "prevRestored":  null,
+                        "tag":  null
+                    },
+                    {
+                        "id":  "C:\\Windows\\CoreX\\transactions\\20261225T203755918-598cfeae",
+                        "action":  "restore_all",
+                        "status":  "applied",
+                        "undone":  false,
+                        "changes":  14,
+                        "errors":  0,
+                        "started":  "2026-12-25T17:37:55.9425730Z",
+                        "finished":  "2026-12-25T17:38:00.4409392Z",
+                        "target":  null,
+                        "prevShell":  "stock_explorer",
+                        "prevRestored":  false,
+                        "tag":  ""
+                    },
+                    {
+                        "id":  "C:\\Windows\\CoreX\\transactions\\20261225T204023621-789a48ec",
+                        "action":  "restore_all",
+                        "status":  "applied",
+                        "undone":  false,
+                        "changes":  0,
+                        "errors":  0,
+                        "started":  "2026-12-25T17:40:23.6479915Z",
+                        "finished":  "2026-12-25T17:40:28.6307482Z",
+                        "target":  null,
+                        "prevShell":  "stock_explorer",
+                        "prevRestored":  true,
+                        "tag":  ""
+                    }
+                ],
+    "baseline":  {
+                     "offlineImported":  true,
+                     "registryCount":  28,
+                     "services":  [
+                                      {
+                                          "name":  "CDPSvc",
+                                          "existed":  true,
+                                          "start":  2,
+                                          "baseName":  "CDPSvc"
+                                      },
+                                      {
+                                          "name":  "DPS",
+                                          "existed":  true,
+                                          "start":  2,
+                                          "baseName":  "DPS"
+                                      },
+                                      {
+                                          "name":  "UnistoreSvc",
+                                          "existed":  true,
+                                          "start":  3,
+                                          "baseName":  "UnistoreSvc"
+                                      },
+                                      {
+                                          "name":  "Audiosrv",
+                                          "existed":  true,
+                                          "start":  2,
+                                          "baseName":  "Audiosrv"
+                                      },
+                                      {
+                                          "name":  "WlanSvc",
+                                          "existed":  true,
+                                          "start":  3,
+                                          "baseName":  "WlanSvc"
+                                      },
+                                      {
+                                          "name":  "Spooler",
+                                          "existed":  true,
+                                          "start":  2,
+                                          "baseName":  "Spooler"
+                                      },
+                                      {
+                                          "name":  "WSearch",
+                                          "existed":  true,
+                                          "start":  2,
+                                          "baseName":  "WSearch"
+                                      },
+                                      {
+                                          "name":  "GameInputSvc",
+                                          "existed":  true,
+                                          "start":  3,
+                                          "baseName":  "GameInputSvc"
+                                      },
+                                      {
+                                          "name":  "UnistoreSvc_24a02",
+                                          "existed":  true,
+                                          "start":  4,
+                                          "baseName":  "UnistoreSvc"
+                                      },
+                                      {
+                                          "name":  "UnistoreSvc_48f5a",
+                                          "existed":  true,
+                                          "start":  4,
+                                          "baseName":  "UnistoreSvc"
+                                      },
+                                      {
+                                          "name":  "UnistoreSvc_4f9a5",
+                                          "existed":  true,
+                                          "start":  3,
+                                          "baseName":  "UnistoreSvc"
+                                      },
+                                      {
+                                          "name":  "UnistoreSvc_30f8f",
+                                          "existed":  true,
+                                          "start":  3,
+                                          "baseName":  "UnistoreSvc"
+                                      }
+                                  ],
+                     "features":  [
+                                      {
+                                          "name":  "VirtualMachinePlatform",
+                                          "state":  "Disabled"
+                                      },
+                                      {
+                                          "name":  "Microsoft-Windows-Subsystem-Linux",
+                                          "state":  "Disabled"
+                                      },
+                                      {
+                                          "name":  "Microsoft-Hyper-V-All",
+                                          "state":  "Disabled"
+                                      },
+                                      {
+                                          "name":  "Speech",
+                                          "state":  "Unknown"
+                                      },
+                                      {
+                                          "name":  "Speech_OneCore",
+                                          "state":  "Unknown"
+                                      }
+                                  ],
+                     "appx":  [
+                                  {
+                                      "name":  "Microsoft.WindowsStore",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.StorePurchaseApp",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.DesktopAppInstaller",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.GamingServices",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.XboxIdentityProvider",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.Xbox.TCUI",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.Windows.Photos",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.WindowsCalculator",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.WindowsNotepad",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.Paint",
+                                      "present":  false
+                                  },
+                                  {
+                                      "name":  "Microsoft.WindowsTerminal",
+                                      "present":  false
+                                  }
+                              ],
+                     "files":  [
+                                   {
+                                       "path":  "C:\\hiberfil.sys",
+                                       "existed":  false
+                                   },
+                                   {
+                                       "path":  "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe",
+                                       "existed":  false
+                                   }
+                               ]
+                 },
+    "native":  {
+                   "shell":  null,
+                   "gameDvr":  null,
+                   "gameInputSvc":  3,
+                   "spooler":  2,
+                   "wsearch":  2,
+                   "audiosrv":  2,
+                   "dps":  2,
+                   "wlan":  3,
+                   "hiberfil":  false,
+                   "onedrive":  false,
+                   "edge":  true,
+                   "winrustDirs":  [
+                                       {
+                                           "dir":  "C:\\Program Files\\rust-explorer",
+                                           "exists":  false
+                                       },
+                                       {
+                                           "dir":  "C:\\Program Files\\topbar",
+                                           "exists":  false
+                                       },
+                                       {
+                                           "dir":  "C:\\Program Files\\rtaskmgr",
+                                           "exists":  false
+                                       },
+                                       {
+                                           "dir":  "C:\\Program Files\\rust-settings",
+                                           "exists":  false
+                                       },
+                                       {
+                                           "dir":  "C:\\Program Files\\rust-shortcuts",
+                                           "exists":  false
+                                       }
+                                   ]
+               },
+    "processes":  [
+
+                  ],
+    "svcCoreX":  [
+
+                 ],
+    "selfHealTask":  "ERROR: The system cannot find the path specified.",
+    "postsetupTask":  "ERROR: The system cannot find the path specified.",
+    "perUser":  [
+                    {
+                        "name":  "WpnUserService_48f5a",
+                        "start":  4
+                    },
+                    {
+                        "name":  "CDPUserSvc_48f5a",
+                        "start":  4
+                    },
+                    {
+                        "name":  "cbdhsvc_48f5a",
+                        "start":  4
+                    },
+                    {
+                        "name":  "UdkUserSvc_48f5a",
+                        "start":  4
+                    },
+                    {
+                        "name":  "UnistoreSvc_48f5a",
+                        "start":  4
+                    },
+                    {
+                        "name":  "UserDataSvc_48f5a",
+                        "start":  4
+                    },
+                    {
+                        "name":  "OneSyncSvc_48f5a",
+                        "start":  4
+                    },
+                    {
+                        "name":  "PimIndexMaintenanceSvc_48f5a",
+                        "start":  4
+                    },
+                    {
+                        "name":  "PrintWorkflowUserSvc_48f5a",
+                        "start":  4
+                    }
+                ]
+}

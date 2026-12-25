@@ -8,7 +8,7 @@
 CoreXEngine.ps1 -ApplyPlan -Selection <selection.json> -Phases postsetup,runtime [-UseTi] [-NoReboot]
 CoreXEngine.ps1 -ApplyPlan -Profile <id> -Phases all [-DryRun]
 CoreXEngine.ps1 -VerifySelection -Selection <selection.json>
-CoreXEngine.ps1 -VerifyAll | -UndoLast | -RestoreAll
+CoreXEngine.ps1 -VerifyAll | -VerifyDrift | -UndoLast | -RestoreAll
 ```
 
 Параметры: `-Catalog` (default `C:\Windows\CoreX\catalog\components.json`), `-StateDir`/`-CoreXRoot` (default `C:\Windows\CoreX`), `-VaultPath`, `-ManifestPath`, `-OfflineBaseline`, `-FakeSystem <fixture.json>` (режим без изменений системы, используется Pester), `-NoTi`, `-VerboseTi`, `-OutFile`.
@@ -25,6 +25,9 @@ CoreXEngine.ps1 -VerifyAll | -UndoLast | -RestoreAll
 `registry_set/delete/restore_baseline`, `service_start_set/restore_baseline` (per-user шаблоны `<base>` и `<base>_[0-9a-f]{4,12}`), `task_disable/restore_baseline` (XML-снимок в baseline/транзакции), `hosts_block/unblock`, `firewall_block/unblock`, `feature_disable/enable` (`Enable/Disable-WindowsOptionalFeature -NoRestart`, без `/Remove`), `appx_remove/restore_vault` (проверка SHA-256 по манифесту, `wimlib-imagex extract` из `bin`), `onedrive_uninstall/restore_vault`, `msi_uninstall/install_vault` (GameInputRedist), `edge_quarantine/restore` (карантин `C:\Windows\CoreX\quarantine\edge`), `hibernate_off/on`, `winrust_install/remove/shell`, `shell_explorer`.
 `VerifySelection` проверяет условия `verify` выбранных/невыбранных модулей (`registry_get`, `service_start_get`, `baseline_equals`, `service_baseline_equals`, `appx_get`, `feature_get`, `path_exists`, `task_enabled`, `shell_get`).
 `VerifyAll` сравнивает все baseline-записи с текущим состоянием (после `ApplyPlan` ожидаемы отличия от baseline — это не ошибка движка).
+`VerifyDrift` — проверка дрейфа относительно `state.json`: для каждого модуля берётся желаемое состояние (enabled/disabled из `state.modules`) и проверяются его `verify`-условия. Если в state стоит `restoredAll=true`, проверка переключается в режим фабричного baseline (`mode=baseline`) и сравнивает baseline записи, чтобы не считать заводское состояние дрейфом. Возвращает `{ok, drift, mode, checkedConditions, diffs[], shellMode, activeControlSet, source}`; exit code 1 при отличиях. Используется кнопкой «Проверить дрейф» в `CoreXComponents.exe`.
+
+`-ApplyPlan` из-под TrustedInstaller (через `corex-ti.exe`) поддерживает `-InteractiveUser DOMAIN\User`: от него создаётся лог-он задача самовосстановления `CoreXSelfHeal` (иначе берётся текущий пользователь). При запуске движка под TI остальные операции идут с `-NoTi`, чтобы не вкладывать TI-обёртку.
 
 ## Особенности A2
 
@@ -38,7 +41,7 @@ CoreXEngine.ps1 -VerifyAll | -UndoLast | -RestoreAll
 
 ## Тесты
 
-`tests/CoreXEngine.Tests.ps1` (Pester 3.4, PS 5.1): 9 тестов на in-memory `FakeSystem` (`tests/fixtures/fake-system.json`) — DryRun, ApplyPlan (remove_all_winrust/stock), VerifyAll, UndoLast, RestoreAll, отсутствие vault не меняет state/history, baseline/undo/rollback, WinRust-плагины без `debloat/purge/rust-search`, Defender без файловых операций. Запуск:
+`tests/CoreXEngine.Tests.ps1` (Pester 3.4, PS 5.1): 10 тестов на in-memory `FakeSystem` (`tests/fixtures/fake-system.json`) — DryRun, ApplyPlan (remove_all_winrust/stock), VerifyAll, VerifyDrift, UndoLast, RestoreAll, отсутствие vault не меняет state/history, baseline/undo/rollback, WinRust-плагины без `debloat/purge/rust-search`, Defender без файловых операций. Запуск:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command '$env:TEMP="D:\windowsx\run\test-temp"; $env:TMP=$env:TEMP; Import-Module Pester -Force; Invoke-Pester -Script D:\windowsx\tests\CoreXEngine.Tests.ps1 -PassThru'
