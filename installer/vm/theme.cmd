@@ -36,6 +36,9 @@ set "key=HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
 "%reg%" add "HKCU\Software\Microsoft\Windows\CurrentVersion\Search" /v BingSearchEnabled /t REG_DWORD /d 0 /f
 "%reg%" add "HKCU\Software\Microsoft\Windows\CurrentVersion\Search" /v DisableWebSearch /t REG_DWORD /d 1 /f
 "%reg%" add "HKCU\Software\Microsoft\Windows\CurrentVersion\Search" /v ConnectedSearchUseWeb /t REG_DWORD /d 0 /f
+set "cxlang=ru"
+if exist "%SystemRoot%\CoreX\locale.flag" set /p cxlang=<"%SystemRoot%\CoreX\locale.flag"
+if /i "%cxlang%"=="en" goto locale_en
 "%reg%" add "HKCU\Control Panel\International" /v LocaleName /t REG_SZ /d "ru-RU" /f
 "%reg%" add "HKCU\Control Panel\International" /v Locale /t REG_SZ /d "00000419" /f
 "%reg%" add "HKCU\Control Panel\International" /v sShortDate /t REG_SZ /d "dd.MM.yyyy" /f
@@ -43,6 +46,16 @@ set "key=HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
 "%reg%" add "HKCU\Control Panel\International" /v sTimeFormat /t REG_SZ /d "HH:mm" /f
 "%reg%" add "HKCU\Control Panel\International" /v sShortTime /t REG_SZ /d "HH:mm" /f
 "%reg%" add "HKCU\Control Panel\International" /v iTime /t REG_SZ /d "1" /f
+goto locale_done
+:locale_en
+"%reg%" add "HKCU\Control Panel\International" /v LocaleName /t REG_SZ /d "en-US" /f
+"%reg%" add "HKCU\Control Panel\International" /v Locale /t REG_SZ /d "00000409" /f
+"%reg%" add "HKCU\Control Panel\International" /v sShortDate /t REG_SZ /d "M/d/yyyy" /f
+"%reg%" add "HKCU\Control Panel\International" /v sLongDate /t REG_SZ /d "dddd, MMMM d, yyyy" /f
+"%reg%" add "HKCU\Control Panel\International" /v sTimeFormat /t REG_SZ /d "h:mm tt" /f
+"%reg%" add "HKCU\Control Panel\International" /v sShortTime /t REG_SZ /d "h:mm tt" /f
+"%reg%" add "HKCU\Control Panel\International" /v iTime /t REG_SZ /d "0" /f
+:locale_done
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0theme.ps1" >nul 2>&1
 echo done> "%SystemRoot%\CoreX\theme.done"
 exit /b 0

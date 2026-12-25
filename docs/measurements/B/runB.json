@@ -1,0 +1,302 @@
+{
+    "verifySelectionCode":  0,
+    "offlineApplySummary":  {
+                                "activeControlSet":  "ControlSet001",
+                                "errors":  [
+
+                                           ],
+                                "warnings":  [
+                                                 "print_spooler: service template not found offline: PrintNotify",
+                                                 "defender: service template not found offline: MDCoreSvc"
+                                             ],
+                                "selectCurrent":  1
+                            },
+    "systemLocale":  "en-US",
+    "hkcuLocaleName":  "en-US",
+    "corexFiles":  [
+                       "baseline-offline.json",
+                       "baseline-online.json",
+                       "CoreXBar.exe",
+                       "cx-bench.exe",
+                       "cx-desktop.exe",
+                       "cx-init.exe",
+                       "engine.log",
+                       "glass.jpg",
+                       "history.json",
+                       "install.log",
+                       "locale.flag",
+                       "offline-report.json",
+                       "postsetup.cmd",
+                       "postsetup.done",
+                       "postsetup.log",
+                       "provision.cmd",
+                       "provision.log",
+                       "selection.json",
+                       "shell.mode",
+                       "state.json",
+                       "summit.jpg",
+                       "theme.cmd",
+                       "theme.done",
+                       "theme.ps1",
+                       "vault.wim"
+                   ],
+    "history":  "          \"beforeXml\":  \"C:\\\\Windows\\\\CoreX\\\\transactions\\\\20261225T134228121-446772a8\\\\tasks\\\\Microsoft_Windows_UpdateOrchestrator_USO_UxBroker.xml\",\r\n                                                 \"kind\":  \"task\"\r\n                                             },\r\n                                             {\r\n                                                 \"module\":  \"windows_update\",\r\n                                                 \"path\":  \"\\\\Microsoft\\\\Windows\\\\UpdateOrchestrator\\\\UUS Failover Task\",\r\n                                                 \"before\":  {\r\n                                                                \"existed\":  true,\r\n                                                                \"enabled\":  false\r\n                                                            },\r\n                                                 \"beforeXml\":  \"C:\\\\Windows\\\\CoreX\\\\transactions\\\\20261225T134228121-446772a8\\\\tasks\\\\Microsoft_Windows_UpdateOrchestrator_UUS_Failover_Task.xml\",\r\n                                                 \"kind\":  \"task\"\r\n                                             },\r\n                                             {\r\n                                                 \"module\":  \"windows_update\",\r\n                                                 \"path\":  \"\\\\Microsoft\\\\Windows\\\\WaaSMedic\\\\PerformRemediation\",\r\n                                                 \"before\":  {\r\n                                                                \"existed\":  true,\r\n                                                                \"enabled\":  false\r\n                                                            },\r\n                                                 \"beforeXml\":  \"C:\\\\Windows\\\\CoreX\\\\transactions\\\\20261225T134228121-446772a8\\\\tasks\\\\Microsoft_Windows_WaaSMedic_PerformRemediation.xml\",\r\n                                                 \"kind\":  \"task\"\r\n                                             },\r\n                                             {\r\n                                                 \"module\":  \"windows_update\",\r\n                                                 \"path\":  \"\\\\Microsoft\\\\Windows\\\\WindowsUpdate\\\\Scheduled Start\",\r\n                                                 \"before\":  {\r\n                                                                \"existed\":  true,\r\n                                                                \"enabled\":  false\r\n                                                            },\r\n                                                 \"beforeXml\":  \"C:\\\\Windows\\\\CoreX\\\\transactions\\\\20261225T134228121-446772a8\\\\tasks\\\\Microsoft_Windows_WindowsUpdate_Scheduled_Start.xml\",\r\n                                                 \"kind\":  \"task\"\r\n                                             },\r\n                                             {\r\n                                                 \"module\":  \"windows_update\",\r\n                                                 \"path\":  \"\\\\Microsoft\\\\Windows\\\\WindowsUpdate\\\\Refresh Group Policy Cache\",\r\n                                                 \"before\":  {\r\n                                                                \"existed\":  true,\r\n                                                                \"enabled\":  false\r\n                                                            },\r\n                                                 \"beforeXml\":  \"C:\\\\Windows\\\\CoreX\\\\transactions\\\\20261225T134228121-446772a8\\\\tasks\\\\Microsoft_Windows_WindowsUpdate_Refresh_Group_Policy_Cache.xml\",\r\n                                                 \"kind\":  \"task\"\r\n                                             }\r\n                                         ],\r\n                             \"undone\":  false,\r\n                             \"status\":  \"applied\",\r\n                             \"action\":  \"apply\",\r\n                             \"selectionProfile\":  \"custom\"\r\n                         }\r\n                     ],\r\n    \"schema\":  \"corex/history.v1\"\r\n}",
+    "edgeQuarantine":  [
+                           "Application",
+                           "EdgeCore",
+                           "EdgeUpdate"
+                       ],
+    "verifySelectionOut":  "{\r\n    \"shellMode\":  \"light_explorer\",\r\n    \"ok\":  true,\r\n    \"diffs\":  [\r\n\r\n              ],\r\n    \"checkedConditions\":  96,\r\n    \"activeControlSet\":  \"ControlSet001\"\r\n}\r\n",
+    "timeZone":  "UTC",
+    "hkcuWinlogonShell":  null,
+    "userProfile":  true,
+    "engineLog":  "[2026-12-25 13:38:40] engine initialized mode=Live phases=postsetup,runtime stateDir=C:\\Windows\\CoreX\r\n[2026-12-25 13:39:50] hosts block added: # CoreX-WU-Block [windows_update]\r\n[2026-12-25 13:39:50] firewall block added: CoreX-WU-Block (wuauserv) [windows_update]\r\n[2026-12-25 13:39:50] firewall block added: CoreX-DO-Block (DoSvc) [windows_update]\r\n[2026-12-25 13:39:51] firewall block added: CoreX-USO-Block (UsoSvc) [windows_update]\r\n[2026-12-25 13:39:51] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\Report policies [windows_update]\r\n[2026-12-25 13:39:52] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan Static Task [windows_update]\r\n[2026-12-25 13:39:52] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\Start Oobe Expedite Work [windows_update]\r\n[2026-12-25 13:39:53] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScanAfterUpdate [windows_update]\r\n[2026-12-25 13:39:54] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_LicenseAccepted [windows_update]\r\n[2026-12-25 13:39:54] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_OobeAppReady [windows_update]\r\n[2026-12-25 13:39:55] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\USO_UxBroker [windows_update]\r\n[2026-12-25 13:39:56] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\UUS Failover Task [windows_update]\r\n[2026-12-25 13:39:56] task disabled: \\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start [windows_update]\r\n[2026-12-25 13:39:57] task disabled: \\Microsoft\\Windows\\WindowsUpdate\\Refresh Group Policy Cache [windows_update]\r\n[2026-12-25 13:39:57] reg SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings\\PauseUpdatesExpiryTime := sz:2099-12-31T00:00:00Z [windows_update]\r\n[2026-12-25 13:39:57] reg SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings\\PauseFeatureUpdatesStartTime := sz:2026-12-21T00:00:00Z [windows_update]\r\n[2026-12-25 13:39:57] reg SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings\\PauseQualityUpdatesStartTime := sz:2026-12-21T00:00:00Z [windows_update]\r\n[2026-12-25 13:39:57] reg SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\\AllowGameDVR := dword:0 [game_dvr]\r\n[2026-12-25 13:39:57] task not present: \\WinRust-update [winrust_update_off]\r\n[2026-12-25 13:39:57] WARN: feature unknown, skipped: Speech [speech]\r\n[2026-12-25 13:39:57] WARN: feature unknown, skipped: Speech_OneCore [speech]\r\n[2026-12-25 13:40:08] appx Microsoft.WindowsStore present=True (was False) [store]\r\n[2026-12-25 13:40:18] appx Microsoft.StorePurchaseApp present=True (was False) [store]\r\n[2026-12-25 13:40:39] appx Microsoft.DesktopAppInstaller present=True (was False) [store]\r\n[2026-12-25 13:40:39] WARN: service not found: GamingServices [gaming_services]\r\n[2026-12-25 13:40:39] msi GameInputRedist install=False: already in desired state, skipped [gameinput]\r\n[2026-12-25 13:40:39] reg SYSTEM\\ControlSet001\\Services\\GameInputSvc\\Start := dword:4 [gameinput]\r\n[2026-12-25 13:40:39] reg SYSTEM\\ControlSet001\\Services\\XblAuthManager\\Start := dword:4 [xbox]\r\n[2026-12-25 13:40:39] reg SYSTEM\\ControlSet001\\Services\\XblGameSave\\Start := dword:4 [xbox]\r\n[2026-12-25 13:40:40] reg SYSTEM\\ControlSet001\\Services\\XboxNetApiSvc\\Start := dword:4 [xbox]\r\n[2026-12-25 13:40:40] reg SYSTEM\\ControlSet001\\Services\\XboxGipSvc\\Start := dword:4 [xbox]\r\n[2026-12-25 13:40:41] edge quarantine toQuarantine=True [edge]\r\n[2026-12-25 13:40:41] reg SYSTEM\\ControlSet001\\Services\\edgeupdate\\Start := dword:4 [edge]\r\n[2026-12-25 13:40:42] reg SYSTEM\\ControlSet001\\Services\\edgeupdatem\\Start := dword:4 [edge]\r\n[2026-12-25 13:40:42] reg SYSTEM\\ControlSet001\\Services\\MicrosoftEdgeElevationService\\Start := dword:4 [edge]\r\n[2026-12-25 13:40:42] no winrust plugins to remove [shell_light_explorer]\r\n[2026-12-25 13:40:42] winrust_shell disable [shell_light_explorer]\r\n[2026-12-25 13:40:42] shell_explorer AutoRestartShell=1 [shell_light_explorer]\r\n[2026-12-25 13:40:42] reg SOFTWARE\\Policies\\Microsoft\\Dsh\\AllowNewsAndInterests := dword:0 [shell_light_explorer]\r\n[2026-12-25 13:40:42] reg SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot\\TurnOffWindowsCopilot := dword:1 [shell_light_explorer]\r\n[2026-12-25 13:40:42] reg SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\\DisableSearchBoxSuggestions := dword:1 [shell_light_explorer]\r\n[2026-12-25 13:40:43] post-reboot self-heal queued (CoreXSelfHeal at logon)\r\n[2026-12-25 13:41:18] engine initialized mode=Live phases=offline,postsetup,runtime stateDir=C:\\Windows\\CoreX\r\n[2026-12-25 13:42:31] WARN: service not found: PrintNotify [print_spooler]\r\n[2026-12-25 13:42:31] reg SYSTEM\\ControlSet001\\Services\\wuauserv\\Start := dword:4 [windows_update]\r\n[2026-12-25 13:42:32] task not present: \\WinRust-update [winrust_update_off]\r\n[2026-12-25 13:42:34] WARN: feature unknown, skipped: Speech [speech]\r\n[2026-12-25 13:42:34] WARN: feature unknown, skipped: Speech_OneCore [speech]\r\n[2026-12-25 13:42:34] WARN: service not found: GamingServices [gaming_services]\r\n[2026-12-25 13:42:35] msi GameInputRedist install=False: already in desired state, skipped [gameinput]\r\n[2026-12-25 13:42:36] WARN: service not found: MDCoreSvc [defender]\r\n[2026-12-25 13:42:38] edge quarantine toQuarantine=True [edge]\r\n[2026-12-25 13:42:38] self-heal task removed after post-reboot run\r\n",
+    "unattend":  {
+                     "userLocale":  "en-US",
+                     "computerName":  "COREX-B",
+                     "inputLocale":  "0409:00000409",
+                     "autoLogonEnabled":  "true",
+                     "productKey":  false,
+                     "imageIndex":  "1",
+                     "productKeyValue":  "",
+                     "name":  "bob",
+                     "passwordPresent":  false,
+                     "timeZone":  "UTC",
+                     "placeholdersLeft":  false,
+                     "autoLogon":  true,
+                     "systemLocale":  "en-US"
+                 },
+    "rsProcesses":  [
+
+                    ],
+    "scheduledTasks":  [
+
+                       ],
+    "threshold":  67108864,
+    "perUser":  [
+                    {
+                        "start":  3,
+                        "name":  "BcastDVRUserService"
+                    },
+                    {
+                        "start":  3,
+                        "name":  "BcastDVRUserService_20cc2"
+                    },
+                    {
+                        "start":  4,
+                        "name":  "BluetoothUserService"
+                    },
+                    {
+                        "start":  4,
+                        "name":  "BluetoothUserService_20cc2"
+                    },
+                    {
+                        "start":  4,
+                        "name":  "CDPUserSvc"
+                    },
+                    {
+                        "start":  4,
+                        "name":  "CDPUserSvc_20cc2"
+                    },
+                    {
+                        "start":  4,
+                        "name":  "PrintWorkflowUserSvc"
+                    },
+                    {
+                        "start":  4,
+                        "name":  "PrintWorkflowUserSvc_20cc2"
+                    },
+                    {
+                        "start":  4,
+                        "name":  "WpnUserService"
+                    },
+                    {
+                        "start":  4,
+                        "name":  "WpnUserService_20cc2"
+                    }
+                ],
+    "user":  "COREX-B\\bob",
+    "provisionPs1Exists":  false,
+    "postsetupDone":  "[Fri 12/25/2026 13:40:43.64] done rc=0 \r\n",
+    "state":  "{\r\n    \"appliedPhases\":  [\r\n                          \"offline\",\r\n                          \"postsetup\",\r\n                          \"runtime\"\r\n                      ],\r\n    \"baselineFile\":  \"C:\\\\Windows\\\\CoreX\\\\baseline-online.json\",\r\n    \"catalogSha256\":  \"d675c3c5d065b7faec1a584eac25a193ecc5017b2d65d528ff4d20eee2cb538f\",\r\n    \"updatedAtUtc\":  \"2026-12-25T13:42:38.3443898Z\",\r\n    \"restoredAll\":  false,\r\n    \"shellMode\":  \"light_explorer\",\r\n    \"activeControlSet\":  \"ControlSet001\",\r\n    \"schema\":  \"corex/state.v1\",\r\n    \"lastTransaction\":  \"C:\\\\Windows\\\\CoreX\\\\transactions\\\\20261225T134228121-446772a8\",\r\n    \"modules\":  {\r\n                    \"hello_biometrics\":  false,\r\n                    \"defender\":  false,\r\n                    \"hibernation\":  false,\r\n                    \"store\":  true,\r\n                    \"remote_registry\":  false,\r\n                    \"wsl2\":  false,\r\n                    \"background_services\":  true,\r\n                    \"windows_search\":  false,\r\n                    \"base_uwp\":  false,\r\n                    \"winrust_update_off\":  true,\r\n                    \"wifi\":  false,\r\n                    \"shell_light_explorer\":  true,\r\n                    \"onedrive\":  false,\r\n                    \"gaming_services\":  false,\r\n                    \"gameinput\":  false,\r\n                    \"windows_update\":  false,\r\n                    \"bluetooth\":  false,\r\n                    \"print_spooler\":  false,\r\n                    \"game_dvr\":  false,\r\n                    \"vbs_hvci_off\":  true,\r\n                    \"app_user_services\":  false,\r\n                    \"hyperv\":  false,\r\n                    \"smart_screen\":  false,\r\n                    \"svchost_split_threshold\":  true,\r\n                    \"media_sharing\":  false,\r\n                    \"audio\":  false,\r\n                    \"wer\":  false,\r\n                    \"virtual_machine_platform\":  false,\r\n                    \"bitlocker\":  false,\r\n                    \"edge\":  false,\r\n                    \"shell_winrust_only\":  false,\r\n                    \"xbox\":  false,\r\n                    \"shell_stock_explorer\":  false,\r\n                    \"speech\":  false\r\n                },\r\n    \"catalogVersion\":  \"2026-12-25-a2\"\r\n}",
+    "provisionLog":  "[Fri 12/25/2026 13:37:15.61] provisioning start \r\nprovision start user=bob\r\nnet.exe : The user or group account specified cannot be found.\r\nAt C:\\Windows\\CoreX\\provision.ps1:8 char:26\r\n+   if(-not $exists){ $r = \u0026 net.exe user $user $pass /add 2\u003e\u00261; $rc=$L ...\r\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (The user or gro...annot be found.:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nThe user was successfully created but could not be added\r\nto the USERS local group.\r\nMore help is available by typing NET HELPMSG 3774.\r\nuser created with warning rc=2\r\ntask registered sid=S-1-5-21-1454926561-2493135432-1917033588-1000\r\n[Fri 12/25/2026 13:37:22.03] done \r\n",
+    "selection":  "{\n  \"schema\": \"corex/selection.v1\",\n  \"profile\": \"custom\",\n  \"shellMode\": \"light_explorer\",\n  \"enabled\": [\n    \"svchost_split_threshold\",\n    \"vbs_hvci_off\",\n    \"background_services\",\n    \"winrust_update_off\",\n    \"store\",\n    \"shell_light_explorer\"\n  ]\n}\n",
+    "winlogon":  {
+                     "defaultDomainName":  "",
+                     "defaultPasswordLength":  0,
+                     "autoRestartShell":  1,
+                     "shell":  "explorer.exe",
+                     "defaultUserName":  "bob",
+                     "autoAdminLogon":  "1",
+                     "defaultPasswordPresent":  false
+                 },
+    "computer":  "COREX-B",
+    "defenderBin":  true,
+    "edgeMsedge":  false,
+    "baselineOnlineExists":  true,
+    "postsetupLog":  "             \"existed\":  false,\r\n                                       \"value\":  null,\r\n                                       \"type\":  \"\"\r\n                                   },\r\n                        \"module\":  \"shell_light_explorer\"\r\n                    },\r\n                    {\r\n                        \"key\":  \"Policies\\\\Microsoft\\\\Windows\\\\WindowsCopilot\",\r\n                        \"name\":  \"TurnOffWindowsCopilot\",\r\n                        \"hive\":  \"SOFTWARE\",\r\n                        \"kind\":  \"registry\",\r\n                        \"before\":  {\r\n                                       \"existed\":  false,\r\n                                       \"value\":  null,\r\n                                       \"type\":  \"\"\r\n                                   },\r\n                        \"module\":  \"shell_light_explorer\"\r\n                    },\r\n                    {\r\n                        \"key\":  \"Policies\\\\Microsoft\\\\Windows\\\\Windows Search\",\r\n                        \"name\":  \"DisableSearchBoxSuggestions\",\r\n                        \"hive\":  \"SOFTWARE\",\r\n                        \"kind\":  \"registry\",\r\n                        \"before\":  {\r\n                                       \"existed\":  false,\r\n                                       \"value\":  null,\r\n                                       \"type\":  \"\"\r\n                                   },\r\n                        \"module\":  \"shell_light_explorer\"\r\n                    }\r\n                ],\r\n    \"shellMode\":  \"light_explorer\",\r\n    \"baselineEntriesAdded\":  69,\r\n    \"rebootScheduled\":  true\r\n}\r\n[Fri 12/25/2026 13:40:43.61] engine rc=0 \r\n[2026-12-25 13:38:40] engine initialized mode=Live phases=postsetup,runtime stateDir=C:\\Windows\\CoreX\r\n[2026-12-25 13:39:50] hosts block added: # CoreX-WU-Block [windows_update]\r\n[2026-12-25 13:39:50] firewall block added: CoreX-WU-Block (wuauserv) [windows_update]\r\n[2026-12-25 13:39:50] firewall block added: CoreX-DO-Block (DoSvc) [windows_update]\r\n[2026-12-25 13:39:51] firewall block added: CoreX-USO-Block (UsoSvc) [windows_update]\r\n[2026-12-25 13:39:51] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\Report policies [windows_update]\r\n[2026-12-25 13:39:52] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan Static Task [windows_update]\r\n[2026-12-25 13:39:52] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\Start Oobe Expedite Work [windows_update]\r\n[2026-12-25 13:39:53] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScanAfterUpdate [windows_update]\r\n[2026-12-25 13:39:54] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_LicenseAccepted [windows_update]\r\n[2026-12-25 13:39:54] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_OobeAppReady [windows_update]\r\n[2026-12-25 13:39:55] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\USO_UxBroker [windows_update]\r\n[2026-12-25 13:39:56] task disabled: \\Microsoft\\Windows\\UpdateOrchestrator\\UUS Failover Task [windows_update]\r\n[2026-12-25 13:39:56] task disabled: \\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start [windows_update]\r\n[2026-12-25 13:39:57] task disabled: \\Microsoft\\Windows\\WindowsUpdate\\Refresh Group Policy Cache [windows_update]\r\n[2026-12-25 13:39:57] reg SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings\\PauseUpdatesExpiryTime := sz:2099-12-31T00:00:00Z [windows_update]\r\n[2026-12-25 13:39:57] reg SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings\\PauseFeatureUpdatesStartTime := sz:2026-12-21T00:00:00Z [windows_update]\r\n[2026-12-25 13:39:57] reg SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings\\PauseQualityUpdatesStartTime := sz:2026-12-21T00:00:00Z [windows_update]\r\n[2026-12-25 13:39:57] reg SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\\AllowGameDVR := dword:0 [game_dvr]\r\n[2026-12-25 13:39:57] task not present: \\WinRust-update [winrust_update_off]\r\n[2026-12-25 13:39:57] WARN: feature unknown, skipped: Speech [speech]\r\n[2026-12-25 13:39:57] WARN: feature unknown, skipped: Speech_OneCore [speech]\r\n[2026-12-25 13:40:08] appx Microsoft.WindowsStore present=True (was False) [store]\r\n[2026-12-25 13:40:18] appx Microsoft.StorePurchaseApp present=True (was False) [store]\r\n[2026-12-25 13:40:39] appx Microsoft.DesktopAppInstaller present=True (was False) [store]\r\n[2026-12-25 13:40:39] WARN: service not found: GamingServices [gaming_services]\r\n[2026-12-25 13:40:39] msi GameInputRedist install=False: already in desired state, skipped [gameinput]\r\n[2026-12-25 13:40:39] reg SYSTEM\\ControlSet001\\Services\\GameInputSvc\\Start := dword:4 [gameinput]\r\n[2026-12-25 13:40:39] reg SYSTEM\\ControlSet001\\Services\\XblAuthManager\\Start := dword:4 [xbox]\r\n[2026-12-25 13:40:39] reg SYSTEM\\ControlSet001\\Services\\XblGameSave\\Start := dword:4 [xbox]\r\n[2026-12-25 13:40:40] reg SYSTEM\\ControlSet001\\Services\\XboxNetApiSvc\\Start := dword:4 [xbox]\r\n[2026-12-25 13:40:40] reg SYSTEM\\ControlSet001\\Services\\XboxGipSvc\\Start := dword:4 [xbox]\r\n[2026-12-25 13:40:41] edge quarantine toQuarantine=True [edge]\r\n[2026-12-25 13:40:41] reg SYSTEM\\ControlSet001\\Services\\edgeupdate\\Start := dword:4 [edge]\r\n[2026-12-25 13:40:42] reg SYSTEM\\ControlSet001\\Services\\edgeupdatem\\Start := dword:4 [edge]\r\n[2026-12-25 13:40:42] reg SYSTEM\\ControlSet001\\Services\\MicrosoftEdgeElevationService\\Start := dword:4 [edge]\r\n[2026-12-25 13:40:42] no winrust plugins to remove [shell_light_explorer]\r\n[2026-12-25 13:40:42] winrust_shell disable [shell_light_explorer]\r\n[2026-12-25 13:40:42] shell_explorer AutoRestartShell=1 [shell_light_explorer]\r\n[2026-12-25 13:40:42] reg SOFTWARE\\Policies\\Microsoft\\Dsh\\AllowNewsAndInterests := dword:0 [shell_light_explorer]\r\n[2026-12-25 13:40:42] reg SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot\\TurnOffWindowsCopilot := dword:1 [shell_light_explorer]\r\n[2026-12-25 13:40:42] reg SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\\DisableSearchBoxSuggestions := dword:1 [shell_light_explorer]\r\n[2026-12-25 13:40:43] post-reboot self-heal queued (CoreXSelfHeal at logon)\r\nSUCCESS: The scheduled task \"CoreXPostSetup\" was successfully deleted.\r\n",
+    "time":  "2026-12-25T13:43:05.4806357+00:00",
+    "tasks":  [
+                  {
+                      "exists":  false,
+                      "name":  "CoreXPostSetup"
+                  },
+                  {
+                      "exists":  false,
+                      "name":  "topbar"
+                  },
+                  {
+                      "exists":  false,
+                      "name":  "rs-overlay"
+                  },
+                  {
+                      "exists":  false,
+                      "name":  "WinRust-update"
+                  },
+                  {
+                      "exists":  false,
+                      "name":  "CoreXTheme"
+                  },
+                  {
+                      "exists":  false,
+                      "name":  "CoreXSelfHeal"
+                  }
+              ],
+    "services":  {
+                     "WdFilter":  [
+                                      4
+                                  ],
+                     "InventorySvc":  [
+                                          4
+                                      ],
+                     "Spooler":  [
+                                     4
+                                 ],
+                     "MDCoreSvc":  null,
+                     "UsoSvc":  [
+                                    4
+                                ],
+                     "WinDefend":  [
+                                       4
+                                   ],
+                     "PrintNotify":  null,
+                     "edgeupdatem":  [
+                                         4
+                                     ],
+                     "WaaSMedicSvc":  [
+                                          4
+                                      ],
+                     "SecurityHealthService":  [
+                                                   4
+                                               ],
+                     "WdNisDrv":  [
+                                      4
+                                  ],
+                     "edgeupdate":  [
+                                        4
+                                    ],
+                     "DoSvc":  [
+                                   4
+                               ],
+                     "wuauserv":  [
+                                      4
+                                  ],
+                     "MicrosoftEdgeElevationService":  [
+                                                           4
+                                                       ],
+                     "Sense":  [
+                                   4
+                               ],
+                     "WdNisSvc":  [
+                                      4
+                                  ]
+                 },
+    "unattendExists":  true,
+    "files":  [
+                  {
+                      "path":  "C:\\Windows\\CoreX\\selection.json",
+                      "bytes":  257,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "C:\\Windows\\CoreX\\baseline-offline.json",
+                      "bytes":  13631,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "C:\\Windows\\CoreX\\baseline-online.json",
+                      "bytes":  49219,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "C:\\Windows\\CoreX\\state.json",
+                      "bytes":  2201,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "C:\\Windows\\CoreX\\history.json",
+                      "bytes":  43515,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "C:\\Windows\\CoreX\\install.log",
+                      "bytes":  2052,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "C:\\Windows\\CoreX\\postsetup.done",
+                      "bytes":  41,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "C:\\Windows\\CoreX\\provision.log",
+                      "bytes":  761,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "C:\\Windows\\Panther\\Unattend.xml",
+                      "bytes":  6097,
+                      "exists":  true
+                  }
+              ],
+    "shellModeFile":  "corex",
+    "admin":  true,
+    "culture":  "en-US",
+    "defenderPolicies":  {
+                             "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableScriptScanning":  1,
+                             "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableAntiSpyware":  1,
+                             "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection\\DisableRealtimeMonitoring":  1,
+                             "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableRealtimeMonitoring":  1,
+                             "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableBehaviorMonitoring":  1,
+                             "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\DisableIOAVProtection":  1,
+                             "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Defender\\DisableAntiSpyware":  1
+                         },
+    "installLogX":  "2026-12-25 13:34:25 Копирование Core X…\r\n2026-12-25 13:35:01 Генерация selection.json…\r\n2026-12-25 13:35:01 build-selection: \"D:\\sources\\$OEM$\\$$\\CoreX\\bin\\corex-offline.exe\" build-selection --catalog \"X:\\CoreXSetup\\components.json\" --profile custom --shell light_explorer --keep \"background_services,store,svchost_split_threshold,vbs_hvci_off,winrust_update_off\" --no-defaults --out \"C:\\Windows\\CoreX\\selection.json\"\r\n2026-12-25 13:35:01 Применение офлайн-настроек (corex-offline apply)…\r\n2026-12-25 13:35:01 corex-offline apply: \"C:\\Windows\\CoreX\\bin\\corex-offline.exe\" apply --catalog \"C:\\Windows\\CoreX\\catalog\\components.json\" --selection \"C:\\Windows\\CoreX\\selection.json\" --baseline \"C:\\Windows\\CoreX\\baseline-offline.json\" --system-hive \"C:\\Windows\\System32\\config\\SYSTEM\" --software-hive \"C:\\Windows\\System32\\config\\SOFTWARE\" --report \"C:\\Windows\\CoreX\\offline-report.json\"\r\n2026-12-25 13:35:05 corex-offline apply rc=0\r\n2026-12-25 13:35:05 Подготовка учетной записи…\r\n2026-12-25 13:35:05 Генерация Unattend.xml…\r\n2026-12-25 13:35:05 Настройка первого запуска…\r\n2026-12-25 13:35:06 Загрузочные файлы…\r\n2026-12-25 13:35:07 Установка завершена: профиль=Свой выбор; оболочка=light_explorer; ПК=COREX-B; WIM индекс=1\r\n2026-12-25 13:35:07 Перезагрузка…\r\n",
+    "localeFlag":  "en",
+    "offlineReport":  "rolSet001\\\\Services\\\\OneSyncSvc\\\\Start = 2\",\n    \"app_user_services: service_restore_baseline ControlSet001\\\\Services\\\\PimIndexMaintenanceSvc\\\\Start = 3\",\n    \"app_user_services: service_restore_baseline ControlSet001\\\\Services\\\\BcastDVRUserService\\\\Start = 3\",\n    \"bluetooth: service_start_set ControlSet001\\\\Services\\\\bthserv\\\\Start = 4\",\n    \"bluetooth: service_start_set ControlSet001\\\\Services\\\\BTAGService\\\\Start = 4\",\n    \"bluetooth: service_start_set ControlSet001\\\\Services\\\\BthAvctpSvc\\\\Start = 4\",\n    \"bluetooth: service_start_set ControlSet001\\\\Services\\\\BluetoothUserService\\\\Start = 4\",\n    \"audio: service_start_set ControlSet001\\\\Services\\\\Audiosrv\\\\Start = 4\",\n    \"audio: service_start_set ControlSet001\\\\Services\\\\AudioEndpointBuilder\\\\Start = 4\",\n    \"wifi: service_start_set ControlSet001\\\\Services\\\\WlanSvc\\\\Start = 4\",\n    \"wifi: service_start_set ControlSet001\\\\Services\\\\Wcmsvc\\\\Start = 4\",\n    \"print_spooler: service_start_set ControlSet001\\\\Services\\\\Spooler\\\\Start = 4\",\n    \"print_spooler: service_start_set ControlSet001\\\\Services\\\\PrintWorkflowUserSvc\\\\Start = 4\",\n    \"windows_search: service_start_set ControlSet001\\\\Services\\\\WSearch\\\\Start = 4\",\n    \"wer: service_start_set ControlSet001\\\\Services\\\\WerSvc\\\\Start = 4\",\n    \"remote_registry: service_start_set ControlSet001\\\\Services\\\\RemoteRegistry\\\\Start = 4\",\n    \"media_sharing: service_start_set ControlSet001\\\\Services\\\\WMPNetworkSvc\\\\Start = 4\",\n    \"hello_biometrics: service_start_set ControlSet001\\\\Services\\\\WbioSrvc\\\\Start = 4\",\n    \"bitlocker: service_start_set ControlSet001\\\\Services\\\\BDESVC\\\\Start = 4\",\n    \"bitlocker: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\FVE\\\\DisableFVE = Dword(1)\",\n    \"windows_update: service_start_set ControlSet001\\\\Services\\\\wuauserv\\\\Start = 4\",\n    \"windows_update: service_start_set ControlSet001\\\\Services\\\\UsoSvc\\\\Start = 4\",\n    \"windows_update: service_start_set ControlSet001\\\\Services\\\\WaaSMedicSvc\\\\Start = 4\",\n    \"windows_update: service_start_set ControlSet001\\\\Services\\\\DoSvc\\\\Start = 4\",\n    \"windows_update: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\WindowsUpdate\\\\AU\\\\NoAutoUpdate = Dword(1)\",\n    \"windows_update: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\CloudContent\\\\DisableCloudOptimizedContent = Dword(1)\",\n    \"smart_screen: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\System\\\\EnableSmartScreen = Dword(0)\",\n    \"smart_screen: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\System\\\\SmartScreenEnabled = Sz(\\\"Off\\\")\",\n    \"defender: service_start_set ControlSet001\\\\Services\\\\WinDefend\\\\Start = 4\",\n    \"defender: service_start_set ControlSet001\\\\Services\\\\WdNisSvc\\\\Start = 4\",\n    \"defender: service_start_set ControlSet001\\\\Services\\\\WdNisDrv\\\\Start = 4\",\n    \"defender: service_start_set ControlSet001\\\\Services\\\\WdFilter\\\\Start = 4\",\n    \"defender: service_start_set ControlSet001\\\\Services\\\\Sense\\\\Start = 4\",\n    \"defender: service_start_set ControlSet001\\\\Services\\\\SecurityHealthService\\\\Start = 4\",\n    \"defender: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender\\\\DisableAntiSpyware = Dword(1)\",\n    \"defender: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender\\\\DisableRealtimeMonitoring = Dword(1)\",\n    \"defender: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender\\\\DisableBehaviorMonitoring = Dword(1)\",\n    \"defender: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender\\\\DisableIOAVProtection = Dword(1)\",\n    \"defender: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender\\\\DisableScriptScanning = Dword(1)\",\n    \"defender: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender\\\\Real-Time Protection\\\\DisableRealtimeMonitoring = Dword(1)\",\n    \"defender: registry_set SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows\\\\Windows Defender\\\\DisableAntiSpyware = Dword(1)\"\n  ],\n  \"warnings\": [\n    \"print_spooler: service template not found offline: PrintNotify\",\n    \"defender: service template not found offline: MDCoreSvc\"\n  ],\n  \"errors\": []\n}\n",
+    "baselineOfflineExists":  true,
+    "name":  "runB",
+    "winrustDirs":  [
+                        {
+                            "exists":  false,
+                            "dir":  "C:\\Program Files\\rust-explorer"
+                        },
+                        {
+                            "exists":  false,
+                            "dir":  "C:\\Program Files\\rtaskmgr"
+                        },
+                        {
+                            "exists":  false,
+                            "dir":  "C:\\Program Files\\rust-settings"
+                        },
+                        {
+                            "exists":  false,
+                            "dir":  "C:\\Program Files\\rust-shortcuts"
+                        },
+                        {
+                            "exists":  false,
+                            "dir":  "C:\\Program Files\\topbar"
+                        }
+                    ],
+    "installLog":  "2026-12-25 13:27:29 Проверка параметров установки…\r\n2026-12-25 13:27:29 Проверка SHA-256 install.wim…\r\n2026-12-25 13:28:14 SHA-256 install.wim: 9a7bdae645c6cbd579f9b2fd6099c29596118c28106713d3e1ffcc4fa93da2b6\r\n2026-12-25 13:28:14 SHA-256 install.wim: совпадает с эталоном\r\n2026-12-25 13:28:14 Разметка диска PhysicalDrive0…\r\n2026-12-25 13:28:15 diskpart: select disk 0 (PhysicalDrive0)\r\n2026-12-25 13:28:21 Применение образа install.wim (индекс 1)…\r\n2026-12-25 13:28:22 wimlib apply: \"X:\\CoreXSetup\\wimlib-imagex.exe\" apply \"D:\\sources\\install.wim\" 1 C:\\\r\n2026-12-25 13:34:25 Копирование Core X…\r\n2026-12-25 13:35:01 Генерация selection.json…\r\n2026-12-25 13:35:01 build-selection: \"D:\\sources\\$OEM$\\$$\\CoreX\\bin\\corex-offline.exe\" build-selection --catalog \"X:\\CoreXSetup\\components.json\" --profile custom --shell light_explorer --keep \"background_services,store,svchost_split_threshold,vbs_hvci_off,winrust_update_off\" --no-defaults --out \"C:\\Windows\\CoreX\\selection.json\"\r\n2026-12-25 13:35:01 Применение офлайн-настроек (corex-offline apply)…\r\n2026-12-25 13:35:01 corex-offline apply: \"C:\\Windows\\CoreX\\bin\\corex-offline.exe\" apply --catalog \"C:\\Windows\\CoreX\\catalog\\components.json\" --selection \"C:\\Windows\\CoreX\\selection.json\" --baseline \"C:\\Windows\\CoreX\\baseline-offline.json\" --system-hive \"C:\\Windows\\System32\\config\\SYSTEM\" --software-hive \"C:\\Windows\\System32\\config\\SOFTWARE\" --report \"C:\\Windows\\CoreX\\offline-report.json\"\r\n2026-12-25 13:35:05 corex-offline apply rc=0\r\n2026-12-25 13:35:05 Подготовка учетной записи…\r\n2026-12-25 13:35:05 Генерация Unattend.xml…\r\n2026-12-25 13:35:05 Настройка первого запуска…\r\n2026-12-25 13:35:06 Загрузочные файлы…\r\n2026-12-25 13:35:07 Установка завершена: профиль=Свой выбор; оболочка=light_explorer; ПК=COREX-B; WIM индекс=1\r\n"
+}

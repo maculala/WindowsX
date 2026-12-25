@@ -26,8 +26,7 @@ set "rc=0"
 :unload
 "%reg%" unload HKU\CoreXNewProfile || exit /b 15
 if not "%rc%"=="0" exit /b %rc%
-net.exe user corex CoreX!123 /add >nul 2>&1
-net.exe localgroup administrators corex /add >nul 2>&1
+rem Account creation is handled by cx-setup.exe / provision.ps1 (no hardcoded credentials).
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0system\services\Optimize.ps1" -Apply >nul 2>&1
 "%~dp0cx-control.exe" --install-link
 exit /b %errorlevel%

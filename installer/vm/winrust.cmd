@@ -45,7 +45,7 @@ taskkill.exe /f /im StartMenuExperienceHost.exe >> "%log%" 2>&1
 taskkill.exe /f /im SearchHost.exe >> "%log%" 2>&1
 taskkill.exe /f /im ShellAppRuntime.exe >> "%log%" 2>&1
 taskkill.exe /f /im ShellExperienceHost.exe >> "%log%" 2>&1
-schtasks.exe /create /tn CoreXTrim /tr "cmd.exe /c C:\Windows\CoreX\trim.cmd" /sc onlogon /ru "%COMPUTERNAME%\corex" /rp CoreX!123 /rl highest /it /f >> "%log%" 2>&1
+schtasks.exe /create /tn CoreXTrim /tr "cmd.exe /c C:\Windows\CoreX\trim.cmd" /sc onlogon /ru "%USERDOMAIN%\%USERNAME%" /rl highest /it /f >> "%log%" 2>&1
 schtasks.exe /run /tn CoreXTrim >> "%log%" 2>&1
 :finish
 echo %rc%>"%done%"

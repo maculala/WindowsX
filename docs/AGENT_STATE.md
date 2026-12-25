@@ -1,6 +1,6 @@
 # Core X — AGENT_STATE
 
-Обновлено: 2026-12-25 (Europe/Minsk). Состояние: **C80 + M0 + 2A1 + 2A2 (каталог v2, `corex-offline.exe` с `build-selection`, `corex-ti.exe`, `CoreXEngine.ps1/.psm1`, тонкие provision/postsetup, свежий A2 ISO)**; теги `vC80`, `vM0`, `vA1`, `vA2` (см. `git tag`). Рабочее дерево после коммита чистое (`run/`, `build/` в `.gitignore`).
+Обновлено: 2026-12-25 (Europe/Minsk). Состояние: **C80 + M0 + 2A1 + 2A2 + Stage B (`cx-setup.exe` с каталогом/профилями/подтверждением диска/учётной записью и финальный B-ISO)**; теги `vC80`, `vM0`, `vA1`, `vA2`, `vB` (см. `git tag`). Рабочее дерево после коммита чистое (`run/`, `build/` в `.gitignore`).
 
 ## 1. Текущие факты
 
@@ -26,6 +26,7 @@
 - **Свободно на D: до сборки vault** 30 580 813 824 байт; после vault — минус 882 860 159 байт (стейджинг удалён).
 - **qcow2 M0 сохранены:** `run/m0-vms/c80/disk.qcow2` (13 015 515 136 Б), `run/m0-vms/c79/disk.qcow2` (14 589 100 032 Б), `run/m0-vms/xlite/disk.qcow2` (8 325 562 368 Б).
 - **MAS_AIO.cmd** отсутствует в `run/shellpayload-c56` (карантин Defender хоста 25.12 в 01:44, ThreatID 2147916991); в старом ISO C80 есть. В `vault.wim` не входит по построению; в финальный ISO не включать (правило 2A1).
+- **Stage B (25.12.2026):** `cx-setup.exe` переписан под `catalog/components.json` (без PowerShell в WinPE): 6 страниц, 4 профиля + «Не убирать», 3 shell-режима, детали модулей (`requires`/`conflicts`/`ramCostMb`/`restoreSource`), учётка с опциональным автологином, реальные `PhysicalDriveN` + защита установочного носителя + подтверждение `diskpart clean`, выбор WIM-индекса, опциональные драйверы/ключ продукта, SHA-256 `install.wim` до разметки, `build-selection` → **`corex-offline apply`** → `provision.ps1`/`Unattend.xml`. Финальный ISO: `run/b-pe/CoreX-11-0_81-b.iso`, 6 905 882 624 Б, SHA-256 `50703b25a57c7b81d1b372a2231f809ff2e6e0fffb0d5ff54c4ace5740e85d60`; `boot.wim` SHA-256 `412a00cdf8dd7d206391b8740500e59115f9a4b436eaa9b81df2f0c2d50421b1`; `cx-setup.exe` 552 960 Б, SHA-256 `0311b195894bc378f372583baacc8fb50a28771a0c82681318c380d4f02a22fa`. Приёмка — свежие установки из этого ISO: `runA` (ultra_light, WinRust-only, автологин выкл) и `runB` (custom + Store, Light Explorer, автологин вкл) → `VerifySelection ok=true, 96 условий, diffs=0`, `postsetup.done rc=0`; отчёты/скриншоты — `docs/measurements/B/`.
 
 ## 2. Сделано на Этапе 1 (M0, 25.12.2026)
 
@@ -52,6 +53,8 @@
 
 **M0:** `scripts/measure-memory.ps1`, `scripts/m0-report-server.py`, `scripts/m0-diff.py`, `scripts/m0-probe-svchost.ps1`, `scripts/m0-probe-reg.ps1`, `docs/measurements/M0/` (README.md, environment.json, summary.md, 6 JSON, 2 лога, 4 PNG), `README.md`, `KNOWN_ISSUES.md`.
 
+**Stage B:** `installer/pe/main.cpp` (UI/JSON-парсер/диск/WIM/Unattend/provision/SHA-256/офлайн-apply), `installer/vm/answer-full.xml` (токены вместо кредов), `installer/vm/provision.cmd` (тонкий, без кредов), `installer/vm/postsetup.cmd` (комментарий), `installer/vm/theme.cmd` (`locale.flag`), `installer/vm/windows.cmd`/`winrust.cmd` (убраны оставшиеся хардкод-креды legacy), `image_builder/pe.ps1` (`-InstallWim`/`-Catalog`, `expected-wim.sha256`, без `bcrypt.lib`), `docs/measurements/B/` (README.md, runA.json, runB.json, b-verify.ps1, shots/*), `docs/AGENT_STATE.md`, `KNOWN_ISSUES.md`.
+
 ## 5. Риски и открытые вопросы
 
 - **WinRust — второй владелец настроек:** при установке меняет `SvcHostSplitThresholdInKB`, `DoSvc`, `InventorySvc` и хранит бэкапы в `RX_STATE`. Каталог объявляет владельцем CoreXEngine; в A2 нужно реально нейтрализовать `apply_service_trim` (исследовать `first_setup`/`has_snapshot` в `run/WinRust/src/install/explorer.rs`: либо предзаполнить snapshot, либо после установки вернуть значения движка и починить `RX_STATE`, чтобы uninstall WinRust не затирал baseline). `WinRust-update` удалять после каждой установки (каталог: `winrust_update_off`).
@@ -62,7 +65,9 @@
 - **Методика замеров:** первый бут после `postsetup` завышен (~300 МБ paged pool); для M1/M2/E мерить после перезагрузки/холодным стартом; 3 холодных старта на 8 и 4 ГБ — этап E.
 - **C80 после ребута снят при работающем `TiWorker` (70,5 МБ) и `Registry` 98,9 МБ** — возможное завышение; перепроверить в E.
 - **X-Lite — BIOS, C80/C79 — UEFI**; UEFI-загрузка X-Lite под OVMF не удалась.
-- **Дефекты 1–11** из `KNOWN_ISSUES.md` (раздел C73–C80) открыты; закрываются на Этапах A–B.
+- **Дефекты 1–11** из `KNOWN_ISSUES.md` (раздел C73–C80): #6, #7, #9 закрыты в Stage B; #1–5, #8, #11 открыты — закрываются на Stage C; #10 (сборка) — Stage F.
+- **Ограничения приёмки B:** WIM-индекс 2 проверен переключением в UI, но установки шли с индексом 1; ветка драйверов (`drvload` + `DISM /Add-Driver`) и ключа продукта реализована, но не проверялась на реальном INF/ключе; защита USB-HDD носителя реализована через `IOCTL_STORAGE_GET_DEVICE_NUMBER`, в QEMU носитель был CD-ROM; `tests/run.ps1` целиком не перезапускался (Pester 9/9, `cargo test` offline/ti — exit 0).
+- **Порядок фаз обязателен:** `corex-offline apply` в WinPE применяет offline-операции (включая защищённые ключи `DPS`/`WdiServiceHost`/`WdiSystemHost`/`SecurityHealthService` под SYSTEM с SeRestore/SeTakeOwnership); без него online-движок под админом упирается в ACL `DPS` и откатывает транзакцию. В B установщик вызывает offline-apply до генерации Unattend.
 - **Доки старше C80:** `ARCHITECTURE.md`, `BUILD.md`, `PERFORMANCE.md`, `DEVELOPMENT_LOG.md`, `ROADMAP.md`, `verification/README.md`, `docs/CORE_X_HANDOFF_C55.md`, `docs/CORE_X_FINISH_PLAN.md`.
 - **Скрипты M0 на хосте:** `scripts/measure-memory.ps1` без BOM (ASCII) — ок для PS 5.1; `docs/measurements/M0/README.md` и JSON — UTF-8.
 
@@ -101,10 +106,27 @@ DoD A (из плана этапов): unit-тесты `corex-offline` + Pester �
 - **Честные ограничения:** окончательный ISO `0a1176eb9801916fd812012d43a266b21947e5a48fdb1cd55cdec628044fa4c1` (6 905 769 984 Б) пересобран после финальных правок self-heal/каталога; полный цикл свежей установки на нём не повторялся (использован ISO предыдущей сборки + HTTP-доставка engine/catalog на тот же стенд; в `fresh.json` `state.catalogSha256 = 9cfcaa…` — каталог до удаления неиспользуемого `preseed_autorestart`). Причина: ограничение времени/места; отличия финального ISO проверены на том же стенде и хост-тестами. `tests/run.ps1` целиком не запускался (PS7/ACL/DISM preflight).
 - `build/out` не обновлялся (D: был заполнен); ISO лежит в `run/a2-pe/CoreX-11-0_81-a2.iso`. После прогонов `run/a2-media` и `run/a2-vms/fresh` удалены, D: свободно ~20 ГБ.
 
-## 8. Следующий этап — 2B (Stage B, установщик)
+## 8. Сделано на этапе B (25.12.2026)
 
-1. Полноценный UI `cx-setup` в WinPE: выбор компонентов уже даёт `components.cmd`/`selection.json` (10 чекбоксов → модули, 3 shell-режима, профили); добавить радио/группы и экран подтверждения; `RunCoreXOffline` читает выборку и вызывает `corex-offline build-selection`/`apply` (уже в `installer/pe/main.cpp`).
-2. `CoreXComponents.exe` (Stage C): обвязка над `CoreXEngine.ps1`/`corex-ti.exe`/`vault.wim` (apply/restore/verify/undo, progress, reboot prompt), убрать зависимость от legacy `CoreXComponents.ps1`/`Control.ps1`/`Status.psm1`/`Services.psm1`/`Optimize.ps1`/`policy.json`/`Pagefile.ps1`/`Strip.ps1`, закрыть дефекты #1–5, #8, #11.
-3. Закрыть известные дефекты A2: хардкод кред `corex/CoreX!123` в VM-скриптах (перенести в параметр/генерацию), self-heal task (проверить после переустановки), `tests/run.ps1` полностью, `image_builder/pe.ps1` автоматически копирует `bin`/engine/catalog в media (сейчас media/payload собираются вручную), финальная пересборка ISO из одного скрипта (`Build-CoreX.ps1`, этап F).
-4. Автоматизация сборки: скрипт сборки PE/ISO/payload + обновление `build/out` (сейчас `run/a2-pe`, `run/a2-media`).
-5. Проверки этапа B: Pester + QEMU fresh install, VerifySelection/VerifyAll, UI-сценарии выбора компонентов; обновить `AGENT_STATE`, `KNOWN_ISSUES`, коммит и тег (`vB`).
+**Итог:** финальный B-ISO `run/b-pe/CoreX-11-0_81-b.iso`, 6 905 882 624 Б, SHA-256 `50703b25a57c7b81d1b372a2231f809ff2e6e0fffb0d5ff54c4ace5740e85d60`; `boot.wim` 541 355 364 Б, SHA-256 `412a00cdf8dd7d206391b8740500e59115f9a4b436eaa9b81df2f0c2d50421b1`; `cx-setup.exe` 552 960 Б, SHA-256 `0311b195894bc378f372583baacc8fb50a28771a0c82681318c380d4f02a22fa`; каталог не менялся (`2026-12-25-a2`, SHA-256 `d675c3c5d065b7faec1a584eac25a193ecc5017b2d65d528ff4d20eee2cb538f`). `image_builder/pe.ps1` теперь обязателен с `-InstallWim`, сам кладёт `components.json` и `expected-wim.sha256`.
+
+**Код B:**
+1. `installer/pe/main.cpp` — JSON-парсер и загрузка каталога; 6 страниц (язык/регион, профили+shell, компоненты, учётка, диск/WIM/драйверы/ключ, сводка) + модальное подтверждение очистки и экран установки; `requires`/`conflicts`/`ramCostMb`/`restoreSource`; «Не убирать»; валидации имени ПК/пользователя/пароля/ключа; реальные `PhysicalDriveN`; защита носителя (CD-ROM пропуск, HDD/USB через `GetVolumeNameForVolumeMountPointW` + `IOCTL_STORAGE_GET_DEVICE_NUMBER`); выбор индекса WIM (`wimlib-imagex info`, разбор 2 индексов); `drvload` + `DISM /Add-Driver`; свой SHA-256 (без `bcrypt.dll`, сверен с эталоном); `diskpart` по реальному номеру; `wimlib-imagex apply` выбранного индекса; `xcopy` payload; `corex-offline build-selection`; **`corex-offline apply`** offline-фазы; генерация `provision.ps1`, `Unattend.xml`, `locale.flag`; `bcdboot`; логи; `--render 0..7`. Удалён старый 10-чекбоксный `RunCoreXOffline` и хардкод кредов.
+2. `installer/vm/{answer-full.xml,provision.cmd,postsetup.cmd,theme.cmd}` — шаблоны с токенами, без хардкода; `provision.ps1` создаётся установщиком, регистрирует `CoreXPostSetup` (AtLogOn, Interactive, Highest, SID, без `/rp`) и самоудаляется; `theme.cmd` читает `locale.flag`; `windows.cmd`/`winrust.cmd` очищены от legacy-кредов (в payload не входят).
+3. Закрыты дефекты #6 (модальное подтверждение перед `diskpart clean` + защита носителя), #7 (реальные `PhysicalDriveN` в UI и `diskpart`), #9 (креды из формы установщика; автологин отдельной опцией; при выключенном автологине задача сработала на первом ручном входе; `DefaultPassword` в Winlogon отсутствует).
+4. **Важно:** обнаружено, что online-движок под администратором не может писать защищённые ключи служб (`DPS` и др.) — это лечится только offline-фазой `corex-offline apply` в WinPE; без неё транзакция откатывается. В B offline-apply снова вызывается установщиком (как в A2), после чего `VerifySelection` даёт 96/0.
+
+**Приёмка (подробно `docs/measurements/B/README.md`):**
+- Run A: `Ультра-лёгкий` + WinRust-only, пользователь `alice`, автологин выкл, RU+EN/ru-RU/Москва, `COREX`, PhysicalDrive0, WIM 1; `postsetup.done rc=0`; `VerifySelection ok=true, 96, diffs=0`; self-heal удалён; WinRust shell (`rs-shell.exe` в HKCU), Defender бинари на месте + 7 политик + Start=4, Edge в карантине, threshold 67108864, per-user Start=4; `AutoAdminLogon`/`DefaultUserName`/`DefaultPassword` отсутствуют; `provision.ps1` удалён.
+- Run B: `Свой выбор` + `Store` + Light Explorer, пользователь `bob`, автологин вкл, EN-US/UTC, `COREX-B`, PhysicalDrive0, WIM 1; Store восстановлен из vault (3 пакета present=True), `app_user_services` снят; `VerifySelection ok=true, 96, diffs=0`; WinRust-каталоги/процессы отсутствуют; `AutoAdminLogon=1`, `DefaultUserName=bob`, `DefaultPassword` отсутствует; WinRust-задачи/`CoreXPostSetup`/`CoreXSelfHeal` удалены.
+- Pester 3.4/PS5.1: 9/9 passed; `corex-offline validate` ok; `cargo test --offline` для `shell/offline` (exit 0) и `shell/ti` (3/3).
+- Честные ограничения: WIM 2 переключён в UI, но установки шли с индексом 1; драйверы/ключ продукта не проверялись на реальных данных; USB-HDD защита не проверялась (в QEMU CD-ROM); HTTP-сервер использован только для приёма JSON-отчётов `b-verify.ps1`, payload по HTTP не доставлялся; после прогонов удалены `run/b-vms/*/disk.qcow2`, `run/b-media`, старые A2 ISO/работы; `build/out` не трогали.
+- Финальный ISO и артефакты: `run/b-pe/CoreX-11-0_81-b.iso`; `docs/measurements/B/` (README, runA.json, runB.json, b-verify.ps1, 8 render PNG + 10 скриншотов прогонов).
+
+## 9. Следующий этап — 4 (Stage C, `CoreXComponents.exe`)
+
+1. **GUI/CLI-обвязка** над `CoreXEngine.ps1`/`corex-ti.exe`/`vault.wim`: статус, применение выбранных модулей (`selection.json`), restore/verify/undo, прогресс и reboot prompt; единый формат с `cx-setup.exe` (каталог `catalog/components.json`, профили/shell).
+2. **Заменить legacy-модули**: `settings/CoreXComponents.ps1`, `Control.ps1`, `security/Status.psm1`, `system/services/Services.psm1`, `Optimize.ps1`, `policy.json`, `Pagefile.ps1`, `Strip.ps1`; убрать `Windows.cmd`/`winrust.cmd`/`trim.cmd` из базового пути; закрыть дефекты #1–5, #8, #11 (Defender только `Start=4`+политики, WU блоки/разблокировки симметричны, BitLocker/WinRust/IFEO без безусловных действий, статус WinSxS по реальному Component Store, фоновые службы по выбору, UTF-8 BOM в `.ps1`).
+3. **Безопасность/обратимость:** vault SHA-256 pin, атомарные state/history, restore/undo без удаления бинарей, Tier-4 через TI, проверка на свежей установке B-ISO и на overlay C80/C79.
+4. **Приёмка C:** Pester + `VerifyAll`/`RestoreAll`/`UndoLast` в QEMU; свежая установка B ISO → запуск `CoreXComponents.exe` (apply/restore/verify) без legacy-скриптов; обновить `AGENT_STATE`/`KNOWN_ISSUES`, коммит и тег (`vC`).
+5. **После C (Stage F):** единый `Build-CoreX.ps1`/CI для PE/ISO/payload и обновление `build/out`; `tests/run.ps1` целиком; документация и финальные прогоны.

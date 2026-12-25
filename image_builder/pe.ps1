@@ -1,7 +1,8 @@
 # Run only on a fresh, private copy of WinPE. No DISM mount or online servicing.
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$SourceWim,[Parameter(Mandatory)][string]$NewWim,
-      [Parameter(Mandatory)][string]$Work,[string]$Tool,[switch]$WindowsShell)
+      [Parameter(Mandatory)][string]$Work,[string]$Tool,[switch]$WindowsShell,
+      [Parameter(Mandatory)][string]$InstallWim,[string]$Catalog='')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot\..").Path
 if(!$Tool){$Tool="$root\run\wimlib145\wimlib-imagex.exe"}
@@ -24,6 +25,12 @@ Copy-Item "$root\shell\desktop\glass.jpg" "$app\glass.jpg"
 Copy-Item "$root\run\wimlib145\wimlib-imagex.exe" "$app\wimlib-imagex.exe"
 Copy-Item "$root\run\wimlib145\libwim-15.dll" "$app\libwim-15.dll"
 Copy-Item "$root\installer\vm\answer-full.xml" "$app\answer-full.xml"
+if(!$Catalog){$Catalog=Join-Path $root 'catalog\components.json'}
+if(!(Test-Path -LiteralPath $Catalog)){throw "Catalog not found: $Catalog"}
+Copy-Item -LiteralPath $Catalog -Destination "$app\components.json"
+if(!(Test-Path -LiteralPath $InstallWim)){throw "Install WIM not found: $InstallWim"}
+$wimHash=(Get-FileHash -LiteralPath $InstallWim -Algorithm SHA256).Hash.ToLower()
+[IO.File]::WriteAllText("$app\expected-wim.sha256",$wimHash,[Text.Encoding]::ASCII)
 foreach($locale in 'ru','us'){
     $keys=if($locale -eq 'ru'){'0419:00000419;0409:00000409'}else{'0409:00000409'}
     foreach($storage in 'compact','normal'){

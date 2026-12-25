@@ -1,6 +1,6 @@
 @echo off
 setlocal
-rem Core X thin postsetup: one-shot elevated task in the interactive corex session.
+rem Core X thin postsetup: one-shot elevated task in the interactive user session.
 rem All component logic is executed by CoreXEngine.ps1 from catalog/components.json + selection.json.
 set "log=%SystemRoot%\CoreX\postsetup.log"
 echo [%date% %time%] postsetup start > "%log%"
