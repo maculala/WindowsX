@@ -1,6 +1,7 @@
 // Core X offline CLI (WinPE). No PowerShell, no .NET: native Rust + Win32 registry APIs.
 //   corex-offline validate --catalog <components.json> [--selection <selection.json>] [--profile <id>]
 //   corex-offline resolve-profile --catalog <components.json> --profile <id> [--out <selection.json>]
+//   corex-offline build-selection --catalog <components.json> [--profile <id>] [--shell <id>] [--keep a,b,c] [--no-defaults] --out <selection.json>
 //   corex-offline apply --catalog <components.json> (--selection <file> | --profile <id>) --baseline <file>
 //                        [--system-hive <file> --software-hive <file> | --registry-fixture <in.json> [--registry-fixture-out <out.json>]]
 //                        [--dry-run] [--report <file>]
@@ -20,6 +21,7 @@ fn usage() -> String {
          commands:\n\
          \x20 validate        --catalog <components.json> [--selection <file>] [--profile <id>]\n\
          \x20 resolve-profile --catalog <components.json> --profile <id> [--out <selection.json>]\n\
+         \x20 build-selection --catalog <components.json> [--profile <id>] [--shell <id>] [--keep a,b,c] [--no-defaults] --out <selection.json>\n\
          \x20 apply           --catalog <components.json> (--selection <file> | --profile <id>) --baseline <file>\n\
          \x20                 [--system-hive <file> --software-hive <file> | --registry-fixture <in.json> [--registry-fixture-out <out.json>]]\n\
          \x20                 [--dry-run] [--report <file>]\n\
@@ -39,7 +41,7 @@ fn parse_args(args: &[String]) -> Result<Vec<(String, Option<String>)>, String> 
             Some(k) if !k.is_empty() => k.to_string(),
             _ => return Err(format!("unexpected argument: {a}")),
         };
-        let flag = matches!(key.as_str(), "dry-run" | "help");
+        let flag = matches!(key.as_str(), "dry-run" | "help" | "no-defaults");
         if flag {
             out.push((key, None));
             i += 1;
@@ -199,6 +201,73 @@ fn cmd_resolve(args: &[String]) -> i32 {
             return 1;
         }
         println!("selection written: {} ({} enabled modules)", out, selection.enabled.len());
+    } else {
+        println!("{}", serde_json::to_string_pretty(&selection).unwrap_or_default());
+    }
+    0
+}
+
+fn cmd_build_selection(args: &[String]) -> i32 {
+    let parsed = match parse_args(args) {
+        Ok(p) => p,
+        Err(e) => {
+            eprintln!("{e}");
+            return 2;
+        }
+    };
+    let catalog_path = match get(&parsed, "catalog") {
+        Some(p) => p,
+        None => {
+            eprintln!("--catalog is required");
+            return 2;
+        }
+    };
+    let catalog = match load_catalog(&catalog_path) {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("{e}");
+            return 1;
+        }
+    };
+    let profile = get(&parsed, "profile");
+    let shell = match get(&parsed, "shell") {
+        Some(s) => s,
+        None => match profile.as_deref().and_then(|p| catalog.profile(p)) {
+            Some(p) => p.shell_mode.clone(),
+            None => catalog.shell_modes.default.clone(),
+        },
+    };
+    let mut keep: Vec<String> = Vec::new();
+    if let Some(p) = profile.as_deref().and_then(|p| catalog.profile(p)) {
+        keep.extend(p.keep.iter().cloned());
+    }
+    if let Some(list) = get(&parsed, "keep") {
+        for item in list.split(',') {
+            let t = item.trim();
+            if !t.is_empty() && !keep.iter().any(|k| k == t) {
+                keep.push(t.to_string());
+            }
+        }
+    }
+    let include_defaults = !has(&parsed, "no-defaults");
+    let selection = match catalog.resolve_selection(&shell, &keep, include_defaults, profile) {
+        Ok(s) => s,
+        Err(e) => {
+            eprintln!("build-selection failed: {e}");
+            return 1;
+        }
+    };
+    if let Some(out) = get(&parsed, "out") {
+        if let Err(e) = write_json_atomic(Path::new(&out), &selection) {
+            eprintln!("{e}");
+            return 1;
+        }
+        println!(
+            "selection written: {} ({} enabled modules, shellMode={})",
+            out,
+            selection.enabled.len(),
+            selection.shell_mode.clone().unwrap_or_default()
+        );
     } else {
         println!("{}", serde_json::to_string_pretty(&selection).unwrap_or_default());
     }
@@ -417,6 +486,7 @@ fn main() {
     let code = match args[0].as_str() {
         "validate" => cmd_validate(&args[1..]),
         "resolve-profile" => cmd_resolve(&args[1..]),
+        "build-selection" => cmd_build_selection(&args[1..]),
         "apply" => cmd_apply(&args[1..]),
         "verify" => cmd_verify(&args[1..]),
         other => {

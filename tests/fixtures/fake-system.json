@@ -1,0 +1,477 @@
+{
+  "schema": "corex/fake-system.v1",
+  "registry": {
+    "SYSTEM\\Select": {
+      "Current": {
+        "type": "dword",
+        "value": 1
+      }
+    },
+    "SYSTEM\\ControlSet001\\Control": {
+      "SvcHostSplitThresholdInKB": {
+        "type": "dword",
+        "value": 3670016
+      }
+    },
+    "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon": {
+      "Shell": {
+        "type": "sz",
+        "value": "explorer.exe"
+      },
+      "AutoRestartShell": {
+        "type": "dword",
+        "value": 1
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WinDefend": {
+      "Start": {
+        "type": "dword",
+        "value": 2
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WdFilter": {
+      "Start": {
+        "type": "dword",
+        "value": 0
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WdNisDrv": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WdNisSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\Sense": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\MDCoreSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\SecurityHealthService": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\BDESVC": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WSearch": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\Spooler": {
+      "Start": {
+        "type": "dword",
+        "value": 2
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\PrintNotify": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\Audiosrv": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\AudioEndpointBuilder": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\bthserv": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\BTAGService": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\BthAvctpSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WlanSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\Wcmsvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\CDPSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 2
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WpnService": {
+      "Start": {
+        "type": "dword",
+        "value": 2
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\MapsBroker": {
+      "Start": {
+        "type": "dword",
+        "value": 2
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\RetailDemo": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WalletService": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\SCardSvr": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\ScDeviceEnum": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\SensorService": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\SensorDataService": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\SensrSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\PhoneSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\RmSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WpcMonSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\DPS": {
+      "Start": {
+        "type": "dword",
+        "value": 2
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WdiServiceHost": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WdiSystemHost": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\diagtrack": {
+      "Start": {
+        "type": "dword",
+        "value": 2
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WbioSrvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WerSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\RemoteRegistry": {
+      "Start": {
+        "type": "dword",
+        "value": 4
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WMPNetworkSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\wuauserv": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\UsoSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WaaSMedicSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\DoSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\edgeupdate": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\edgeupdatem": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\MicrosoftEdgeElevationService": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WpnUserService": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\WpnUserService_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\CDPUserSvc_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\cbdhsvc_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\UdkUserSvc_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\UnistoreSvc_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\UserDataSvc_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\OneSyncSvc_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\PimIndexMaintenanceSvc_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\BcastDVRUserService_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\BluetoothUserService_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\PrintWorkflowUserSvc_4e87f": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\InstallService": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\storsvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\ClipSVC": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\wlidsvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\GamingServices": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\GameInputSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\XblAuthManager": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\XblGameSave": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\XboxNetApiSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    },
+    "SYSTEM\\ControlSet001\\Services\\XboxGipSvc": {
+      "Start": {
+        "type": "dword",
+        "value": 3
+      }
+    }
+  },
+  "tasks": {
+    "\\WinRust-update": {
+      "existed": true,
+      "enabled": true
+    },
+    "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan Static Task": {
+      "existed": true,
+      "enabled": true
+    }
+  },
+  "files": {
+    "C:\\hiberfil.sys": false,
+    "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe": false,
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application": true,
+    "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate": true,
+    "C:\\Program Files (x86)\\Microsoft\\EdgeCore": true
+  },
+  "features": {
+    "VirtualMachinePlatform": "Enabled",
+    "Microsoft-Windows-Subsystem-Linux": "Enabled",
+    "Microsoft-Hyper-V-All": "Enabled",
+    "Speech": "Enabled",
+    "Speech_OneCore": "Enabled"
+  },
+  "appx": {
+    "Microsoft.WindowsStore": false,
+    "Microsoft.StorePurchaseApp": false,
+    "Microsoft.DesktopAppInstaller": false,
+    "Microsoft.GamingServices": false,
+    "Microsoft.XboxIdentityProvider": false,
+    "Microsoft.Xbox.TCUI": false,
+    "Microsoft.Windows.Photos": false,
+    "Microsoft.WindowsCalculator": false,
+    "Microsoft.WindowsNotepad": false,
+    "Microsoft.Paint": false,
+    "Microsoft.WindowsTerminal": false
+  },
+  "firewalls": {},
+  "hosts": "127.0.0.1 localhost\r\n",
+  "winrust": {
+    "installedPlugins": []
+  }
+}

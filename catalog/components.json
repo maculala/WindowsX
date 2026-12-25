@@ -1,6 +1,6 @@
 {
   "schema": "corex/components.v2",
-  "catalogVersion": "2026-12-25-a1",
+  "catalogVersion": "2026-12-25-a2",
   "base": "Windows 11 Enterprise LTSC 2024 Evaluation x64 26100.1742 (X-Lite 26100.2 for M0 reference)",
   "semantics": {
     "enabled": "модуль включён = компонент/оптимизация присутствует",
@@ -315,7 +315,7 @@
     {
       "id": "background_services",
       "name": "Фоновые службы и телеметрия отключены",
-      "description": "Отключает (Start=4) 17 фоновых служб и 4 шаблонных per-user службы строго по базовым именам без LUID-суффикса: CDPSvc, WpnService, MapsBroker, RetailDemo, WalletService, SCardSvr, ScDeviceEnum, SensorService, SensorDataService, SensrSvc, PhoneSvc, RmSvc, WpcMonSvc, DPS, WdiServiceHost, WdiSystemHost, diagtrack; WpnUserService, CDPUserSvc, cbdhsvc, UdkUserSvc. WbioSrvc управляется модулем hello_biometrics.",
+      "description": "Отключает (Start=4) 18 фоновых служб и 4 шаблонных per-user службы строго по базовым именам без LUID-суффикса: CDPSvc, WpnService, MapsBroker, RetailDemo, WalletService, SCardSvr, ScDeviceEnum, SensorService, SensorDataService, SensrSvc, PhoneSvc, RmSvc, WpcMonSvc, DPS, WdiServiceHost, WdiSystemHost, diagtrack, InventorySvc; WpnUserService, CDPUserSvc, cbdhsvc, UdkUserSvc. WbioSrvc управляется модулем hello_biometrics.",
       "category": "services",
       "kind": "optimization",
       "tier": 1,
@@ -430,6 +430,11 @@
         },
         {
           "op": "service_start_get",
+          "name": "InventorySvc",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
           "name": "WpnUserService",
           "template": true,
           "equals": 4
@@ -521,6 +526,10 @@
         {
           "op": "service_restore_baseline",
           "name": "diagtrack"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "InventorySvc"
         },
         {
           "op": "service_restore_baseline",
@@ -627,6 +636,11 @@
         {
           "op": "service_start_set",
           "name": "diagtrack",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "InventorySvc",
           "start": 4
         },
         {
@@ -840,6 +854,17 @@
         {
           "op": "service_baseline_equals",
           "name": "diagtrack",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "InventorySvc",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "InventorySvc",
           "when": "disabled"
         },
         {
@@ -4027,6 +4052,16 @@
       "remove": [],
       "restore": [
         {
+          "op": "winrust_remove",
+          "plugins": [
+            "rtaskmgr-win32",
+            "rust-settings",
+            "rust-shortcuts",
+            "rust-explorer",
+            "topbar"
+          ]
+        },
+        {
           "op": "winrust_shell",
           "action": "disable"
         },
@@ -4034,6 +4069,24 @@
           "op": "shell_explorer",
           "auto_restart_shell": 1,
           "start_explorer": true
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Dsh",
+          "name": "AllowNewsAndInterests"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "DisableSearchBoxSuggestions"
         }
       ],
       "verify": [
@@ -4100,6 +4153,16 @@
         }
       ],
       "restore": [
+        {
+          "op": "winrust_remove",
+          "plugins": [
+            "rtaskmgr-win32",
+            "rust-settings",
+            "rust-shortcuts",
+            "rust-explorer",
+            "topbar"
+          ]
+        },
         {
           "op": "winrust_shell",
           "action": "disable"
@@ -4201,8 +4264,7 @@
             "rust-search",
             "debloat",
             "purge"
-          ],
-          "preseed_autorestart": "baseline"
+          ]
         },
         {
           "op": "winrust_shell",

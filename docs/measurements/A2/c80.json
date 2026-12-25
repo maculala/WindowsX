@@ -1,0 +1,130 @@
+{
+    "steps":  [
+                  {
+                      "ok":  true,
+                      "step":  "apply_remove_all",
+                      "detail":  "code=0 ops=118 changes=16 sec=26 errors= tail="
+                  },
+                  {
+                      "ok":  true,
+                      "step":  "verify_selection_removed",
+                      "detail":  "code=0 checked=95 diffs=0 first="
+                  },
+                  {
+                      "ok":  true,
+                      "step":  "undo_last",
+                      "detail":  "undo_code=0 verify_code=0 diffs=0 changesReversed=0 error="
+                  },
+                  {
+                      "ok":  true,
+                      "step":  "apply_restore_verify",
+                      "detail":  "apply=0 restore=0 verify=0 diffs=0 first= restoreChanges=12 errors="
+                  },
+                  {
+                      "ok":  true,
+                      "step":  "missing_vault_preserves_state",
+                      "detail":  "code=1 sameState=True sameHistory=True error=vault not found: C:\\Windows\\CoreX\\a2state\\no-vault.wim"
+                  }
+              ],
+    "finishedAt":  "2026-12-25T08:03:43.9720273+03:00",
+    "startedAt":  "2026-12-25T08:02:13.9433237+03:00",
+    "state":  {
+                  "verifyAllOk":  true,
+                  "stateExists":  true,
+                  "historyExists":  true
+              },
+    "name":  "c80",
+    "ok":  true,
+    "baselineTasks":  [
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\UpdateOrchestrator\\Report policies",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan Static Task",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\UpdateOrchestrator\\Start Oobe Expedite Work",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScanAfterUpdate",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_LicenseAccepted",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_OobeAppReady",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\UpdateOrchestrator\\USO_UxBroker",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\UpdateOrchestrator\\UUS Failover Task",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\WaaSMedic\\PerformRemediation",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  true,
+                              "path":  "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start",
+                              "xmlFile":  "C:\\Windows\\CoreX\\a2state\\baseline\\Microsoft_Windows_WindowsUpdate_Scheduled_Start.xml",
+                              "xmlExists":  true,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  false,
+                              "path":  "\\Microsoft\\Windows\\WindowsUpdate\\Refresh Group Policy Cache",
+                              "xmlFile":  null,
+                              "xmlExists":  false,
+                              "enabled":  false
+                          },
+                          {
+                              "existed":  true,
+                              "path":  "\\WinRust-update",
+                              "xmlFile":  "C:\\Windows\\CoreX\\a2state\\baseline\\WinRust-update.xml",
+                              "xmlExists":  true,
+                              "enabled":  true
+                          }
+                      ],
+    "ti":  {
+               "checkOut":  "corex-ti.exe : corex-ti: privilege SeDebugPrivilege: adjust_ok=1 last_error=0\r\nAt line:80 char:14\r\n+     $check = \u0026 $ti --verbose --check 2\u003e\u00261 | Out-String\r\n+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (corex-ti: privi...=1 last_error=0:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\ncorex-ti: privilege SeImpersonatePrivilege: adjust_ok=1 last_error=0\r\ncorex-ti: privilege SeAssignPrimaryTokenPrivilege: adjust_ok=1 last_error=1300\r\ncorex-ti: privilege SeIncreaseQuotaPrivilege: adjust_ok=1 last_error=0\r\ncorex-ti: TrustedInstaller service process: TrustedInstaller.exe pid=3952\r\ncorex-ti: direct token acquisition failed (OpenProcessToken failed: win32=5), retrying as SYSTEM\r\ncorex-ti: system helper: corex-ti: TrustedInstaller token acquired (TrustedInstaller.exe pid 3952)\r\ncorex-ti: TrustedInstaller token acquired (TrustedInstaller.exe pid 3952)",
+               "error":  "",
+               "whoami":  "nt authority\\system",
+               "check":  true
+           }
+}

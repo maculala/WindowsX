@@ -27,7 +27,12 @@ try {
         if($LASTEXITCODE){throw 'Rust tests failed'}
         & cargo test --manifest-path "$root\shell\offline\Cargo.toml" --locked --offline --quiet
         if($LASTEXITCODE){throw 'Offline crate tests failed'}
+        & cargo test --manifest-path "$root\shell\ti\Cargo.toml" --locked --offline --quiet
+        if($LASTEXITCODE){throw 'TrustedInstaller helper tests failed'}
     }
+    $pesterCmd = "Import-Module Pester -Force; `$r = Invoke-Pester -Script '$root\tests\CoreXEngine.Tests.ps1' -PassThru -Quiet; if (`$r.FailedCount -gt 0) { exit 1 }"
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -Command $pesterCmd
+    if($LASTEXITCODE){throw 'CoreXEngine Pester tests failed'}
     Write-Host 'Local tests passed. Checking optional DISM prerequisites separately.'
     & "$root\installer\Build-NT.ps1" -Preflight
 } finally {

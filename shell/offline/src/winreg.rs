@@ -14,6 +14,39 @@ use windows_sys::Win32::System::Registry::{
     RegQueryValueExW, RegSetValueExW, RegUnLoadKeyW, HKEY, HKEY_LOCAL_MACHINE, KEY_READ,
     KEY_SET_VALUE, KEY_WRITE, REG_DWORD, REG_MULTI_SZ, REG_OPTION_NON_VOLATILE, REG_SZ,
 };
+use windows_sys::Win32::Security::{
+    AdjustTokenPrivileges, LookupPrivilegeValueW, SE_PRIVILEGE_ENABLED, TOKEN_ADJUST_PRIVILEGES,
+    TOKEN_PRIVILEGES, TOKEN_QUERY,
+};
+use windows_sys::Win32::System::Threading::{GetCurrentProcess, OpenProcessToken};
+
+/// RegLoadKeyW requires SeRestorePrivilege; the privilege is present but disabled by default,
+/// including in WinPE SYSTEM tokens.
+fn enable_privilege(name: &str) {
+    use std::mem::zeroed;
+    use std::ptr::null_mut;
+    unsafe {
+        let mut token: windows_sys::Win32::Foundation::HANDLE = null_mut();
+        if OpenProcessToken(
+            GetCurrentProcess(),
+            TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY,
+            &mut token,
+        ) == 0
+        {
+            return;
+        }
+        let wname = wide(name);
+        let mut luid = zeroed();
+        if LookupPrivilegeValueW(std::ptr::null(), wname.as_ptr(), &mut luid) != 0 {
+            let mut tp: TOKEN_PRIVILEGES = zeroed();
+            tp.PrivilegeCount = 1;
+            tp.Privileges[0].Luid = luid;
+            tp.Privileges[0].Attributes = SE_PRIVILEGE_ENABLED;
+            AdjustTokenPrivileges(token, 0, &tp, 0, null_mut(), null_mut());
+        }
+        windows_sys::Win32::Foundation::CloseHandle(token);
+    }
+}
 
 fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain(std::iter::once(0)).collect()
@@ -31,6 +64,9 @@ pub struct WinHiveRegistry {
 
 impl WinHiveRegistry {
     pub fn mount(system_hive: &Path, software_hive: &Path) -> Result<Self, String> {
+        enable_privilege("SeRestorePrivilege");
+        enable_privilege("SeBackupPrivilege");
+        enable_privilege("SeTakeOwnershipPrivilege");
         let pid = std::process::id();
         let sys_mount = format!("CoreXOfflineSYSTEM{pid}");
         let sw_mount = format!("CoreXOfflineSOFTWARE{pid}");
@@ -194,22 +230,31 @@ impl RegistryBackend for WinHiveRegistry {
     fn write_value(&mut self, hive: Hive, key: &str, name: &str, value: &RegValue) -> Result<(), String> {
         let full = self.full_key(hive, key)?;
         let mut h: HKEY = std::ptr::null_mut();
-        let mut disp: u32 = 0;
-        let code = unsafe {
-            RegCreateKeyExW(
-                HKEY_LOCAL_MACHINE,
-                wide(&full).as_ptr(),
-                0,
-                std::ptr::null(),
-                REG_OPTION_NON_VOLATILE,
-                KEY_WRITE,
-                std::ptr::null(),
-                &mut h,
-                &mut disp,
-            )
+        // Existing service keys (DPS, Wdi*, SecurityHealthService, ...) can deny KEY_CREATE_SUB_KEY
+        // to administrators; setting a value only needs KEY_SET_VALUE. Create only when absent.
+        let mut code = unsafe {
+            RegOpenKeyExW(HKEY_LOCAL_MACHINE, wide(&full).as_ptr(), 0, KEY_SET_VALUE, &mut h)
         };
-        if code != ERROR_SUCCESS {
-            return Err(format!("RegCreateKeyExW({full}) failed: win32={code}"));
+        if code == ERROR_FILE_NOT_FOUND {
+            let mut disp: u32 = 0;
+            code = unsafe {
+                RegCreateKeyExW(
+                    HKEY_LOCAL_MACHINE,
+                    wide(&full).as_ptr(),
+                    0,
+                    std::ptr::null(),
+                    REG_OPTION_NON_VOLATILE,
+                    KEY_WRITE,
+                    std::ptr::null(),
+                    &mut h,
+                    &mut disp,
+                )
+            };
+            if code != ERROR_SUCCESS {
+                return Err(format!("RegCreateKeyExW({full}) failed: win32={code}"));
+            }
+        } else if code != ERROR_SUCCESS {
+            return Err(format!("RegOpenKeyExW({full}, KEY_SET_VALUE) failed: win32={code}"));
         }
         let (ty, data): (u32, Vec<u8>) = match value {
             RegValue::Dword(n) => (REG_DWORD, n.to_le_bytes().to_vec()),

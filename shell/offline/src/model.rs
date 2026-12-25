@@ -683,20 +683,36 @@ impl Catalog {
         let profile = self
             .profile(profile_id)
             .ok_or_else(|| format!("unknown profile: {profile_id}"))?;
-        let shell_opt = self
-            .shell_option(&profile.shell_mode)
-            .ok_or_else(|| format!("profile {profile_id} uses unknown shell mode: {}", profile.shell_mode))?;
+        self.resolve_selection(&profile.shell_mode, &profile.keep, true, Some(profile.id.clone()))
+    }
 
-        let mut enabled: BTreeSet<String> = self
-            .modules
-            .iter()
-            .filter(|m| m.default && m.group.as_deref() != Some(self.shell_modes.group.as_str()))
-            .map(|m| m.id.clone())
-            .collect();
+    /// Resolve an explicit shell mode + keep list (and optionally the catalog defaults) into a validated selection.
+    /// Used by `build-selection` (WinPE hook / installer) and by profile resolution.
+    pub fn resolve_selection(
+        &self,
+        shell_mode: &str,
+        keep: &[String],
+        include_defaults: bool,
+        profile_id: Option<String>,
+    ) -> Result<Selection, String> {
+        let shell_opt = self
+            .shell_option(shell_mode)
+            .ok_or_else(|| format!("unknown shell mode: {shell_mode}"))?;
+        let label = profile_id.clone().unwrap_or_else(|| "selection".to_string());
+
+        let mut enabled: BTreeSet<String> = if include_defaults {
+            self.modules
+                .iter()
+                .filter(|m| m.default && m.group.as_deref() != Some(self.shell_modes.group.as_str()))
+                .map(|m| m.id.clone())
+                .collect()
+        } else {
+            BTreeSet::new()
+        };
         enabled.insert(shell_opt.module.clone());
-        for k in &profile.keep {
+        for k in keep {
             if self.module(k).is_none() {
-                return Err(format!("profile {profile_id} keeps unknown module: {k}"));
+                return Err(format!("{label} keeps unknown module: {k}"));
             }
             enabled.insert(k.clone());
         }
@@ -723,7 +739,11 @@ impl Catalog {
             }
         }
         // Drop default optimizations that conflict with explicitly kept modules.
-        let explicit: BTreeSet<String> = profile.keep.iter().cloned().chain(std::iter::once(shell_opt.module.clone())).collect();
+        let explicit: BTreeSet<String> = keep
+            .iter()
+            .cloned()
+            .chain(std::iter::once(shell_opt.module.clone()))
+            .collect();
         loop {
             let mut to_remove: Option<String> = None;
             let mut hard_conflict: Option<(String, String)> = None;
@@ -759,7 +779,7 @@ impl Catalog {
                 }
             }
             if let Some((a, b)) = hard_conflict {
-                return Err(format!("profile {profile_id} has conflicting modules: {a} and {b}"));
+                return Err(format!("{label} has conflicting modules: {a} and {b}"));
             }
             match to_remove {
                 Some(id) => {
@@ -776,8 +796,8 @@ impl Catalog {
             .collect();
         let sel = Selection {
             schema: SELECTION_SCHEMA.to_string(),
-            profile: Some(profile.id.clone()),
-            shell_mode: Some(profile.shell_mode.clone()),
+            profile: profile_id,
+            shell_mode: Some(shell_mode.to_string()),
             enabled,
         };
         sel.validate(self).map_err(|e| e.join("; "))?;

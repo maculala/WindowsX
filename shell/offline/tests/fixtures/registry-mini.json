@@ -132,6 +132,12 @@
           "value": 2
         }
       },
+      "ControlSet002\\Services\\InventorySvc": {
+        "Start": {
+          "type": "dword",
+          "value": 2
+        }
+      },
       "ControlSet002\\Services\\WpnService": {
         "Start": {
           "type": "dword",

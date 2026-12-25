@@ -225,6 +225,38 @@ void ApplyOfflineTweaks(){
         RunWait(L"reg.exe unload HKLM\\CXSYS");
     }
 }
+bool RunCoreXOffline(HWND window){
+    // Core X offline phase runs strictly in WinPE, after wimlib-imagex apply and before reboot:
+    // the offline SYSTEM/SOFTWARE hives are not locked yet, so corex-offline.exe can load them.
+    auto corex=fs::path(L"C:\\Windows\\CoreX");
+    auto exe=corex/L"bin"/L"corex-offline.exe";
+    auto catalog=corex/L"catalog"/L"components.json";
+    if(!fs::exists(exe)||!fs::exists(catalog)){
+        Fail(window,L"В payload нет corex-offline.exe или catalog\\components.json.");
+        return false;
+    }
+    wstring keep;
+    auto addKeep=[&](const wchar_t* name){ if(!keep.empty())keep+=L","; keep+=name; };
+    if(keepComp[0])addKeep(L"store");
+    if(keepComp[1]){addKeep(L"xbox");addKeep(L"gaming_services");addKeep(L"gameinput");}
+    if(keepComp[2])addKeep(L"base_uwp");
+    if(keepComp[3])addKeep(L"defender");
+    if(keepComp[4])addKeep(L"edge");
+    if(keepComp[5])addKeep(L"onedrive");
+    if(keepComp[6]){addKeep(L"bitlocker");addKeep(L"hyperv");addKeep(L"wsl2");addKeep(L"virtual_machine_platform");}
+    if(keepComp[7])addKeep(L"speech");
+    if(keepComp[8])addKeep(L"windows_update");
+    const wchar_t* shell=keepComp[9]?L"winrust_only":L"stock_explorer";
+    wstring sel=L"C:\\Windows\\CoreX\\selection.json";
+    wstring build=L"\""+exe.wstring()+L"\" build-selection --catalog \""+catalog.wstring()+L"\" --profile ultra_light --shell "+shell+(keep.empty()?L"":L" --keep "+keep)+L" --out \""+sel+L"\"";
+    LogLine(L"offline selection: "+build);
+    if(RunWait(build)!=0){Fail(window,L"corex-offline build-selection завершился с ошибкой.");return false;}
+    wstring apply=L"\""+exe.wstring()+L"\" apply --catalog \""+catalog.wstring()+L"\" --selection \""+sel+L"\" --baseline \"C:\\Windows\\CoreX\\baseline-offline.json\" --system-hive \"C:\\Windows\\System32\\config\\SYSTEM\" --software-hive \"C:\\Windows\\System32\\config\\SOFTWARE\" --report \"C:\\Windows\\CoreX\\offline-report.json\"";
+    LogLine(L"offline apply: "+apply);
+    DWORD rc=RunWait(apply);
+    if(rc!=0){Fail(window,L"corex-offline apply (WinPE) завершился с ошибкой, код "+std::to_wstring(rc));return false;}
+    return true;
+}
 void StartInstall(HWND window){
     installing=true;failed=false;percent=-1;
     auto setStatus=[&](const wstring& s){status=s;LogLine(s);InvalidateRect(window,nullptr,FALSE);UpdateWindow(window);};
@@ -262,6 +294,8 @@ void StartInstall(HWND window){
            <<"set \"keep_wu="<<(keepComp[8]?1:0)<<"\"\r\n"
            <<"set \"keep_winrust="<<(keepComp[9]?1:0)<<"\"\r\n";
     }
+    setStatus(L"Оффлайн-настройка (corex-offline)…");
+    if(!RunCoreXOffline(window))return;
     setStatus(L"Подготовка ответов…");
     std::error_code ec;fs::create_directories(L"C:\\Windows\\Panther",ec);
     if(!fs::exists(base/L"answer-full.xml")){Fail(window,L"Нет answer-full.xml в CoreXSetup.");return;}

@@ -414,3 +414,18 @@ fn fixture_roundtrip_and_case_insensitive_access() {
     reg.write_value(Hive::Software, "New\\Key", "Sz", &RegValue::Sz("x".into())).unwrap();
     assert_eq!(reg.read_value(Hive::Software, "new\\key", "sz").unwrap(), Some(RegValue::Sz("x".into())));
 }
+
+#[test]
+fn resolve_selection_from_keep_flags() {
+    let c = catalog();
+    let keep = vec!["store".to_string(), "xbox".to_string(), "audio".to_string()];
+    let sel = c.resolve_selection("winrust_only", &keep, true, None).unwrap();
+    for id in ["store", "gaming_services", "gameinput", "xbox", "audio", "shell_winrust_only", "svchost_split_threshold", "background_services"] {
+        assert!(sel.enabled.contains(&id.to_string()), "missing {id}: {:?}", sel.enabled);
+    }
+    assert!(!sel.enabled.contains(&"app_user_services".to_string()));
+    let none = c.resolve_selection("stock_explorer", &[], false, None).unwrap();
+    assert_eq!(none.enabled, vec!["shell_stock_explorer".to_string()]);
+    let winrust_none = c.resolve_selection("winrust_only", &[], false, None).unwrap();
+    assert_eq!(winrust_none.enabled, vec!["shell_winrust_only".to_string()]);
+}

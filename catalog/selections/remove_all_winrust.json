@@ -1,0 +1,8 @@
+{
+  "schema": "corex/selection.v1",
+  "profile": null,
+  "shellMode": "winrust_only",
+  "enabled": [
+    "shell_winrust_only"
+  ]
+}
