@@ -1,0 +1,397 @@
+{
+  "schema": "corex/registry-fixture.v1",
+  "hives": {
+    "SYSTEM": {
+      "Select": {
+        "Current": {
+          "type": "dword",
+          "value": 2
+        }
+      },
+      "ControlSet001": {},
+      "ControlSet001\\Control": {
+        "SvcHostSplitThresholdInKB": {
+          "type": "dword",
+          "value": 11111111
+        }
+      },
+      "ControlSet001\\Services\\WinDefend": {
+        "Start": {
+          "type": "dword",
+          "value": 1
+        }
+      },
+      "ControlSet002": {},
+      "ControlSet002\\Control": {
+        "SvcHostSplitThresholdInKB": {
+          "type": "dword",
+          "value": 3670016
+        }
+      },
+      "ControlSet002\\Control\\DeviceGuard": {},
+      "ControlSet002\\Services": {},
+      "ControlSet002\\Services\\WinDefend": {
+        "Start": {
+          "type": "dword",
+          "value": 2
+        }
+      },
+      "ControlSet002\\Services\\WdFilter": {
+        "Start": {
+          "type": "dword",
+          "value": 0
+        }
+      },
+      "ControlSet002\\Services\\WdNisDrv": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WdNisSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\Sense": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\MDCoreSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\SecurityHealthService": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\BDESVC": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WSearch": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\Spooler": {
+        "Start": {
+          "type": "dword",
+          "value": 2
+        }
+      },
+      "ControlSet002\\Services\\PrintNotify": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\Audiosrv": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\AudioEndpointBuilder": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\bthserv": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\BTAGService": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\BthAvctpSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\CDPSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 2
+        }
+      },
+      "ControlSet002\\Services\\WpnService": {
+        "Start": {
+          "type": "dword",
+          "value": 2
+        }
+      },
+      "ControlSet002\\Services\\MapsBroker": {
+        "Start": {
+          "type": "dword",
+          "value": 2
+        }
+      },
+      "ControlSet002\\Services\\RetailDemo": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WalletService": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\SCardSvr": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\ScDeviceEnum": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\SensorService": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\SensorDataService": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\SensrSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\PhoneSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\RmSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WpcMonSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\DPS": {
+        "Start": {
+          "type": "dword",
+          "value": 2
+        }
+      },
+      "ControlSet002\\Services\\WdiServiceHost": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WdiSystemHost": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\diagtrack": {
+        "Start": {
+          "type": "dword",
+          "value": 2
+        }
+      },
+      "ControlSet002\\Services\\WbioSrvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WerSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\RemoteRegistry": {
+        "Start": {
+          "type": "dword",
+          "value": 4
+        }
+      },
+      "ControlSet002\\Services\\WMPNetworkSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\wuauserv": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\UsoSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WaaSMedicSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\DoSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\edgeupdate": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\edgeupdatem": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\MicrosoftEdgeElevationService": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WpnUserService": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WpnUserService_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\CDPUserSvc_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\cbdhsvc_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\UdkUserSvc_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\UnistoreSvc_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\UserDataSvc_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\OneSyncSvc_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\PimIndexMaintenanceSvc_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\BcastDVRUserService_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\BluetoothUserService_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\PrintWorkflowUserSvc_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\NPSMSvc_4e87f": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\WlanSvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      },
+      "ControlSet002\\Services\\Wcmsvc": {
+        "Start": {
+          "type": "dword",
+          "value": 3
+        }
+      }
+    },
+    "SOFTWARE": {
+      "Microsoft\\Windows\\CurrentVersion\\OOBE": {
+        "UnattendCreatedUser": {
+          "type": "dword",
+          "value": 1
+        }
+      }
+    }
+  }
+}

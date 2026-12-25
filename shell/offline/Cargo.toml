@@ -1,0 +1,26 @@
+[package]
+name = "corex-offline"
+description = "Core X offline WinPE CLI: catalog validation, offline baseline and Phase 0 registry/service application"
+version = "0.1.0"
+edition = "2021"
+license = "proprietary"
+
+[[bin]]
+name = "corex-offline"
+path = "src/main.rs"
+
+[workspace]
+
+[dependencies]
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.59.0", features = ["Win32_Foundation", "Win32_System_Registry", "Win32_Security", "Win32_Storage_FileSystem"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

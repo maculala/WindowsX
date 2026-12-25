@@ -1,0 +1,4221 @@
+{
+  "schema": "corex/components.v2",
+  "catalogVersion": "2026-12-25-a1",
+  "base": "Windows 11 Enterprise LTSC 2024 Evaluation x64 26100.1742 (X-Lite 26100.2 for M0 reference)",
+  "semantics": {
+    "enabled": "модуль включён = компонент/оптимизация присутствует",
+    "remove": "операции перевода модуля в выключенное состояние",
+    "restore": "операции перевода модуля во включённое состояние (для optimization — применить оптимизацию, для component — вернуть компонент)",
+    "phase": "у операции может быть своя phase; иначе наследуется phase модуля",
+    "offline": "corex-offline.exe выполняет только операции с эффективной phase=offline в смонтированных кустах SYSTEM/SOFTWARE; {ControlSet} резолвится через Select\\Current",
+    "ramCostMb": "value — измеренная дельта WS/Used при включении модуля относительно выключенного (положительная — расход, отрицательная/kind=saving — экономия); source=m0-single — одиночный снимок M0, unmeasured — не измерялось",
+    "perUserServiceTemplates": "только базовые имена без LUID/_<hex> суффикса; движок сопоставляет точное имя и <base>_<hex>",
+    "winrust": "единственный владелец SvcHostSplitThresholdInKB, DoSvc, InventorySvc и служб — CoreXEngine; winrust_install не запускает rust-search/debloat/purge и не вызывает WinRust apply_service_trim"
+  },
+  "perUserServiceTemplates": [
+    "WpnUserService",
+    "CDPUserSvc",
+    "cbdhsvc",
+    "UdkUserSvc",
+    "UnistoreSvc",
+    "UserDataSvc",
+    "OneSyncSvc",
+    "PimIndexMaintenanceSvc",
+    "BcastDVRUserService",
+    "BluetoothUserService",
+    "PrintWorkflowUserSvc"
+  ],
+  "profiles": [
+    {
+      "id": "ultra_light",
+      "name": "Ультра-лёгкий",
+      "description": "По умолчанию: все необязательные компоненты выключены, оптимизации включены, оболочка WinRust-only (без системного трима WinRust).",
+      "shellMode": "winrust_only",
+      "keep": [],
+      "default": true
+    },
+    {
+      "id": "gaming",
+      "name": "Игровой",
+      "description": "Оставлены Store, Xbox/GamingServices/GameInput, базовые UWP и аудио; WinRust-only.",
+      "shellMode": "winrust_only",
+      "keep": [
+        "store",
+        "gaming_services",
+        "gameinput",
+        "xbox",
+        "base_uwp",
+        "audio"
+      ]
+    },
+    {
+      "id": "laptop_office",
+      "name": "Ноутбук / Офис",
+      "description": "Оставлены аудио, Bluetooth, Wi-Fi, печать, Store и базовые UWP; оболочка Light Explorer (стоковый explorer без виджетов/Copilot).",
+      "shellMode": "light_explorer",
+      "keep": [
+        "audio",
+        "bluetooth",
+        "wifi",
+        "print_spooler",
+        "base_uwp",
+        "store"
+      ]
+    },
+    {
+      "id": "custom",
+      "name": "Свой выбор",
+      "description": "Только значения по умолчанию + выбор пользователя; оболочка по умолчанию WinRust-only.",
+      "shellMode": "winrust_only",
+      "keep": []
+    }
+  ],
+  "shellModes": {
+    "group": "shell_mode",
+    "default": "winrust_only",
+    "options": [
+      {
+        "id": "stock_explorer",
+        "module": "shell_stock_explorer",
+        "name": "Стоковый Explorer"
+      },
+      {
+        "id": "light_explorer",
+        "module": "shell_light_explorer",
+        "name": "Light Explorer"
+      },
+      {
+        "id": "winrust_only",
+        "module": "shell_winrust_only",
+        "name": "WinRust-only"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "svchost_split_threshold",
+      "name": "SvcHostSplitThresholdInKB = 64 ГБ (группировка svchost)",
+      "description": "Явно включает группировку служб в общие процессы svchost: HKLM\\SYSTEM\\<ControlSet>\\Control\\SvcHostSplitThresholdInKB = 0x4000000 (64 ГБ). Требует перезагрузки. В M0 это же значение скрытно ставил WinRust; единственным владельцем значения должен быть CoreXEngine.",
+      "category": "performance",
+      "kind": "optimization",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": true,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "svchost",
+        "память",
+        "ram",
+        "порог",
+        "производительность",
+        "svchostsplitthresholdinkb"
+      ],
+      "ramCostMb": {
+        "value": 216.5,
+        "kind": "saving",
+        "source": "m0-single",
+        "note": "M0: WS svchost −216,5 МБ и −23 процесса (C80 после ребута 25/454,8 МБ vs C79 48/671,3 МБ); вклад в Used не выделен (C80 1339,59 vs C79 1322,75)"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "registry_get",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control",
+          "name": "SvcHostSplitThresholdInKB",
+          "equals": 67108864
+        }
+      ],
+      "remove": [
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control",
+          "name": "SvcHostSplitThresholdInKB"
+        }
+      ],
+      "restore": [
+        {
+          "op": "registry_set",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control",
+          "name": "SvcHostSplitThresholdInKB",
+          "type": "dword",
+          "value": 67108864
+        }
+      ],
+      "verify": [
+        {
+          "op": "registry_get",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control",
+          "name": "SvcHostSplitThresholdInKB",
+          "equals": 67108864,
+          "when": "enabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control",
+          "name": "SvcHostSplitThresholdInKB",
+          "when": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "vbs_hvci_off",
+      "name": "VBS / HVCI выключены",
+      "description": "Выключает Virtualization-Based Security и HVCI/Credential Guard в реестре offline (DeviceGuard). В M0 в C80/C79 VBS уже был выключен (VirtualizationBasedSecurityStatus=0, hypervisorlaunchtype отсутствует), поэтому эффект 0. Строку bcdedit hypervisorlaunchtype (если она есть) снимает движок этапа A2.",
+      "category": "performance",
+      "kind": "optimization",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": true,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "vbs",
+        "hvci",
+        "device guard",
+        "виртуализация",
+        "ядро",
+        "память"
+      ],
+      "ramCostMb": {
+        "value": 0.0,
+        "kind": "saving",
+        "source": "m0-single",
+        "note": "M0: в C80/C79 VirtualizationBasedSecurityStatus=0, SecurityServicesRunning=[0], hypervisorlaunchtype отсутствует — дельта 0; на других системах не измерялось"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "registry_get",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard",
+          "name": "EnableVirtualizationBasedSecurity",
+          "not_equals": 1
+        },
+        {
+          "op": "registry_get",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+          "name": "Enabled",
+          "not_equals": 1
+        },
+        {
+          "op": "registry_get",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\CredentialGuard",
+          "name": "Enabled",
+          "not_equals": 1
+        }
+      ],
+      "remove": [
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard",
+          "name": "EnableVirtualizationBasedSecurity"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+          "name": "Enabled"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\CredentialGuard",
+          "name": "Enabled"
+        }
+      ],
+      "restore": [
+        {
+          "op": "registry_set",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard",
+          "name": "EnableVirtualizationBasedSecurity",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "op": "registry_set",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+          "name": "Enabled",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "op": "registry_set",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\CredentialGuard",
+          "name": "Enabled",
+          "type": "dword",
+          "value": 0
+        }
+      ],
+      "verify": [
+        {
+          "op": "registry_get",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard",
+          "name": "EnableVirtualizationBasedSecurity",
+          "equals": 0,
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+          "name": "Enabled",
+          "equals": 0,
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\CredentialGuard",
+          "name": "Enabled",
+          "equals": 0,
+          "when": "enabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard",
+          "name": "EnableVirtualizationBasedSecurity",
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+          "name": "Enabled",
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SYSTEM",
+          "key": "{ControlSet}\\Control\\DeviceGuard\\Scenarios\\CredentialGuard",
+          "name": "Enabled",
+          "when": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "background_services",
+      "name": "Фоновые службы и телеметрия отключены",
+      "description": "Отключает (Start=4) 17 фоновых служб и 4 шаблонных per-user службы строго по базовым именам без LUID-суффикса: CDPSvc, WpnService, MapsBroker, RetailDemo, WalletService, SCardSvr, ScDeviceEnum, SensorService, SensorDataService, SensrSvc, PhoneSvc, RmSvc, WpcMonSvc, DPS, WdiServiceHost, WdiSystemHost, diagtrack; WpnUserService, CDPUserSvc, cbdhsvc, UdkUserSvc. WbioSrvc управляется модулем hello_biometrics.",
+      "category": "services",
+      "kind": "optimization",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": true,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "фон",
+        "телеметрия",
+        "службы",
+        "diagtrack",
+        "cdp",
+        "wpnsvc",
+        "память"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "M0: C80/C79 CDPUserSvc/cbdhsvc/UdkUserSvc Disabled, WpnUserService Running (~35 МБ); X-Lite держит CDPUserSvc+cbdhsvc (~61,8 МБ в двух svchost); вклад модуля не выделен"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "CDPSvc",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "WpnService",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "MapsBroker",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "RetailDemo",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "WalletService",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "SCardSvr",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "ScDeviceEnum",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "SensorService",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "SensorDataService",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "SensrSvc",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "PhoneSvc",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "RmSvc",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "WpcMonSvc",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "DPS",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "WdiServiceHost",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "WdiSystemHost",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "diagtrack",
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "WpnUserService",
+          "template": true,
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "CDPUserSvc",
+          "template": true,
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "cbdhsvc",
+          "template": true,
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "UdkUserSvc",
+          "template": true,
+          "equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_restore_baseline",
+          "name": "CDPSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WpnService"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "MapsBroker"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "RetailDemo"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WalletService"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "SCardSvr"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "ScDeviceEnum"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "SensorService"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "SensorDataService"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "SensrSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "PhoneSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "RmSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WpcMonSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "DPS"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WdiServiceHost"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WdiSystemHost"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "diagtrack"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WpnUserService",
+          "template": true
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "CDPUserSvc",
+          "template": true
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "cbdhsvc",
+          "template": true
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "UdkUserSvc",
+          "template": true
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_start_set",
+          "name": "CDPSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WpnService",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "MapsBroker",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "RetailDemo",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WalletService",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "SCardSvr",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "ScDeviceEnum",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "SensorService",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "SensorDataService",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "SensrSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "PhoneSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "RmSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WpcMonSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "DPS",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WdiServiceHost",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WdiSystemHost",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "diagtrack",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WpnUserService",
+          "start": 4,
+          "template": true
+        },
+        {
+          "op": "service_start_set",
+          "name": "CDPUserSvc",
+          "start": 4,
+          "template": true
+        },
+        {
+          "op": "service_start_set",
+          "name": "cbdhsvc",
+          "start": 4,
+          "template": true
+        },
+        {
+          "op": "service_start_set",
+          "name": "UdkUserSvc",
+          "start": 4,
+          "template": true
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "CDPSvc",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "CDPSvc",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WpnService",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WpnService",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "MapsBroker",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "MapsBroker",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "RetailDemo",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "RetailDemo",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WalletService",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WalletService",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "SCardSvr",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "SCardSvr",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "ScDeviceEnum",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "ScDeviceEnum",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "SensorService",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "SensorService",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "SensorDataService",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "SensorDataService",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "SensrSvc",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "SensrSvc",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "PhoneSvc",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "PhoneSvc",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "RmSvc",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "RmSvc",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WpcMonSvc",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WpcMonSvc",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "DPS",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "DPS",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WdiServiceHost",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WdiServiceHost",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WdiSystemHost",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WdiSystemHost",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "diagtrack",
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "diagtrack",
+          "when": "disabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WpnUserService",
+          "template": true,
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WpnUserService",
+          "when": "disabled",
+          "template": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "CDPUserSvc",
+          "template": true,
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "CDPUserSvc",
+          "when": "disabled",
+          "template": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "cbdhsvc",
+          "template": true,
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "cbdhsvc",
+          "when": "disabled",
+          "template": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "UdkUserSvc",
+          "template": true,
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "UdkUserSvc",
+          "when": "disabled",
+          "template": true
+        }
+      ]
+    },
+    {
+      "id": "app_user_services",
+      "name": "Per-user службы приложений отключены",
+      "description": "Отключает per-user шаблоны UnistoreSvc, UserDataSvc, OneSyncSvc, PimIndexMaintenanceSvc, BcastDVRUserService по базовым именам. Конфликтует с Store/Xbox/базовыми UWP: при включении любого из них автоматически снимается (профиль резолвит конфликт).",
+      "category": "services",
+      "kind": "optimization",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": true,
+      "requires": [],
+      "conflicts": [
+        "store",
+        "xbox",
+        "base_uwp"
+      ],
+      "group": null,
+      "tags": [
+        "per-user",
+        "службы",
+        "oneSync",
+        "unistore",
+        "appx",
+        "память"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "M0: C80/C79 UnistoreSvc/UserDataSvc/OneSyncSvc/PimIndexMaintenanceSvc/BcastDVRUserService Disabled; вклад не выделен"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "UnistoreSvc",
+          "template": true,
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "UserDataSvc",
+          "template": true,
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "OneSyncSvc",
+          "template": true,
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "PimIndexMaintenanceSvc",
+          "template": true,
+          "equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "BcastDVRUserService",
+          "template": true,
+          "equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_restore_baseline",
+          "name": "UnistoreSvc",
+          "template": true
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "UserDataSvc",
+          "template": true
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "OneSyncSvc",
+          "template": true
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "PimIndexMaintenanceSvc",
+          "template": true
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "BcastDVRUserService",
+          "template": true
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_start_set",
+          "name": "UnistoreSvc",
+          "start": 4,
+          "template": true
+        },
+        {
+          "op": "service_start_set",
+          "name": "UserDataSvc",
+          "start": 4,
+          "template": true
+        },
+        {
+          "op": "service_start_set",
+          "name": "OneSyncSvc",
+          "start": 4,
+          "template": true
+        },
+        {
+          "op": "service_start_set",
+          "name": "PimIndexMaintenanceSvc",
+          "start": 4,
+          "template": true
+        },
+        {
+          "op": "service_start_set",
+          "name": "BcastDVRUserService",
+          "start": 4,
+          "template": true
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "UnistoreSvc",
+          "template": true,
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "UnistoreSvc",
+          "when": "disabled",
+          "template": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "UserDataSvc",
+          "template": true,
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "UserDataSvc",
+          "when": "disabled",
+          "template": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "OneSyncSvc",
+          "template": true,
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "OneSyncSvc",
+          "when": "disabled",
+          "template": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "PimIndexMaintenanceSvc",
+          "template": true,
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "PimIndexMaintenanceSvc",
+          "when": "disabled",
+          "template": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "BcastDVRUserService",
+          "template": true,
+          "equals": 4,
+          "when": "enabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "BcastDVRUserService",
+          "when": "disabled",
+          "template": true
+        }
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "name": "Bluetooth",
+      "description": "Bluetooth-стек: bthserv, BTAGService, BthAvctpSvc, BluetoothUserService (шаблон).",
+      "category": "devices",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "bluetooth",
+        "блютуз",
+        "гарнитура",
+        "мышь",
+        "клавиатура"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "bthserv",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "bthserv",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "BTAGService",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "BthAvctpSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "BluetoothUserService",
+          "start": 4,
+          "template": true
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "bthserv"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "BTAGService"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "BthAvctpSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "BluetoothUserService",
+          "template": true
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "bthserv",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "bthserv",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "BTAGService",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "BTAGService",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "BthAvctpSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "BthAvctpSvc",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "BluetoothUserService",
+          "template": true,
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "BluetoothUserService",
+          "when": "enabled",
+          "template": true
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "Аудио",
+      "description": "Звуковая подсистема: Audiosrv, AudioEndpointBuilder.",
+      "category": "devices",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "звук",
+        "аудио",
+        "динамики",
+        "наушники"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "Audiosrv",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "Audiosrv",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "AudioEndpointBuilder",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "Audiosrv"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "AudioEndpointBuilder"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "Audiosrv",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "Audiosrv",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "AudioEndpointBuilder",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "AudioEndpointBuilder",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "wifi",
+      "name": "Wi-Fi",
+      "description": "Wi-Fi/подключения: WlanSvc, Wcmsvc.",
+      "category": "network",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "wifi",
+        "wi-fi",
+        "сеть",
+        "вайфай",
+        "wlan"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "WlanSvc",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "WlanSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "Wcmsvc",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "WlanSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "Wcmsvc"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "WlanSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WlanSvc",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "Wcmsvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "Wcmsvc",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "print_spooler",
+      "name": "Print Spooler",
+      "description": "Печать: Spooler, PrintNotify, PrintWorkflowUserSvc (шаблон).",
+      "category": "devices",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "принтер",
+        "печать",
+        "pdf",
+        "сканер"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "Spooler",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "Spooler",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "PrintNotify",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "PrintWorkflowUserSvc",
+          "start": 4,
+          "template": true
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "Spooler"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "PrintNotify"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "PrintWorkflowUserSvc",
+          "template": true
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "Spooler",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "Spooler",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "PrintNotify",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "PrintNotify",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "PrintWorkflowUserSvc",
+          "template": true,
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "PrintWorkflowUserSvc",
+          "when": "enabled",
+          "template": true
+        }
+      ]
+    },
+    {
+      "id": "windows_search",
+      "name": "Windows Search",
+      "description": "Служба индексации WSearch (Start=4). SearchHost (UWP) управляется режимом оболочки.",
+      "category": "services",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "поиск",
+        "индексация",
+        "search",
+        "wsearch"
+      ],
+      "ramCostMb": {
+        "value": 175.03,
+        "kind": "saving",
+        "source": "m0-single",
+        "note": "M0: SearchHost 175,03 МБ WS в C79 после ребута; сам сервис WSearch и его вклад в Used не выделены"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "WSearch",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "WSearch",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "WSearch"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "WSearch",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WSearch",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "wer",
+      "name": "Windows Error Reporting",
+      "description": "WerSvc — отчёты об ошибках.",
+      "category": "services",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "ошибки",
+        "wer",
+        "отчёты",
+        "краш"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "WerSvc",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "WerSvc",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "WerSvc"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "WerSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WerSvc",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "remote_registry",
+      "name": "Remote Registry",
+      "description": "RemoteRegistry — удалённый доступ к реестру.",
+      "category": "services",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "реестр",
+        "удалённый реестр",
+        "remote registry"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "RemoteRegistry",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "RemoteRegistry",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "RemoteRegistry"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "RemoteRegistry",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "RemoteRegistry",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "media_sharing",
+      "name": "Media Sharing",
+      "description": "WMPNetworkSvc — сетевое медиа-вещание/DLNA.",
+      "category": "services",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "dlna",
+        "медиа",
+        "трансляция",
+        "media"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "WMPNetworkSvc",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "WMPNetworkSvc",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "WMPNetworkSvc"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "WMPNetworkSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WMPNetworkSvc",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "hello_biometrics",
+      "name": "Windows Hello / биометрия",
+      "description": "WbioSrvc — биометрическая служба (PIN/отпечаток).",
+      "category": "security",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "pin",
+        "отпечаток",
+        "hello",
+        "биометрия",
+        "windows hello"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "WbioSrvc",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "WbioSrvc",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "WbioSrvc"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "WbioSrvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WbioSrvc",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "bitlocker",
+      "name": "BitLocker",
+      "description": "Функциональное отключение BitLocker: BDESVC Start=4 и FVE\\DisableFVE=1 (DISM на LTSC 26100 возвращает 0x800f0813; состояние компонента WinSxS не трогаем).",
+      "category": "security",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "шифрование",
+        "bitlocker",
+        "диск",
+        "fve"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "BDESVC",
+          "not_equals": 4
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\FVE",
+          "name": "DisableFVE",
+          "not_equals": 1
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "BDESVC",
+          "start": 4
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\FVE",
+          "name": "DisableFVE",
+          "type": "dword",
+          "value": 1
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "BDESVC"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\FVE",
+          "name": "DisableFVE"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "BDESVC",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\FVE",
+          "name": "DisableFVE",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "BDESVC",
+          "when": "enabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\FVE",
+          "name": "DisableFVE",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "windows_update",
+      "name": "Windows Update",
+      "description": "Отключает Windows Update: offline Start=4 для wuauserv/UsoSvc/WaaSMedicSvc/DoSvc и политики AU/CloudContent; в postsetup — hosts-блок (15 доменов, маркер # CoreX-WU-Block), 3 правила firewall (CoreX-WU-Block/CoreX-DO-Block/CoreX-USO-Block), 11 задач UpdateOrchestrator/WaaSMedic/WindowsUpdate и пауза до 2099. BITS не трогается (нужен другим загрузкам); InstallService принадлежит модулю store.",
+      "category": "services",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "обновления",
+        "windows update",
+        "wu",
+        "патчи",
+        "wuauserv"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "wuauserv",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "wuauserv",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "UsoSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WaaSMedicSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "DoSvc",
+          "start": 4
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate",
+          "type": "dword",
+          "value": 1
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCloudOptimizedContent",
+          "type": "dword",
+          "value": 1
+        },
+        {
+          "op": "hosts_block",
+          "marker": "# CoreX-WU-Block",
+          "domains": [
+            "windowsupdate.microsoft.com",
+            "update.microsoft.com",
+            "download.windowsupdate.com",
+            "download.microsoft.com",
+            "delivery.mp.microsoft.com",
+            "tlu.dl.delivery.mp.microsoft.com",
+            "dl.delivery.mp.microsoft.com",
+            "fe2.update.microsoft.com",
+            "fe3.delivery.mp.microsoft.com",
+            "settings-win.data.microsoft.com",
+            "ctdl.windowsupdate.com",
+            "wustat.windows.com",
+            "emdl.ws.microsoft.com",
+            "au.download.windowsupdate.com",
+            "definitionupdates.microsoft.com"
+          ],
+          "phase": "postsetup"
+        },
+        {
+          "op": "firewall_block",
+          "rule": "CoreX-WU-Block",
+          "service": "wuauserv",
+          "phase": "postsetup"
+        },
+        {
+          "op": "firewall_block",
+          "rule": "CoreX-DO-Block",
+          "service": "DoSvc",
+          "phase": "postsetup"
+        },
+        {
+          "op": "firewall_block",
+          "rule": "CoreX-USO-Block",
+          "service": "UsoSvc",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Report policies",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan Static Task",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Start Oobe Expedite Work",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScanAfterUpdate",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_LicenseAccepted",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_OobeAppReady",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\USO_UxBroker",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\UUS Failover Task",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\WaaSMedic\\PerformRemediation",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_disable",
+          "path": "\\Microsoft\\Windows\\WindowsUpdate\\Refresh Group Policy Cache",
+          "phase": "postsetup"
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "PauseUpdatesExpiryTime",
+          "type": "sz",
+          "value": "2099-12-31T00:00:00Z",
+          "phase": "postsetup"
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "PauseFeatureUpdatesStartTime",
+          "type": "sz",
+          "value": "2026-12-21T00:00:00Z",
+          "phase": "postsetup"
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "PauseQualityUpdatesStartTime",
+          "type": "sz",
+          "value": "2026-12-21T00:00:00Z",
+          "phase": "postsetup"
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "wuauserv"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "UsoSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WaaSMedicSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "DoSvc"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCloudOptimizedContent"
+        },
+        {
+          "op": "hosts_unblock",
+          "marker": "# CoreX-WU-Block",
+          "phase": "postsetup"
+        },
+        {
+          "op": "firewall_unblock",
+          "rule": "CoreX-WU-Block",
+          "phase": "postsetup"
+        },
+        {
+          "op": "firewall_unblock",
+          "rule": "CoreX-DO-Block",
+          "phase": "postsetup"
+        },
+        {
+          "op": "firewall_unblock",
+          "rule": "CoreX-USO-Block",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Report policies",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan Static Task",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Start Oobe Expedite Work",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScanAfterUpdate",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_LicenseAccepted",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_OobeAppReady",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\USO_UxBroker",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\UUS Failover Task",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\WaaSMedic\\PerformRemediation",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start",
+          "phase": "postsetup"
+        },
+        {
+          "op": "task_restore_baseline",
+          "path": "\\Microsoft\\Windows\\WindowsUpdate\\Refresh Group Policy Cache",
+          "phase": "postsetup"
+        },
+        {
+          "op": "registry_delete",
+          "hive": "SOFTWARE",
+          "key": "Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "PauseUpdatesExpiryTime",
+          "phase": "postsetup"
+        },
+        {
+          "op": "registry_delete",
+          "hive": "SOFTWARE",
+          "key": "Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "PauseFeatureUpdatesStartTime",
+          "phase": "postsetup"
+        },
+        {
+          "op": "registry_delete",
+          "hive": "SOFTWARE",
+          "key": "Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "PauseQualityUpdatesStartTime",
+          "phase": "postsetup"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "wuauserv",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "wuauserv",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "UsoSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "UsoSvc",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WaaSMedicSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WaaSMedicSvc",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "DoSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "DoSvc",
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate",
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCloudOptimizedContent",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCloudOptimizedContent",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "game_dvr",
+      "name": "Game DVR / Game Bar",
+      "description": "Отключает Game DVR/Game Bar (политика AllowGameDVR=0 и HKCU-ключи GameDVR_Enabled/AppCaptureEnabled). Пост-установка/рантайм; включает обратный baseline.",
+      "category": "gaming",
+      "kind": "component",
+      "tier": 1,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "игры",
+        "запись",
+        "game bar",
+        "dvr",
+        "overlay"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "not_equals": 0
+        }
+      ],
+      "remove": [
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "op": "registry_set",
+          "hive": "HKCU",
+          "key": "System\\GameConfigStore",
+          "name": "GameDVR_Enabled",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "op": "registry_set",
+          "hive": "HKCU",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "AppCaptureEnabled",
+          "type": "dword",
+          "value": 0
+        }
+      ],
+      "restore": [
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "HKCU",
+          "key": "System\\GameConfigStore",
+          "name": "GameDVR_Enabled"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "HKCU",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "AppCaptureEnabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "equals": 0,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "hibernation",
+      "name": "Гибернация",
+      "description": "Включение/выключение гибернации (powercfg /h off/on удаляет/создаёт hiberfil.sys). Модуль включён = гибернация доступна.",
+      "category": "power",
+      "kind": "component",
+      "tier": 1,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "гибернация",
+        "сон",
+        "hiberfil",
+        "питание"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "path_exists",
+          "path": "C:\\hiberfil.sys",
+          "exists": true
+        }
+      ],
+      "remove": [
+        {
+          "op": "hibernate_off"
+        }
+      ],
+      "restore": [
+        {
+          "op": "hibernate_on"
+        }
+      ],
+      "verify": [
+        {
+          "op": "path_exists",
+          "path": "C:\\hiberfil.sys",
+          "exists": false,
+          "when": "disabled"
+        },
+        {
+          "op": "path_exists",
+          "path": "C:\\hiberfil.sys",
+          "exists": true,
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "smart_screen",
+      "name": "SmartScreen",
+      "description": "Отключает SmartScreen политиками (EnableSmartScreen=0, SmartScreenEnabled=Off).",
+      "category": "security",
+      "kind": "component",
+      "tier": 1,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "smartscreen",
+        "защита",
+        "фишинг",
+        "браузер"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\System",
+          "name": "EnableSmartScreen",
+          "not_equals": 0
+        }
+      ],
+      "remove": [
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\System",
+          "name": "EnableSmartScreen",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\System",
+          "name": "SmartScreenEnabled",
+          "type": "sz",
+          "value": "Off"
+        }
+      ],
+      "restore": [
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\System",
+          "name": "EnableSmartScreen"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\System",
+          "name": "SmartScreenEnabled"
+        }
+      ],
+      "verify": [
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\System",
+          "name": "EnableSmartScreen",
+          "equals": 0,
+          "when": "disabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\System",
+          "name": "SmartScreenEnabled",
+          "equals": "Off",
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\System",
+          "name": "EnableSmartScreen",
+          "when": "enabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\System",
+          "name": "SmartScreenEnabled",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "winrust_update_off",
+      "name": "Задача WinRust-update отключена",
+      "description": "Отключает задачу WinRust-update, которую WinRust создаёт при установке (требование обратимости: обновление оболочки не должно идти само).",
+      "category": "services",
+      "kind": "optimization",
+      "tier": 1,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": true,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "winrust",
+        "обновления",
+        "задача",
+        "winrust-update"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "task_enabled",
+          "path": "\\WinRust-update",
+          "enabled": false
+        }
+      ],
+      "remove": [
+        {
+          "op": "task_restore_baseline",
+          "path": "\\WinRust-update"
+        }
+      ],
+      "restore": [
+        {
+          "op": "task_disable",
+          "path": "\\WinRust-update"
+        }
+      ],
+      "verify": [
+        {
+          "op": "task_enabled",
+          "path": "\\WinRust-update",
+          "enabled": false,
+          "when": "enabled"
+        },
+        {
+          "op": "task_enabled",
+          "path": "\\WinRust-update",
+          "enabled": true,
+          "when": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "virtual_machine_platform",
+      "name": "Virtual Machine Platform",
+      "description": "Компонент WinSxS VirtualMachinePlatform (DISM /Disable-Feature без /Remove — возврат из WinSxS без ISO).",
+      "category": "features",
+      "kind": "component",
+      "tier": 2,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "виртуализация",
+        "vmp",
+        "песочница"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "feature",
+      "detect": [
+        {
+          "op": "feature_get",
+          "name": "VirtualMachinePlatform",
+          "enabled": true
+        }
+      ],
+      "remove": [
+        {
+          "op": "feature_disable",
+          "name": "VirtualMachinePlatform",
+          "remove": false
+        }
+      ],
+      "restore": [
+        {
+          "op": "feature_enable",
+          "name": "VirtualMachinePlatform"
+        }
+      ],
+      "verify": [
+        {
+          "op": "feature_get",
+          "name": "VirtualMachinePlatform",
+          "enabled": false,
+          "when": "disabled"
+        },
+        {
+          "op": "feature_get",
+          "name": "VirtualMachinePlatform",
+          "enabled": true,
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "wsl2",
+      "name": "WSL2",
+      "description": "Подсистема Linux: Microsoft-Windows-Subsystem-Linux (без /Remove). Требует Virtual Machine Platform.",
+      "category": "features",
+      "kind": "component",
+      "tier": 2,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [
+        "virtual_machine_platform"
+      ],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "linux",
+        "wsl",
+        "wsl2",
+        "ubuntu"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "feature",
+      "detect": [
+        {
+          "op": "feature_get",
+          "name": "Microsoft-Windows-Subsystem-Linux",
+          "enabled": true
+        }
+      ],
+      "remove": [
+        {
+          "op": "feature_disable",
+          "name": "Microsoft-Windows-Subsystem-Linux",
+          "remove": false
+        }
+      ],
+      "restore": [
+        {
+          "op": "feature_enable",
+          "name": "Microsoft-Windows-Subsystem-Linux"
+        }
+      ],
+      "verify": [
+        {
+          "op": "feature_get",
+          "name": "Microsoft-Windows-Subsystem-Linux",
+          "enabled": false,
+          "when": "disabled"
+        },
+        {
+          "op": "feature_get",
+          "name": "Microsoft-Windows-Subsystem-Linux",
+          "enabled": true,
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "hyperv",
+      "name": "Hyper-V",
+      "description": "Hyper-V (Microsoft-Hyper-V-All, без /Remove).",
+      "category": "features",
+      "kind": "component",
+      "tier": 2,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "hyper-v",
+        "виртуализация",
+        "виртуальные машины",
+        "vm"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "feature",
+      "detect": [
+        {
+          "op": "feature_get",
+          "name": "Microsoft-Hyper-V-All",
+          "enabled": true
+        }
+      ],
+      "remove": [
+        {
+          "op": "feature_disable",
+          "name": "Microsoft-Hyper-V-All",
+          "remove": false
+        }
+      ],
+      "restore": [
+        {
+          "op": "feature_enable",
+          "name": "Microsoft-Hyper-V-All"
+        }
+      ],
+      "verify": [
+        {
+          "op": "feature_get",
+          "name": "Microsoft-Hyper-V-All",
+          "enabled": false,
+          "when": "disabled"
+        },
+        {
+          "op": "feature_get",
+          "name": "Microsoft-Hyper-V-All",
+          "enabled": true,
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "name": "Speech",
+      "description": "Распознавание/синтез речи: Speech, Speech_OneCore (без /Remove).",
+      "category": "features",
+      "kind": "component",
+      "tier": 2,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "голос",
+        "речь",
+        "speech",
+        "диктовка"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "feature",
+      "detect": [
+        {
+          "op": "feature_get",
+          "name": "Speech",
+          "enabled": true
+        }
+      ],
+      "remove": [
+        {
+          "op": "feature_disable",
+          "name": "Speech",
+          "remove": false
+        },
+        {
+          "op": "feature_disable",
+          "name": "Speech_OneCore",
+          "remove": false
+        }
+      ],
+      "restore": [
+        {
+          "op": "feature_enable",
+          "name": "Speech"
+        },
+        {
+          "op": "feature_enable",
+          "name": "Speech_OneCore"
+        }
+      ],
+      "verify": [
+        {
+          "op": "feature_get",
+          "name": "Speech",
+          "enabled": false,
+          "when": "disabled"
+        },
+        {
+          "op": "feature_get",
+          "name": "Speech_OneCore",
+          "enabled": false,
+          "when": "disabled"
+        },
+        {
+          "op": "feature_get",
+          "name": "Speech",
+          "enabled": true,
+          "when": "enabled"
+        },
+        {
+          "op": "feature_get",
+          "name": "Speech_OneCore",
+          "enabled": true,
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "name": "Microsoft Store",
+      "description": "Store + StorePurchaseApp + DesktopAppInstaller; службы InstallService, storsvc, ClipSVC, wlidsvc. Восстановление из vault.wim (shell\\store).",
+      "category": "uwp",
+      "kind": "component",
+      "tier": 3,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "store",
+        "магазин",
+        "приложения",
+        "microsoft store"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "vault",
+      "detect": [
+        {
+          "op": "appx_get",
+          "name": "Microsoft.WindowsStore",
+          "present": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "InstallService",
+          "not_equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "storsvc",
+          "not_equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "ClipSVC",
+          "not_equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "wlidsvc",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "appx_remove",
+          "names": [
+            "Microsoft.WindowsStore",
+            "Microsoft.StorePurchaseApp",
+            "Microsoft.DesktopAppInstaller"
+          ]
+        },
+        {
+          "op": "service_start_set",
+          "name": "InstallService",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "storsvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "ClipSVC",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "wlidsvc",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "appx_restore_vault",
+          "names": [
+            "Microsoft.WindowsStore",
+            "Microsoft.StorePurchaseApp",
+            "Microsoft.DesktopAppInstaller"
+          ]
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "InstallService"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "storsvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "ClipSVC"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "wlidsvc"
+        }
+      ],
+      "verify": [
+        {
+          "op": "appx_get",
+          "name": "Microsoft.WindowsStore",
+          "present": false,
+          "when": "disabled"
+        },
+        {
+          "op": "appx_get",
+          "name": "Microsoft.WindowsStore",
+          "present": true,
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "InstallService",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "InstallService",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "storsvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "storsvc",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "ClipSVC",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "ClipSVC",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "wlidsvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "wlidsvc",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "gaming_services",
+      "name": "Gaming Services",
+      "description": "Microsoft.GamingServices + служба GamingServices. Требует Store.",
+      "category": "uwp",
+      "kind": "component",
+      "tier": 3,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [
+        "store"
+      ],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "xbox",
+        "gaming services",
+        "игры"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "vault",
+      "detect": [
+        {
+          "op": "appx_get",
+          "name": "Microsoft.GamingServices",
+          "present": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "GamingServices",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "appx_remove",
+          "names": [
+            "Microsoft.GamingServices"
+          ]
+        },
+        {
+          "op": "service_start_set",
+          "name": "GamingServices",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "appx_restore_vault",
+          "names": [
+            "Microsoft.GamingServices"
+          ]
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "GamingServices"
+        }
+      ],
+      "verify": [
+        {
+          "op": "appx_get",
+          "name": "Microsoft.GamingServices",
+          "present": false,
+          "when": "disabled"
+        },
+        {
+          "op": "appx_get",
+          "name": "Microsoft.GamingServices",
+          "present": true,
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "GamingServices",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "GamingServices",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "gameinput",
+      "name": "GameInput",
+      "description": "GameInputRedist.msi + служба GameInputSvc. Восстановление MSI из vault.wim.",
+      "category": "uwp",
+      "kind": "component",
+      "tier": 3,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "gameinput",
+        "геймпад",
+        "контроллер",
+        "джойстик"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "vault",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "GameInputSvc",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "msi_uninstall",
+          "name": "GameInputRedist"
+        },
+        {
+          "op": "service_start_set",
+          "name": "GameInputSvc",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "msi_install_vault",
+          "file": "GameInputRedist.msi"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "GameInputSvc"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "GameInputSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "GameInputSvc",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "xbox",
+      "name": "Xbox",
+      "description": "Xbox Identity Provider, Xbox.TCUI; службы XblAuthManager, XblGameSave, XboxNetApiSvc, XboxGipSvc. Требует Store, Gaming Services, GameInput.",
+      "category": "uwp",
+      "kind": "component",
+      "tier": 3,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [
+        "store",
+        "gaming_services",
+        "gameinput"
+      ],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "xbox",
+        "геймпад",
+        "игры",
+        "консоль"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "vault",
+      "detect": [
+        {
+          "op": "appx_get",
+          "name": "Microsoft.XboxIdentityProvider",
+          "present": true
+        },
+        {
+          "op": "service_start_get",
+          "name": "XblAuthManager",
+          "not_equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "XblGameSave",
+          "not_equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "XboxNetApiSvc",
+          "not_equals": 4
+        },
+        {
+          "op": "service_start_get",
+          "name": "XboxGipSvc",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "appx_remove",
+          "names": [
+            "Microsoft.XboxIdentityProvider",
+            "Microsoft.Xbox.TCUI"
+          ]
+        },
+        {
+          "op": "service_start_set",
+          "name": "XblAuthManager",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "XblGameSave",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "XboxNetApiSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "XboxGipSvc",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "appx_restore_vault",
+          "names": [
+            "Microsoft.XboxIdentityProvider",
+            "Microsoft.Xbox.TCUI"
+          ]
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "XblAuthManager"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "XblGameSave"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "XboxNetApiSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "XboxGipSvc"
+        }
+      ],
+      "verify": [
+        {
+          "op": "appx_get",
+          "name": "Microsoft.XboxIdentityProvider",
+          "present": false,
+          "when": "disabled"
+        },
+        {
+          "op": "appx_get",
+          "name": "Microsoft.XboxIdentityProvider",
+          "present": true,
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "XblAuthManager",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "XblAuthManager",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "XblGameSave",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "XblGameSave",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "XboxNetApiSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "XboxNetApiSvc",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "XboxGipSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "XboxGipSvc",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "base_uwp",
+      "name": "Базовые UWP (Photos, Calculator, Notepad, Paint, Terminal)",
+      "description": "Photos, Calculator, Notepad, Paint, Terminal. Восстановление из vault.wim (shell\\store).",
+      "category": "uwp",
+      "kind": "component",
+      "tier": 3,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "калькулятор",
+        "блокнот",
+        "фото",
+        "paint",
+        "terminal",
+        "приложения"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "vault",
+      "detect": [
+        {
+          "op": "appx_get",
+          "name": "Microsoft.Windows.Photos",
+          "present": true
+        }
+      ],
+      "remove": [
+        {
+          "op": "appx_remove",
+          "names": [
+            "Microsoft.Windows.Photos",
+            "Microsoft.WindowsCalculator",
+            "Microsoft.WindowsNotepad",
+            "Microsoft.Paint",
+            "Microsoft.WindowsTerminal"
+          ]
+        }
+      ],
+      "restore": [
+        {
+          "op": "appx_restore_vault",
+          "names": [
+            "Microsoft.Windows.Photos",
+            "Microsoft.WindowsCalculator",
+            "Microsoft.WindowsNotepad",
+            "Microsoft.Paint",
+            "Microsoft.WindowsTerminal"
+          ]
+        }
+      ],
+      "verify": [
+        {
+          "op": "appx_get",
+          "name": "Microsoft.Windows.Photos",
+          "present": false,
+          "when": "disabled"
+        },
+        {
+          "op": "appx_get",
+          "name": "Microsoft.Windows.Photos",
+          "present": true,
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "onedrive",
+      "name": "OneDrive",
+      "description": "Удаление OneDrive (OneDriveSetup.exe /uninstall). Восстановление из vault.wim (OneDriveSetup.exe).",
+      "category": "uwp",
+      "kind": "component",
+      "tier": 3,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "onedrive",
+        "облако",
+        "синхронизация",
+        "файлы"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "vault",
+      "detect": [
+        {
+          "op": "path_exists",
+          "path": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe",
+          "exists": true
+        }
+      ],
+      "remove": [
+        {
+          "op": "onedrive_uninstall"
+        }
+      ],
+      "restore": [
+        {
+          "op": "onedrive_restore_vault"
+        }
+      ],
+      "verify": [
+        {
+          "op": "path_exists",
+          "path": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe",
+          "exists": false,
+          "when": "disabled"
+        },
+        {
+          "op": "path_exists",
+          "path": "C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe",
+          "exists": true,
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "defender",
+      "name": "Microsoft Defender",
+      "description": "Выключение Microsoft Defender строго через Start=4 служб WinDefend, WdFilter, WdNisDrv, WdNisSvc, Sense, MDCoreSvc, SecurityHealthService и политики (DisableAntiSpyware/Realtime/Behavior/IOAV/ScriptScanning). БИНАРИ Defender НЕ удаляются: откат — возврат Start из baseline и удаление политик, без ISO. В рантайме переключение выполняет движок A2 под TrustedInstaller + перезагрузка.",
+      "category": "security",
+      "kind": "component",
+      "tier": 4,
+      "phase": "offline",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "защита",
+        "антивирус",
+        "defender",
+        "безопасность",
+        "windows defender"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "M0: Defender в C80/C79 уже отключён; отдельного замера нет; бинари не удаляются"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "service_start_get",
+          "name": "WinDefend",
+          "not_equals": 4
+        }
+      ],
+      "remove": [
+        {
+          "op": "service_start_set",
+          "name": "WinDefend",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WdNisSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WdNisDrv",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "WdFilter",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "Sense",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "MDCoreSvc",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "SecurityHealthService",
+          "start": 4
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableAntiSpyware",
+          "type": "dword",
+          "value": 1
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableRealtimeMonitoring",
+          "type": "dword",
+          "value": 1
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableBehaviorMonitoring",
+          "type": "dword",
+          "value": 1
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableIOAVProtection",
+          "type": "dword",
+          "value": 1
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableScriptScanning",
+          "type": "dword",
+          "value": 1
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "name": "DisableRealtimeMonitoring",
+          "type": "dword",
+          "value": 1
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\Windows Defender",
+          "name": "DisableAntiSpyware",
+          "type": "dword",
+          "value": 1
+        }
+      ],
+      "restore": [
+        {
+          "op": "service_restore_baseline",
+          "name": "WinDefend"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WdNisSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WdNisDrv"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "WdFilter"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "Sense"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "MDCoreSvc"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "SecurityHealthService"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableAntiSpyware"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableRealtimeMonitoring"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableBehaviorMonitoring"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableIOAVProtection"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableScriptScanning"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "name": "DisableRealtimeMonitoring"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\Windows Defender",
+          "name": "DisableAntiSpyware"
+        }
+      ],
+      "verify": [
+        {
+          "op": "service_start_get",
+          "name": "WinDefend",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WinDefend",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WdNisSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WdNisSvc",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WdNisDrv",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WdNisDrv",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "WdFilter",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "WdFilter",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "Sense",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "Sense",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "MDCoreSvc",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "MDCoreSvc",
+          "when": "enabled"
+        },
+        {
+          "op": "service_start_get",
+          "name": "SecurityHealthService",
+          "equals": 4,
+          "when": "disabled"
+        },
+        {
+          "op": "service_baseline_equals",
+          "name": "SecurityHealthService",
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableAntiSpyware",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableAntiSpyware",
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableRealtimeMonitoring",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableRealtimeMonitoring",
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableBehaviorMonitoring",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableBehaviorMonitoring",
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableIOAVProtection",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableIOAVProtection",
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableScriptScanning",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender",
+          "name": "DisableScriptScanning",
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "name": "DisableRealtimeMonitoring",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "name": "DisableRealtimeMonitoring",
+          "when": "enabled"
+        },
+        {
+          "op": "registry_get",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\Windows Defender",
+          "name": "DisableAntiSpyware",
+          "equals": 1,
+          "when": "disabled"
+        },
+        {
+          "op": "baseline_equals",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\Windows Defender",
+          "name": "DisableAntiSpyware",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "description": "Карантин Edge: каталоги Edge/EdgeUpdate/EdgeCore переносятся в C:\\Windows\\CoreX\\quarantine\\edge (обратимо без ISO), службы edgeupdate/edgeupdatem/MicrosoftEdgeElevationService -> Start=4. EdgeWebView не трогается.",
+      "category": "apps",
+      "kind": "component",
+      "tier": 4,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": null,
+      "tags": [
+        "edge",
+        "браузер",
+        "microsoft edge"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "не измерялось в M0"
+      },
+      "rebootRequired": true,
+      "restoreSource": "quarantine",
+      "detect": [
+        {
+          "op": "path_exists",
+          "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+          "exists": true
+        }
+      ],
+      "remove": [
+        {
+          "op": "edge_quarantine",
+          "dirs": [
+            "C:\\Program Files (x86)\\Microsoft\\Edge\\Application",
+            "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate",
+            "C:\\Program Files (x86)\\Microsoft\\EdgeCore"
+          ],
+          "quarantine": "C:\\Windows\\CoreX\\quarantine\\edge"
+        },
+        {
+          "op": "service_start_set",
+          "name": "edgeupdate",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "edgeupdatem",
+          "start": 4
+        },
+        {
+          "op": "service_start_set",
+          "name": "MicrosoftEdgeElevationService",
+          "start": 4
+        }
+      ],
+      "restore": [
+        {
+          "op": "edge_restore",
+          "dirs": [
+            "C:\\Program Files (x86)\\Microsoft\\Edge\\Application",
+            "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate",
+            "C:\\Program Files (x86)\\Microsoft\\EdgeCore"
+          ],
+          "quarantine": "C:\\Windows\\CoreX\\quarantine\\edge"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "edgeupdate"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "edgeupdatem"
+        },
+        {
+          "op": "service_restore_baseline",
+          "name": "MicrosoftEdgeElevationService"
+        }
+      ],
+      "verify": [
+        {
+          "op": "path_exists",
+          "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+          "exists": false,
+          "when": "disabled"
+        },
+        {
+          "op": "path_exists",
+          "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+          "exists": true,
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "shell_stock_explorer",
+      "name": "Оболочка: стоковый Explorer (radio)",
+      "description": "Стоковый Windows Explorer: rs-shell --disable (удаляет HKCU Winlogon\\Shell), Winlogon\\Shell=explorer.exe, AutoRestartShell=1, запуск explorer.exe. Радиогруппа shell_mode (взаимоисключающие 3 режима).",
+      "category": "shell",
+      "kind": "component",
+      "tier": 4,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": "shell_mode",
+      "tags": [
+        "explorer",
+        "оболочка",
+        "shell",
+        "стоковый",
+        "windows"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "M0: C79 (стоковый Explorer) 1322,75 МБ Used после ребута; отдельный вклад оболочки не выделен"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "shell_get",
+          "mode": "stock_explorer"
+        }
+      ],
+      "remove": [],
+      "restore": [
+        {
+          "op": "winrust_shell",
+          "action": "disable"
+        },
+        {
+          "op": "shell_explorer",
+          "auto_restart_shell": 1,
+          "start_explorer": true
+        }
+      ],
+      "verify": [
+        {
+          "op": "shell_get",
+          "mode": "stock_explorer",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "shell_light_explorer",
+      "name": "Оболочка: Light Explorer (radio)",
+      "description": "Стоковый explorer.exe без виджетов и Copilot: политики AllowNewsAndInterests=0, TurnOffWindowsCopilot=1, DisableSearchBoxSuggestions=1 + rs-shell --disable + AutoRestartShell=1. Полное отключение SearchHost/WebExperience без IFEO — этап D (в M0 Light-режим не замерялся).",
+      "category": "shell",
+      "kind": "component",
+      "tier": 4,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": false,
+      "requires": [],
+      "conflicts": [],
+      "group": "shell_mode",
+      "tags": [
+        "explorer",
+        "light",
+        "оболочка",
+        "shell",
+        "uwp",
+        "виджеты"
+      ],
+      "ramCostMb": {
+        "value": null,
+        "kind": "cost",
+        "source": "unmeasured",
+        "note": "M0: SearchHost 175,03 МБ WS в C79; режим Light не замерялся"
+      },
+      "rebootRequired": true,
+      "restoreSource": "baseline",
+      "detect": [
+        {
+          "op": "shell_get",
+          "mode": "light_explorer"
+        }
+      ],
+      "remove": [
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Dsh",
+          "name": "AllowNewsAndInterests"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot"
+        },
+        {
+          "op": "registry_restore_baseline",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "DisableSearchBoxSuggestions"
+        }
+      ],
+      "restore": [
+        {
+          "op": "winrust_shell",
+          "action": "disable"
+        },
+        {
+          "op": "shell_explorer",
+          "auto_restart_shell": 1,
+          "start_explorer": true
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Dsh",
+          "name": "AllowNewsAndInterests",
+          "type": "dword",
+          "value": 0
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "type": "dword",
+          "value": 1
+        },
+        {
+          "op": "registry_set",
+          "hive": "SOFTWARE",
+          "key": "Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "DisableSearchBoxSuggestions",
+          "type": "dword",
+          "value": 1
+        }
+      ],
+      "verify": [
+        {
+          "op": "shell_get",
+          "mode": "light_explorer",
+          "when": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "shell_winrust_only",
+      "name": "Оболочка: WinRust-only (radio)",
+      "description": "WinRust v0.8.8 (topbar, rust-explorer, rtaskmgr-win32, rust-settings, rust-shortcuts) + rs-shell --enable (HKCU Winlogon\\Shell). Интеграция без двойного владения: НЕ ставим rust-search, debloat, purge; перед rust-explorer создаём RX_STATE\\AutoRestartShell из baseline и ставим плагин через update, чтобы WinRust не выполнял apply_service_trim (порог svchost, DoSvc, InventorySvc остаются за CoreXEngine). Задача WinRust-update отключается модулем winrust_update_off.",
+      "category": "shell",
+      "kind": "component",
+      "tier": 4,
+      "phase": "postsetup",
+      "reversible": true,
+      "default": true,
+      "requires": [],
+      "conflicts": [],
+      "group": "shell_mode",
+      "tags": [
+        "winrust",
+        "оболочка",
+        "shell",
+        "минимальный",
+        "topbar"
+      ],
+      "ramCostMb": {
+        "value": 133.1,
+        "kind": "cost",
+        "source": "m0-single",
+        "note": "M0: WinRust-стек 133,1 МБ WS (topbar 35,4, rs-launcher 28,6, ShellAppRuntime 27,3, rust-explorer 17,2, rs 13,1, rs-shell 7,2, reshell 4,2); SearchHost 175,0 и explorer 149,1 отсутствуют, но общие страницы остаются — Used C80 1339,59 vs C79 1322,75 (+16,8 МБ)"
+      },
+      "rebootRequired": true,
+      "restoreSource": "vault",
+      "detect": [
+        {
+          "op": "shell_get",
+          "mode": "winrust_only"
+        }
+      ],
+      "remove": [
+        {
+          "op": "winrust_shell",
+          "action": "disable"
+        },
+        {
+          "op": "shell_explorer",
+          "auto_restart_shell": 1,
+          "start_explorer": true
+        }
+      ],
+      "restore": [
+        {
+          "op": "winrust_install",
+          "plugins": [
+            "topbar",
+            "rtaskmgr-win32",
+            "rust-settings",
+            "rust-shortcuts"
+          ],
+          "explorer_plugin": "rust-explorer",
+          "exclude": [
+            "rust-search",
+            "debloat",
+            "purge"
+          ],
+          "preseed_autorestart": "baseline"
+        },
+        {
+          "op": "winrust_shell",
+          "action": "enable"
+        }
+      ],
+      "verify": [
+        {
+          "op": "shell_get",
+          "mode": "winrust_only",
+          "when": "enabled"
+        }
+      ]
+    }
+  ]
+}

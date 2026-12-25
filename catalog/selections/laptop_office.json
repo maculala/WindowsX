@@ -1,0 +1,18 @@
+{
+  "schema": "corex/selection.v1",
+  "profile": "laptop_office",
+  "shellMode": "light_explorer",
+  "enabled": [
+    "svchost_split_threshold",
+    "vbs_hvci_off",
+    "background_services",
+    "bluetooth",
+    "audio",
+    "wifi",
+    "print_spooler",
+    "winrust_update_off",
+    "store",
+    "base_uwp",
+    "shell_light_explorer"
+  ]
+}

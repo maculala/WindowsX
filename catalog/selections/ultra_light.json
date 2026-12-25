@@ -1,0 +1,13 @@
+{
+  "schema": "corex/selection.v1",
+  "profile": "ultra_light",
+  "shellMode": "winrust_only",
+  "enabled": [
+    "svchost_split_threshold",
+    "vbs_hvci_off",
+    "background_services",
+    "app_user_services",
+    "winrust_update_off",
+    "shell_winrust_only"
+  ]
+}

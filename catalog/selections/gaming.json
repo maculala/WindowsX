@@ -1,0 +1,18 @@
+{
+  "schema": "corex/selection.v1",
+  "profile": "gaming",
+  "shellMode": "winrust_only",
+  "enabled": [
+    "svchost_split_threshold",
+    "vbs_hvci_off",
+    "background_services",
+    "audio",
+    "winrust_update_off",
+    "store",
+    "gaming_services",
+    "gameinput",
+    "xbox",
+    "base_uwp",
+    "shell_winrust_only"
+  ]
+}

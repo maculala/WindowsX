@@ -1,0 +1,259 @@
+{
+  "schema": "corex/vault-manifest.v1",
+  "createdAtUtc": "2026-12-25T07:09:17Z",
+  "imageName": "Core X Vault",
+  "compression": "LZX",
+  "wim": {
+    "file": "vault.wim",
+    "size": 882860159,
+    "sha256": "f1df08e04ac1e34c0c3e54553f8f14a7fe0db58e9feaf0263424ebc732c232a8"
+  },
+  "source": "run/shellpayload-c56",
+  "fileCount": 48,
+  "totalBytes": 918497939,
+  "treeSha256": "0e2e01540337ccf1a20a3fc8bae235269d4d75e04a494f7567dd568c4aa60d7b",
+  "treeSha256Algorithm": "sha256 over sorted lines '<sha256>  <size>  <path>\\n' (two spaces)",
+  "excluded": [],
+  "files": [
+    {
+      "path": "BraveSetup.exe",
+      "size": 1276768,
+      "sha256": "69c5595f8bf42327f039e870d264fdc93c34367329cc8ef6e47d913ef4c15085"
+    },
+    {
+      "path": "CoreXComponents.exe",
+      "size": 320000,
+      "sha256": "cf6c80e2aa3715a6eb4550b0e11b5e0b02bb50666c555e1edd0c55d427e9e178"
+    },
+    {
+      "path": "CoreXComponents.lnk",
+      "size": 848,
+      "sha256": "2674ec6627437dcc8f2fc60de087e9139ccbfda19f98fe809332dc8478cad0d7"
+    },
+    {
+      "path": "GameInputRedist.msi",
+      "size": 2965504,
+      "sha256": "6bccbc74cde5bcfbcdd3ec642f45301244ce9ced036cb24c77961d3543e0f20a"
+    },
+    {
+      "path": "Inter-Bold.ttf",
+      "size": 420428,
+      "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
+    },
+    {
+      "path": "Inter-Medium.ttf",
+      "size": 417300,
+      "sha256": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872"
+    },
+    {
+      "path": "Inter-Regular.ttf",
+      "size": 411640,
+      "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82"
+    },
+    {
+      "path": "Inter-SemiBold.ttf",
+      "size": 419744,
+      "sha256": "78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3"
+    },
+    {
+      "path": "InterVariable.ttf",
+      "size": 879708,
+      "sha256": "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf"
+    },
+    {
+      "path": "OneDriveSetup.exe",
+      "size": 149628264,
+      "sha256": "4e52168fb4795e968b9b588ef8e0610c86affa4d0f859887e1b868333eee8212"
+    },
+    {
+      "path": "WinRust.exe",
+      "size": 35865088,
+      "sha256": "45120ae438ce2d620e1a6bbf9eaa1e5a56ac0c5d5a9952b6f7ede60fe8a7194c"
+    },
+    {
+      "path": "bar-opacity.txt",
+      "size": 3,
+      "sha256": "b03c70ff0d641a363f1a021413a098dce02e4c68b75f3a47aa10044f42ee1784"
+    },
+    {
+      "path": "bar-size.txt",
+      "size": 3,
+      "sha256": "a5331f18877e9e1543361e44b4cb0a1f5f0ed5f8297d850bf1fcc68bd7a3ab5f"
+    },
+    {
+      "path": "colors.txt",
+      "size": 87,
+      "sha256": "9b338b28e61bab246ac52e2118021dbae3b09b1c33a46fe7bd692df905514544"
+    },
+    {
+      "path": "floating.txt",
+      "size": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "glass.txt",
+      "size": 206,
+      "sha256": "a409e886b8df978a05e714034e2d394cce58f86a52d80430c84713f587657801"
+    },
+    {
+      "path": "lang.txt",
+      "size": 3,
+      "sha256": "f7d4db719da39e2baed1e2892ec13142481006800784d08a9702630d92660b0a"
+    },
+    {
+      "path": "options.cmd",
+      "size": 257,
+      "sha256": "143d9361d683c7d8ea7aaa7a2f3706686ab548b7e11a8271aee9f2f17fb1a48c"
+    },
+    {
+      "path": "shortcuts.ps1",
+      "size": 2842,
+      "sha256": "02a60e78d436c495c89457a63e82a4e5cb736bb9956d4cb90d72a21bfaa38512"
+    },
+    {
+      "path": "store/Add-Store.cmd",
+      "size": 5173,
+      "sha256": "bdec5315ee6565ede740420a69f8f7ebb9d07430307494f50a78fa2806a4c101"
+    },
+    {
+      "path": "store/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle",
+      "size": 248361405,
+      "sha256": "19cae63fa22703185ae1adffea584cd405322eb1b4485f7f3ce46779a9ed030d"
+    },
+    {
+      "path": "store/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.xml",
+      "size": 2688,
+      "sha256": "bd7cf0be94457e2425ac4fc8a65df7504b4f68fba3b8dd8dd843164e4390932f"
+    },
+    {
+      "path": "store/Microsoft.GamingServices_8wekyb3d8bbwe.msixbundle",
+      "size": 206489955,
+      "sha256": "83e885b94da9bb3d789a6fbb25e6a1292f38b95e1df25f5b0a382164a1d2ed56"
+    },
+    {
+      "path": "store/Microsoft.NET.Native.Framework.x64.2.2.appx",
+      "size": 5204216,
+      "sha256": "c195047f4af9c3ff3d92c40e55a901cf7cfa08a679b8ca2543bb104bab2f7ff1"
+    },
+    {
+      "path": "store/Microsoft.NET.Native.Runtime.x64.2.2.appx",
+      "size": 244530,
+      "sha256": "27fae660d8c609e020703bb463b6601e62811dc75db19975bcb7d68d959b527d"
+    },
+    {
+      "path": "store/Microsoft.Paint_8wekyb3d8bbwe.msixbundle",
+      "size": 9279262,
+      "sha256": "8959703fca0f55baf1f685212b9cf6904a4b2e35f11344c30dab92bc87e97064"
+    },
+    {
+      "path": "store/Microsoft.Paint_8wekyb3d8bbwe.xml",
+      "size": 2638,
+      "sha256": "d8b181d9b88c02df99b28916af2489a04325c914730047baaeefcdd5bca74ffa"
+    },
+    {
+      "path": "store/Microsoft.StorePurchaseApp_8wekyb3d8bbwe.appxbundle",
+      "size": 57347016,
+      "sha256": "2475cac6b8c7168d3c58216bdcf174676b952f666bb675ada4715cd6c8dfb3b7"
+    },
+    {
+      "path": "store/Microsoft.StorePurchaseApp_8wekyb3d8bbwe.xml",
+      "size": 2677,
+      "sha256": "4edafb613c62d3aa64a5bc692a32200e7218d87774abdbaa27fda214385c83ac"
+    },
+    {
+      "path": "store/Microsoft.UI.Xaml.x64.2.8.appx",
+      "size": 5121145,
+      "sha256": "249d2afb41cc009494841372bd6dd2df46f87386d535ddf8d9f32c97226d2e46"
+    },
+    {
+      "path": "store/Microsoft.VCLibs.x64.14.00.UWPDesktop.appx",
+      "size": 6638831,
+      "sha256": "9bfde6cfcc530ef073ab4bc9c4817575f63be1251dd75aaa58cb89299697a569"
+    },
+    {
+      "path": "store/Microsoft.VCLibs.x64.14.00.appx",
+      "size": 859530,
+      "sha256": "009f7db134c6061fe8f260e075374a28abbbc44e6cf23de107f93ec8b8c59816"
+    },
+    {
+      "path": "store/Microsoft.Windows.Photos_8wekyb3d8bbwe.msixbundle",
+      "size": 22491715,
+      "sha256": "8c3e7d032bb39d280b1262e2de96c1e7cdc4d69eada46ca745f56028dacb4aa8"
+    },
+    {
+      "path": "store/Microsoft.Windows.Photos_8wekyb3d8bbwe.xml",
+      "size": 2671,
+      "sha256": "4d5a3665e7292439523beb20ca110e2e5470f94afb569ec0f4f01c545e043f7e"
+    },
+    {
+      "path": "store/Microsoft.WindowsCalculator_8wekyb3d8bbwe.msixbundle",
+      "size": 29771771,
+      "sha256": "a5e65c6ffe04f6010e0743e4f4d597cd775dd732cbb6ff11d88dd4a65e7e35c0"
+    },
+    {
+      "path": "store/Microsoft.WindowsCalculator_8wekyb3d8bbwe.xml",
+      "size": 2682,
+      "sha256": "d12defbf10d4bd003591f55d3e58047e64b0cf46c17d8d2a3f16c65ecc678b6b"
+    },
+    {
+      "path": "store/Microsoft.WindowsNotepad_8wekyb3d8bbwe.msixbundle",
+      "size": 12423546,
+      "sha256": "fbf54dd07d86ac60804af5f3a6112baedf5620c4913010f4a0510d33b71bb794"
+    },
+    {
+      "path": "store/Microsoft.WindowsNotepad_8wekyb3d8bbwe.xml",
+      "size": 2671,
+      "sha256": "f8f60e5f92e0a5a850477c2b0ccc39956c4153e4cba49242e6f0b5bb2c5d6c0f"
+    },
+    {
+      "path": "store/Microsoft.WindowsStore_8wekyb3d8bbwe.msixbundle",
+      "size": 69984544,
+      "sha256": "8e88804f1ac169cfed9e6e376097f0a4611c9aa5555b670533b763da6fc3a863"
+    },
+    {
+      "path": "store/Microsoft.WindowsStore_8wekyb3d8bbwe.xml",
+      "size": 2665,
+      "sha256": "13b9f79beec72ab09f3f439615ceb6726ab1f4ee8baa0abe817f14071db3c397"
+    },
+    {
+      "path": "store/Microsoft.WindowsTerminal_8wekyb3d8bbwe.msixbundle",
+      "size": 21200995,
+      "sha256": "dac95a3d337a315fd1298e2a06f27332f6cada3e386ea772c179b105a0d817a7"
+    },
+    {
+      "path": "store/Microsoft.WindowsTerminal_8wekyb3d8bbwe.xml",
+      "size": 2676,
+      "sha256": "2a3782b71d7f9584ad4719557ab12221778f52febcc37fb1db77b6cee8cf75eb"
+    },
+    {
+      "path": "store/Microsoft.Xbox.TCUI_8wekyb3d8bbwe.appxbundle",
+      "size": 11258930,
+      "sha256": "6c5e093c8686bf6f654fb4d71b26cfebca15795c36614f684a00edd28e6604ee"
+    },
+    {
+      "path": "store/Microsoft.Xbox.TCUI_8wekyb3d8bbwe.xml",
+      "size": 2652,
+      "sha256": "cc10d17d2455b0489b6388d6e4b4faa712b2cd45c1bc3ffc9215dd55fbb8c2d2"
+    },
+    {
+      "path": "store/Microsoft.XboxIdentityProvider_8wekyb3d8bbwe.appxbundle",
+      "size": 19179956,
+      "sha256": "210b4f5a2540eb3b9d89bf91c56e9266ba525b21158e123d6d54a47f0822af25"
+    },
+    {
+      "path": "store/Microsoft.XboxIdentityProvider_8wekyb3d8bbwe.xml",
+      "size": 2693,
+      "sha256": "484c5fc608d231f31ad10f4ba23fc3e94c38675aa7a2add101d9ab93e95a7b82"
+    },
+    {
+      "path": "style.txt",
+      "size": 5,
+      "sha256": "5f8448465221a99f36f0f600ca0b279811bf81e683a50c840a7a33d235cd1916"
+    },
+    {
+      "path": "ui-font.txt",
+      "size": 6,
+      "sha256": "3f84777ffc37c382d8893b13444f1420233eb3db953142f568943e68afda6b0d"
+    }
+  ]
+}

@@ -25,6 +25,8 @@ try {
         Initialize-MsvcEnv
         & cargo test --workspace --locked --offline --quiet
         if($LASTEXITCODE){throw 'Rust tests failed'}
+        & cargo test --manifest-path "$root\shell\offline\Cargo.toml" --locked --offline --quiet
+        if($LASTEXITCODE){throw 'Offline crate tests failed'}
     }
     Write-Host 'Local tests passed. Checking optional DISM prerequisites separately.'
     & "$root\installer\Build-NT.ps1" -Preflight
