@@ -1,0 +1,88 @@
+{
+  "schema": "corex/m0-environment.v1",
+  "date": "2026-12-25",
+  "timezone": "Europe/Minsk (UTC+3)",
+  "host": {
+    "qemu": "11.2.0 (v11.2.0-12142-g6a538989ad)",
+    "machine": "q35",
+    "accel": "whpx",
+    "cpu": "host",
+    "smp": 4,
+    "memory_mb": 8192,
+    "display": "none (screendump via HMP)",
+    "network": "netdev user,id=net0 + e1000e; guest reaches host at 10.0.2.2",
+    "monitor": "tcp:127.0.0.1:4449",
+    "qmp": "tcp:127.0.0.1:4450",
+    "whpx_warning": "WHPX: Failed to set register 00002095, hr=c0350005 (repeated, non-fatal; VMs reached desktop and completed runs)"
+  },
+  "collector": {
+    "script": "scripts/measure-memory.ps1",
+    "bytes": 27434,
+    "sha256": "590a49f45f2e1bd325907ce53d749d6f013468ea5a347dee0550f02ab322c546",
+    "server": "scripts/m0-report-server.py",
+    "server_sha256": "ed7653d2fd8b9a7e7bd77735c760c6b3709ed7aa2106bbd2981ff9f200c07bdd",
+    "diff": "scripts/m0-diff.py",
+    "diff_sha256": "955f7349fb04f6b0d36da07eee430e120b588938f66bcc1268989ede5011e57f",
+    "elevated": true,
+    "self_working_set_at_sample_mb": {"c80": 79.47, "c79": 79.44, "xlite": 77.9},
+    "note": "GetPerformanceInfo is sampled before any CIM/WMI query. Process WS sums include WmiPrvSE processes started by the collector (3 instances, about 72 MB, in every snapshot) and are not additive with Used."
+  },
+  "systems": {
+    "c80": {
+      "iso": "build/out/CoreX-11-0_80-c.iso",
+      "iso_bytes": 6036285440,
+      "iso_sha256": "a6991fc719d21112d6a720ef66d953c07c932328fd5149ce3bbc6431598c7895",
+      "installer_choice": "default: only WinRust shell checked; all other 9 components unchecked",
+      "components_cmd": "keep_store=0 keep_xbox=0 keep_apps=0 keep_defender=0 keep_edge=0 keep_onedrive=0 keep_features=0 keep_speech=0 keep_wu=0 keep_winrust=1",
+      "firmware": "UEFI (pflash edk2-x86_64-code.fd readonly, boot from ISO then disk)",
+      "qcow2": "run/m0-vms/c80/disk.qcow2",
+      "qcow2_bytes": 13015515136,
+      "desktop_reached_local": "2026-12-25T02:03 (first boot)",
+      "postsetup_end_local": "2026-12-25T02:08:04",
+      "measurements": [
+        {"name": "first-boot (after postsetup, before reboot)", "local": "2026-12-25T02:34", "file": "session log only; full JSON overwritten by the post-reboot run"},
+        {"name": "post-reboot (second boot, 10 min after logon)", "local": "2026-12-25T03:42", "file": "c80.json"}
+      ],
+      "note": "WinRust install sets HKLM\\SYSTEM\\CurrentControlSet\\Control\\SvcHostSplitThresholdInKB = 0x4000000 (64 GB) during postsetup (source: run/WinRust/src/install/explorer.rs, apply_service_trim). It is fully effective only after the reboot: first-boot svchost 44 processes / 595.6 MB; post-reboot 25 processes / 454.8 MB."
+    },
+    "c79": {
+      "iso": "build/out/CoreX-11-0_80-c.iso (same ISO; WinRust shell checkbox unchecked)",
+      "iso_sha256": "a6991fc719d21112d6a720ef66d953c07c932328fd5149ce3bbc6431598c7895",
+      "installer_choice": "all 10 component checkboxes unchecked (keep_winrust=0)",
+      "firmware": "UEFI (pflash edk2-x86_64-code.fd readonly)",
+      "qcow2": "run/m0-vms/c79/disk.qcow2",
+      "qcow2_bytes": 14589100032,
+      "desktop_reached_local": "2026-12-25T02:45 (first boot)",
+      "postsetup_end_local": "2026-12-25T02:51:12",
+      "measurements": [
+        {"name": "first-boot (after postsetup, before reboot)", "local": "2026-12-25T03:02", "file": "c79-firstboot.json"},
+        {"name": "post-reboot (second boot, 10 min after logon)", "local": "2026-12-25T03:58", "file": "c79.json"}
+      ],
+      "note": "SvcHostSplitThresholdInKB stays at the Windows default 0x380000 (3.5 GB): 48 svchost processes post-reboot."
+    },
+    "xlite": {
+      "iso": "run/xlite/Micro11-24H2-V2SE.iso",
+      "iso_sha1": "590391ed40cdfca80b7da1817ee8d09692cf5eeb",
+      "installer_choice": "manual keyboard: OS screen Enter, unallocated 30 GB disk Enter; AutoUnattend.xml creates Admin (blank password), auto-logon",
+      "firmware": "BIOS (SeaBIOS)",
+      "uefi_attempt": "failed: OVMF BdsDxe 'failed to start Boot0002 UEFI QEMU DVD-ROM ... Time out', then 'failed to load Boot0003 UEFI QEMU HARDDISK ... Not Found', fell through to PXE; screenshot xlite-uefi-boot-fail.png",
+      "qcow2": "run/m0-vms/xlite/disk.qcow2",
+      "qcow2_bytes": 8325562368,
+      "desktop_reached_local": "2026-12-25T03:10 (approx.)",
+      "measurements": [
+        {"name": "final (10+ min after logon, after two short curl probes)", "local": "2026-12-25T03:27", "file": "xlite.json"}
+      ],
+      "note": "BIOS: UEFI boot of X-Lite ISO under OVMF failed; C80 and C79 are UEFI. Recorded in xlite.json note field. SvcHostSplitThresholdInKB = 0x8000000 (128 GB) at HKLM\\SYSTEM\\CurrentControlSet\\Control; 24 svchost processes / 485.8 MB. DeviceGuard WMI query fails with 'Provider load failure' on this image."
+    }
+  },
+  "extra_probes": {
+    "xlite_svchost_probe": "xlite-svchost-probe.json (SvcHostSplitDisable present on 12 service keys, value 1; standard core services)",
+    "xlite_reg_probe": "xlite-reg.json (osRelease, Memory Management values, threshold value at Control, pagefiles)"
+  },
+  "artifacts": {
+    "json": ["c80.json", "c79.json", "c79-firstboot.json", "xlite.json", "xlite-reg.json", "xlite-svchost-probe.json"],
+    "logs": ["c80-postsetup.txt", "c79-postsetup.txt"],
+    "summary_tables": "summary.md (generated by scripts/m0-diff.py)",
+    "screenshots": ["c80-post-reboot-desktop.png", "c79-post-reboot-desktop.png", "xlite-desktop.png", "xlite-uefi-boot-fail.png"]
+  }
+}

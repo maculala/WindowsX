@@ -1,0 +1,60 @@
+{
+    "schema":  "corex/m0-svchost-probe.v1",
+    "name":  "svchost-probe",
+    "computerName":  "DESKTOP-4UA3PQR",
+    "collectedAtUtc":  "2026-12-25T00:24:38.5239534Z",
+    "totalServiceKeys":  654,
+    "withSvcHostSplitDisable":  12,
+    "value1":  12,
+    "value0":  0,
+    "services":  [
+                     {
+                         "name":  "RpcSs",
+                         "value":  1
+                     },
+                     {
+                         "name":  "RpcEptMapper",
+                         "value":  1
+                     },
+                     {
+                         "name":  "RasMan",
+                         "value":  1
+                     },
+                     {
+                         "name":  "UserDataSvc",
+                         "value":  1
+                     },
+                     {
+                         "name":  "UnistoreSvc",
+                         "value":  1
+                     },
+                     {
+                         "name":  "SystemEventsBroker",
+                         "value":  1
+                     },
+                     {
+                         "name":  "DcomLaunch",
+                         "value":  1
+                     },
+                     {
+                         "name":  "BrokerInfrastructure",
+                         "value":  1
+                     },
+                     {
+                         "name":  "BFE",
+                         "value":  1
+                     },
+                     {
+                         "name":  "Power",
+                         "value":  1
+                     },
+                     {
+                         "name":  "PlugPlay",
+                         "value":  1
+                     },
+                     {
+                         "name":  "mpssvc",
+                         "value":  1
+                     }
+                 ]
+}

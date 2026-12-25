@@ -1,0 +1,620 @@
+[Fri 12/25/2026  2:42:26.28] postsetup start 
+[25.12.2026  2:43:23.02] desktop-ready 
+The operation completed successfully.
+The operation completed successfully.
+[25.12.2026  2:43:23.04] wu-block 
+WARNING: Task may not run because /ST is earlier than current time.
+SUCCESS: The scheduled task "CoreXWUBlock" has successfully been created.
+SUCCESS: Attempted to run the scheduled task "CoreXWUBlock".
+SUCCESS: The scheduled task "CoreXWUBlock" was successfully deleted.
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+[25.12.2026  2:43:42.46] winsxs 
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+
+Error: 0x800f0813
+
+DISM failed. No operation was performed. 
+For more information, review the log file.
+
+The DISM log file can be found at C:\Windows\Logs\DISM\dism.log
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+Disabling feature(s)
+[                           0.1%                           ] 
+[                           1.1%                           ] 
+[=                          2.1%                           ] 
+[=                          3.1%                           ] 
+[==                         4.1%                           ] 
+[==                         5.1%                           ] 
+[===                        6.1%                           ] 
+[====                       7.1%                           ] 
+[====                       8.1%                           ] 
+[=====                      9.1%                           ] 
+[=====                      10.1%                          ] 
+[======                     11.1%                          ] 
+[=======                    12.1%                          ] 
+[=======                    13.1%                          ] 
+[========                   14.1%                          ] 
+[========                   15.1%                          ] 
+[=========                  16.1%                          ] 
+[=========                  17.1%                          ] 
+[==========                 18.1%                          ] 
+[===========                19.1%                          ] 
+[===========                20.1%                          ] 
+[============               21.1%                          ] 
+[============               22.1%                          ] 
+[=============              23.1%                          ] 
+[=============              24.1%                          ] 
+[==============             25.1%                          ] 
+[===============            26.1%                          ] 
+[===============            27.1%                          ] 
+[================           28.1%                          ] 
+[================           29.1%                          ] 
+[=================          30.1%                          ] 
+[==================         31.1%                          ] 
+[==================         32.1%                          ] 
+[===================        33.1%                          ] 
+[===================        33.4%                          ] 
+[==========================100.0%==========================] 
+The operation completed successfully.
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+Disabling feature(s)
+[                           0.1%                           ] 
+[                           1.1%                           ] 
+[======                     10.5%                          ] 
+[======                     11.6%                          ] 
+[=======                    12.7%                          ] 
+[========                   13.8%                          ] 
+[========                   15.0%                          ] 
+[=========                  16.1%                          ] 
+[=========                  17.2%                          ] 
+[==========                 18.3%                          ] 
+[===========                19.4%                          ] 
+[===========                20.5%                          ] 
+[============               21.6%                          ] 
+[=============              22.7%                          ] 
+[=============              23.8%                          ] 
+[==============             25.0%                          ] 
+[===============            26.1%                          ] 
+[===============            27.2%                          ] 
+[================           28.3%                          ] 
+[=================          29.4%                          ] 
+[=================          30.5%                          ] 
+[==================         31.5%                          ] 
+[==================         32.6%                          ] 
+[===================        33.4%                          ] 
+[==========================100.0%==========================] 
+The operation completed successfully.
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+Disabling feature(s)
+[                           0.1%                           ] 
+[                           0.4%                           ] 
+[                           1.4%                           ] 
+[=                          2.4%                           ] 
+[=                          3.4%                           ] 
+[==                         4.4%                           ] 
+[===                        5.4%                           ] 
+[===                        6.4%                           ] 
+[====                       7.4%                           ] 
+[====                       8.4%                           ] 
+[=====                      9.4%                           ] 
+[======                     10.4%                          ] 
+[======                     11.4%                          ] 
+[=======                    12.4%                          ] 
+[=======                    13.4%                          ] 
+[========                   14.4%                          ] 
+[========                   15.4%                          ] 
+[=========                  16.4%                          ] 
+[==========                 17.4%                          ] 
+[==========                 18.4%                          ] 
+[===========                19.4%                          ] 
+[===========                20.4%                          ] 
+[============               21.4%                          ] 
+[============               22.4%                          ] 
+[=============              23.4%                          ] 
+[==============             24.4%                          ] 
+[==============             25.4%                          ] 
+[===============            26.4%                          ] 
+[===============            27.4%                          ] 
+[================           28.4%                          ] 
+[=================          29.4%                          ] 
+[=================          30.4%                          ] 
+[==================         31.4%                          ] 
+[==================         32.4%                          ] 
+[===================        33.4%                          ] 
+[====================       34.8%                          ] 
+[====================       36.2%                          ] 
+[=====================      37.5%                          ] 
+[======================     38.9%                          ] 
+[=======================    40.3%                          ] 
+[========================   41.7%                          ] 
+[========================   43.1%                          ] 
+[=========================  44.4%                          ] 
+[========================== 45.8%                          ] 
+[===========================47.2%                          ] 
+[===========================48.6%                          ] 
+[===========================50.0%                          ] 
+[===========================51.3%                          ] 
+[===========================52.7%                          ] 
+[===========================54.1%                          ] 
+[==========================100.0%==========================] 
+The operation completed successfully.
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+
+Error: 0x800f080c
+
+Feature name Speech is unknown.
+A Windows feature name was not recognized.
+Use the /Get-Features option to find the name of the feature in the image and try the command again.
+
+The DISM log file can be found at C:\Windows\Logs\DISM\dism.log
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+
+Error: 0x800f080c
+
+Feature name Speech_OneCore is unknown.
+A Windows feature name was not recognized.
+Use the /Get-Features option to find the name of the feature in the image and try the command again.
+
+The DISM log file can be found at C:\Windows\Logs\DISM\dism.log
+[SC] ChangeServiceConfig SUCCESS
+The operation completed successfully.
+[25.12.2026  2:44:24.01] winre 
+REAGENTC.EXE: Operation Successful.
+    
+Could Not Find C:\Windows\System32\Recovery\WinRE.wim
+[25.12.2026  2:44:24.21] cleanup 
+Deleted file - C:\Windows\Temp\msedge_installer.log
+Deleted file - C:\Windows\Temp\MsEdgeCrashpad\metadata
+Deleted file - C:\Windows\Temp\MsEdgeCrashpad\settings.dat
+Deleted file - C:\Windows\Temp\MsEdgeCrashpad\throttle_store.dat
+[25.12.2026  2:44:24.22] compact 
+Completed Compressing OS binaries.
+
+39832 files within 18575 directories were compressed.
+7,469,461,119 total bytes of data are stored in 4,187,455,414 bytes.
+The compression ratio is 1.8 to 1.
+[25.12.2026  2:48:48.88] poststrip 
+Could Not Find C:\Users\Public\Desktop\Microsoft Edge.lnk
+ERROR: The process "OneDrive.exe" not found.
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+
+Error: 0x800f0813
+
+DISM failed. No operation was performed. 
+For more information, review the log file.
+
+The DISM log file can be found at C:\Windows\Logs\DISM\dism.log
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+Disabling feature(s)
+[                           0.1%                           ] 
+[                           1.1%                           ] 
+[=                          2.1%                           ] 
+[=                          3.1%                           ] 
+[==                         4.1%                           ] 
+[==                         5.1%                           ] 
+[===                        6.1%                           ] 
+[====                       7.1%                           ] 
+[====                       8.1%                           ] 
+[=====                      9.1%                           ] 
+[=====                      10.1%                          ] 
+[======                     11.1%                          ] 
+[=======                    12.1%                          ] 
+[=======                    13.1%                          ] 
+[========                   14.1%                          ] 
+[========                   15.1%                          ] 
+[=========                  16.1%                          ] 
+[=========                  17.1%                          ] 
+[==========                 18.1%                          ] 
+[===========                19.1%                          ] 
+[===========                20.1%                          ] 
+[============               21.1%                          ] 
+[============               22.1%                          ] 
+[=============              23.1%                          ] 
+[=============              24.1%                          ] 
+[==============             25.1%                          ] 
+[===============            26.1%                          ] 
+[===============            27.1%                          ] 
+[================           28.1%                          ] 
+[================           29.1%                          ] 
+[=================          30.1%                          ] 
+[==================         31.1%                          ] 
+[==================         32.1%                          ] 
+[===================        33.1%                          ] 
+[===================        33.4%                          ] 
+[==========================100.0%==========================] 
+The operation completed successfully.
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+Disabling feature(s)
+[                           0.1%                           ] 
+[                           1.1%                           ] 
+[======                     10.5%                          ] 
+[======                     11.6%                          ] 
+[=======                    12.7%                          ] 
+[========                   13.8%                          ] 
+[========                   15.0%                          ] 
+[=========                  16.1%                          ] 
+[=========                  17.2%                          ] 
+[==========                 18.3%                          ] 
+[===========                19.4%                          ] 
+[===========                20.5%                          ] 
+[============               21.6%                          ] 
+[=============              22.7%                          ] 
+[=============              23.8%                          ] 
+[==============             25.0%                          ] 
+[===============            26.1%                          ] 
+[===============            27.2%                          ] 
+[================           28.3%                          ] 
+[=================          29.4%                          ] 
+[=================          30.5%                          ] 
+[==================         31.5%                          ] 
+[==================         32.6%                          ] 
+[===================        33.4%                          ] 
+[==========================100.0%==========================] 
+The operation completed successfully.
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+Disabling feature(s)
+[                           0.1%                           ] 
+[=======                    13.3%                          ] 
+[=========                  16.6%                          ] 
+[===========                20.0%                          ] 
+[=============              23.3%                          ] 
+[===============            26.6%                          ] 
+[=================          30.0%                          ] 
+[==================         31.1%                          ] 
+[==================         32.2%                          ] 
+[===================        33.4%                          ] 
+[===================        33.4%                          ] 
+[==========================100.0%==========================] 
+The operation completed successfully.
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+
+Error: 0x800f080c
+
+Feature name Speech is unknown.
+A Windows feature name was not recognized.
+Use the /Get-Features option to find the name of the feature in the image and try the command again.
+
+The DISM log file can be found at C:\Windows\Logs\DISM\dism.log
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+
+Error: 0x800f080c
+
+Feature name Speech_OneCore is unknown.
+A Windows feature name was not recognized.
+Use the /Get-Features option to find the name of the feature in the image and try the command again.
+
+The DISM log file can be found at C:\Windows\Logs\DISM\dism.log
+The operation completed successfully.
+The operation completed successfully.
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+
+SERVICE_NAME: WerSvc 
+        TYPE               : 10  WIN32_OWN_PROCESS  
+        STATE              : 3  STOP_PENDING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+The operation completed successfully.
+The operation completed successfully.
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+
+SERVICE_NAME: WpnService 
+        TYPE               : 30  WIN32  
+        STATE              : 3  STOP_PENDING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x1
+        WAIT_HINT          : 0xbb8
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+
+SERVICE_NAME: RmSvc 
+        TYPE               : 30  WIN32  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+
+SERVICE_NAME: InstallService 
+        TYPE               : 10  WIN32_OWN_PROCESS  
+        STATE              : 3  STOP_PENDING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+[SC] ChangeServiceConfig SUCCESS
+
+SERVICE_NAME: storsvc 
+        TYPE               : 30  WIN32  
+        STATE              : 3  STOP_PENDING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x2
+        WAIT_HINT          : 0x0
+[SC] ChangeServiceConfig SUCCESS
+
+SERVICE_NAME: ClipSVC 
+        TYPE               : 30  WIN32  
+        STATE              : 3  STOP_PENDING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x1
+        WAIT_HINT          : 0x4e20
+[SC] OpenService FAILED 5:
+
+Access is denied.
+
+
+SERVICE_NAME: wlidsvc 
+        TYPE               : 30  WIN32  
+        STATE              : 3  STOP_PENDING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x5dc
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+The operation completed successfully.
+[25.12.2026  2:49:08.15] tasks-off 
+[25.12.2026  2:49:08.56] store 
+rust-explorer missing
+pins: 12
+        1 file(s) copied.
+A subdirectory or file C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Core X already exists.
+        1 file(s) copied.
+[25.12.2026  2:49:10.73] edge-purge 
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ControlService FAILED 1062:
+
+The service has not been started.
+
+[SC] ChangeServiceConfig SUCCESS
+[SC] ChangeServiceConfig SUCCESS
+SUCCESS: The process "MicrosoftEdgeUpdate.exe" with PID 6892 has been terminated.
+ERROR: The process "msedge.exe" not found.
+ERROR: The process "msedge.exe" not found.
+[25.12.2026  2:49:15.64] brave 
+[25.12.2026  2:49:58.07] activation 
+WARNING: Task may not run because /ST is earlier than current time.
+SUCCESS: The scheduled task "CoreXActivate" has successfully been created.
+SUCCESS: Attempted to run the scheduled task "CoreXActivate".
+[25.12.2026  2:51:09.38] activation-done 
+ECHO is off.
+ERROR: The system cannot find the file specified.
+The operation completed successfully.
+[25.12.2026  2:51:12.45] done 
+[25.12.2026  2:51:12.47] reserved 
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.1150
+
+Image Version: 10.0.26100.1742
+
+The operation completed successfully.
+[25.12.2026  2:51:12.80] cleanup 
+[25.12.2026  2:51:12.80] end 

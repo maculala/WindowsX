@@ -2,8 +2,9 @@
 
 **Core X** — сборка Windows 11 Enterprise LTSC 2024 Evaluation x64 (build 26100.1742) с собственным установщиком на WinPE (`cx-setup.exe`, без Windows Setup), оболочкой **WinRust v0.8.8** (опционально, включена по умолчанию) и приложением **Core X Components** для удаления и возврата компонентов Windows.
 
-> Текущее состояние: **C80** (25.12.2026). ISO: `build/out/CoreX-11-0_80-c.iso`, 6 036 285 440 байт, SHA-256 `a6991fc719d21112d6a720ef66d953c07c932328fd5149ce3bbc6431598c7895` (хеш сверен на хосте 25.12.2026). Замер C80 в простое: **~1,8 ГБ (22 % от 8 ГБ)**, 49 служб в svchost = 713 МБ, `SearchHost` 176 МБ и `StartMenuExperienceHost` 100 МБ возвращаются. Ориентир на той же VM — X-Lite Micro 11 24H2 V2 SE: **0,8 ГБ, 45 процессов**.
-> Подробности: [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md), [docs/AGENT_STATE.md](docs/AGENT_STATE.md). Замеры серии C73–C80 и X-Lite: [docs/measurements/2026-12-24-XLite/README.md](docs/measurements/2026-12-24-XLite/README.md).
+> Текущее состояние: **C80 + M0** (25.12.2026). ISO: `build/out/CoreX-11-0_80-c.iso`, 6 036 285 440 байт, SHA-256 `a6991fc719d21112d6a720ef66d953c07c932328fd5149ce3bbc6431598c7895` (хеш сверен на хосте 25.12.2026).
+> **M0 (25.12.2026, GetPerformanceInfo, 8 ГБ VM, WHPX):** после перезагрузки C80 — **1339,6 МБ** (включая коллектор 79,5 МБ; 25 svchost / 454,8 МБ), C79 (тот же ISO, снята галочка WinRust) — **1322,8 МБ** (48 svchost / 671,3 МБ), X-Lite (BIOS) — **997,3 МБ** (24 svchost / 485,8 МБ). Первый бут C80/C79 (~1,70–1,83 ГБ, Task Manager 22 %) завышен остаточным kernel pool после `postsetup`; разница C80 vs X-Lite после ребута +342,3 МБ. Причина разницы в svchost: WinRust при установке сам ставит `SvcHostSplitThresholdInKB = 0x4000000` (64 ГБ) — эффект после перезагрузки.
+> Подробности: [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md), [docs/AGENT_STATE.md](docs/AGENT_STATE.md). M0: [docs/measurements/M0/README.md](docs/measurements/M0/README.md). Серия C73–C80 и X-Lite: [docs/measurements/2026-12-24-XLite/README.md](docs/measurements/2026-12-24-XLite/README.md).
 
 ## Что делает Core X (C80)
 
@@ -24,6 +25,9 @@
 | C77 | ~1,9 ГБ (24 %) | 3-проходный kill-loop в `trim.cmd`; StartMenu 99,4 МБ всё равно возвращается; svchost 856 МБ / 53 службы |
 | C79 | ~1,8 ГБ (22 %) | стоковый Explorer без WinRust; svchost 856 МБ / 53 службы — выбор оболочки память не меняет |
 | C80 | ~1,8 ГБ (22 %) | svchost 713 МБ / 49 служб (было 856 МБ / 53); SearchHost 176 МБ и StartMenuExperienceHost 100 МБ возвращаются |
+| C80 (M0, после перезагрузки) | 1339,6 МБ `Used` (1260,1 без коллектора) | 25 svchost / 454,8 МБ; 64 процесса; kernelPaged 170,9 / nonpaged 75,2 МБ; `SearchHost` отсутствует; активны `TiWorker` 70,5 и `Registry` 98,9 МБ |
+| C79 (M0, после перезагрузки) | 1322,8 МБ `Used` (1243,3 без коллектора) | 48 svchost / 671,3 МБ; 83 процесса; `SearchHost` 175,0 и `explorer` 149,1 МБ; kernelPaged 104,2 / nonpaged 55,9 МБ |
+| X-Lite (M0) | 997,3 МБ `Used` (919,4 без коллектора) | 24 svchost / 485,8 МБ; 54 процесса; BIOS; kernelPaged 82,9 / nonpaged 58,2 МБ |
 | X-Lite Micro 11 24H2 V2 SE | 0,8 ГБ (10 %) | 45 процессов; стоковый Explorer; база 26100.1 + NTLite, нет WinRust/Store/UWP/Defender/WU/Search/Component Store |
 
 Подробности и скриншоты — в [docs/measurements/2026-12-24-XLite/README.md](docs/measurements/2026-12-24-XLite/README.md). Цель M0 — разложить разницу ~1 ГБ по userland, svchost, per-user службам и kernel pool до проектирования каталога `components.json`.
@@ -111,8 +115,8 @@
 
 ## Дорожная карта (этапы 0–F)
 
-- **0. Фиксация** — удалён `CON`, закоммичены C73–C80 и замеры X-Lite, README/IMPLEMENTATION/KNOWN_ISSUES обновлены до C80, создан `docs/AGENT_STATE.md`, тег `vC80`.
-- **1. M0** — скрипт замера (`GetPerformanceInfo`, процессы + `svchost -> services`, драйверы/kernel pool, VBS/HVCI, `SvcHostSplitThresholdInKB`, `MemoryCompression`), JSON-срезы C80, C79 и X-Lite, diff «где потерян 1 ГБ».
+- **0. Фиксация** — выполнено 25.12.2026: удалён `CON`, закоммичены C73–C80 и замеры X-Lite, README/IMPLEMENTATION/KNOWN_ISSUES обновлены до C80, создан `docs/AGENT_STATE.md`, тег `vC80`.
+- **1. M0** — выполнено 25.12.2026: `scripts/measure-memory.ps1` (ASCII, PS 5.1), JSON-срезы C80, C79, X-Lite, diff и отчёт в [docs/measurements/M0/README.md](docs/measurements/M0/README.md); диски VM сохранены в `run/m0-vms/`.
 - **2. A** — `components.json`, `vault.wim`, `corex-offline.exe`, `CoreXEngine.ps1`, разделённые baseline, транзакции/Undo/Verify/Drift, закрытие дефектов #1–5, #8, #11.
 - **3. B** — установщик читает `components.json`, 4 профиля + «Не убирать», пользователь/пароль без хардкода, реальные `PhysicalDriveN`, подтверждение `diskpart clean`, `selection.json`.
 - **4. C** — нативное чтение статусов в `CoreXComponents.exe`, поиск по `tags`, очередь с одной перезагрузкой, Undo Last / Verify Drift / Factory Reset.

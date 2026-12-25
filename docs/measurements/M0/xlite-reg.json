@@ -1,0 +1,395 @@
+{
+    "schema":  "corex/m0-reg-probe.v1",
+    "name":  "xlite-reg",
+    "computerName":  "DESKTOP-4UA3PQR",
+    "collectedAtUtc":  "2026-12-25T00:25:48.2017829Z",
+    "osVersion":  {
+                      "BuildLabEx":  "26100.1.amd64fre.ge_release.240331-1435",
+                      "CurrentBuild":  "26100",
+                      "DisplayVersion":  "24H2",
+                      "EditionID":  "Professional",
+                      "InstallationType":  "Client",
+                      "ProductName":  "Windows 10 Pro",
+                      "UBR":  2
+                  },
+    "memoryManagement":  {
+                             "ClearPageFileAtShutdown":  0,
+                             "DisablePagingExecutive":  1,
+                             "HotPatchTableSize":  4096,
+                             "LargeSystemCache":  0,
+                             "NonPagedPoolQuota":  0,
+                             "NonPagedPoolSize":  0,
+                             "PagedPoolQuota":  0,
+                             "PagedPoolSize":  0,
+                             "PagingFiles":  [
+                                                 "c:\\pagefile.sys 16 4096"
+                                             ],
+                             "SecondLevelDataCache":  0,
+                             "SessionPoolSize":  4,
+                             "SessionViewSize":  48,
+                             "SystemPages":  0,
+                             "SwapfileControl":  0,
+                             "AutoReboot":  0,
+                             "CrashDumpEnabled":  0,
+                             "Overwrite":  0,
+                             "LogEvent":  0,
+                             "MinidumpsCount":  32,
+                             "FeatureSettings":  0,
+                             "FeatureSettingsOverrideMask":  3,
+                             "FeatureSettingsOverride":  3,
+                             "PhysicalAddressExtension":  1,
+                             "ExistingPageFiles":  [
+                                                       "\\??\\C:\\pagefile.sys"
+                                                   ]
+                         },
+    "controlSplitValues":  {
+                               "SvcHostSplitThresholdInKB":  134217728
+                           },
+    "deviceGuard":  {
+                        "CachedDrtmAuthIndex":  0,
+                        "RequireMicrosoftSignedBootChain":  1
+                    },
+    "pagefiles":  [
+                      {
+                          "name":  "C:\\pagefile.sys",
+                          "allocatedMB":  16,
+                          "currentUsageMB":  0,
+                          "peakUsageMB":  0
+                      }
+                  ],
+    "svchostGroups":  {
+                          "DcomLaunch":  [
+                                             "Power",
+                                             "LSM",
+                                             "BrokerInfrastructure",
+                                             "PlugPlay",
+                                             "DcomLaunch",
+                                             "SystemEventsBroker",
+                                             "DeviceInstall"
+                                         ],
+                          "defragsvc":  [
+                                            "defragsvc"
+                                        ],
+                          "InvSvcGroup":  [
+                                              "InventorySvc"
+                                          ],
+                          "RPCSS":  [
+                                        "RpcEptMapper",
+                                        "RpcSs"
+                                    ],
+                          "sdrsvc":  [
+                                         "sdrsvc"
+                                     ],
+                          "WepHostSvcGroup":  [
+                                                  "WepHostSvc"
+                                              ],
+                          "Camera":  [
+                                         "FrameServer"
+                                     ],
+                          "LocalService":  [
+                                               "nsi",
+                                               "WdiServiceHost",
+                                               "w32time",
+                                               "EventSystem",
+                                               "RemoteRegistry",
+                                               "SstpSvc",
+                                               "lltdsvc",
+                                               "FontCache",
+                                               "fdphost",
+                                               "NPSMSvc",
+                                               "CaptureService",
+                                               "bthserv",
+                                               "bthavctpsvc",
+                                               "tzautoupdate",
+                                               "SEMgrSvc",
+                                               "WinHttpAutoProxySvc",
+                                               "PhoneSvc",
+                                               "LicenseManager",
+                                               "WebClient",
+                                               "DispBrokerDesktopSvc",
+                                               "apxsvc",
+                                               "CDPSvc",
+                                               "WpcMonSvc",
+                                               "workfolderssvc"
+                                           ],
+                          "LocalServiceNoNetworkFirewall":  [
+                                                                "BFE",
+                                                                "mpssvc"
+                                                            ],
+                          "NetworkServiceAndNoImpersonation":  [
+                                                                   "KtmRm"
+                                                               ],
+                          "diagnostics":  [
+                                              "DiagSvc"
+                                          ],
+                          "AarSvcGroup":  [
+                                              "AarSvc"
+                                          ],
+                          "PrintWorkflow":  [
+                                                "PrintWorkflowUserSvc"
+                                            ],
+                          "smphost":  [
+                                          "smphost"
+                                      ],
+                          "WebThreatDefense":  [
+                                                   "webthreatdefsvc"
+                                               ],
+                          "UserProfileService":  [
+                                                     "gpsvc",
+                                                     "ProfSvc"
+                                                 ],
+                          "imgsvc":  [
+                                         "StiSvc"
+                                     ],
+                          "LocalSystemNetworkRestricted":  [
+                                                               "HvHost",
+                                                               "WdiSystemHost",
+                                                               "WiaRpc",
+                                                               "trkwks",
+                                                               "AudioEndpointBuilder",
+                                                               "hidserv",
+                                                               "dot3svc",
+                                                               "UmRdpService",
+                                                               "SensorService",
+                                                               "EmbeddedMode",
+                                                               "sysmain",
+                                                               "DisplayEnhancementService",
+                                                               "svsvc",
+                                                               "PrintDeviceConfigurationService",
+                                                               "StorSvc",
+                                                               "DeviceAssociationService",
+                                                               "vmicvss",
+                                                               "ScDeviceEnum",
+                                                               "vmickvpexchange",
+                                                               "vmicshutdown",
+                                                               "vmicguestinterface",
+                                                               "vmicvmsession",
+                                                               "Netman",
+                                                               "TextInputManagementService",
+                                                               "fhsvc",
+                                                               "PcaSvc",
+                                                               "NgcSvc",
+                                                               "IPxlatCfgSvc",
+                                                               "DevQueryBroker",
+                                                               "wlansvc",
+                                                               "PrintScanBrokerService",
+                                                               "webthreatdefusersvc",
+                                                               "WwanSvc",
+                                                               "NcbService",
+                                                               "DsSvc",
+                                                               "CscService",
+                                                               "WPDBusEnum"
+                                                           ],
+                          "BcastDVRUserService":  [
+                                                      "BcastDVRUserService"
+                                                  ],
+                          "NetworkService":  [
+                                                 "CryptSvc",
+                                                 "lanmanworkstation",
+                                                 "WinRM",
+                                                 "WECSVC",
+                                                 "DNSCache",
+                                                 "dosvc",
+                                                 "DHCP",
+                                                 "TermService",
+                                                 "MapsBroker",
+                                                 "Tapisrv"
+                                             ],
+                          "CameraMonitor":  [
+                                                "FrameServerMonitor"
+                                            ],
+                          "AppReadiness":  [
+                                               "AppReadiness"
+                                           ],
+                          "WbioSvcGroup":  [
+                                               "WbioSrvc"
+                                           ],
+                          "netprofm":  [
+                                           "netprofm",
+                                           "nlasvc"
+                                       ],
+                          "P9RdrService":  [
+                                               "P9RdrService"
+                                           ],
+                          "WerSvcGroup":  [
+                                              "wersvc"
+                                          ],
+                          "GraphicsPerfSvcGroup":  [
+                                                       "GraphicsPerfSvc"
+                                                   ],
+                          "swprv":  [
+                                        "swprv"
+                                    ],
+                          "appmodel":  [
+                                           "EntAppSvc",
+                                           "StateRepository",
+                                           "WalletService"
+                                       ],
+                          "osprivacy":  [
+                                            "camsvc"
+                                        ],
+                          "rdxgroup":  [
+                                           "RetailDemo"
+                                       ],
+                          "LocalServiceAndNoImpersonation":  [
+                                                                 "SSDPSRV",
+                                                                 "upnphost",
+                                                                 "SCardSvr",
+                                                                 "BthHFSrv",
+                                                                 "QWAVE",
+                                                                 "fdrespub",
+                                                                 "wcncsvc",
+                                                                 "SensrSvc"
+                                                             ],
+                          "wsappx":  [
+                                         "clipsvc",
+                                         "AppXSvc"
+                                     ],
+                          "McpManagementServiceGroup":  [
+                                                            "McpManagementService"
+                                                        ],
+                          "ClipboardSvcGroup":  [
+                                                    "cbdhsvc"
+                                                ],
+                          "PenService":  [
+                                             "PenService"
+                                         ],
+                          "BthAppGroup":  [
+                                              "BluetoothUserService"
+                                          ],
+                          "LocalServiceNoNetwork":  [
+                                                        "DPS",
+                                                        "PLA",
+                                                        "CoreMessagingRegistrar",
+                                                        "NcdAutoSetup"
+                                                    ],
+                          "smbsvcs":  [
+                                          "lanmanserver",
+                                          "browser"
+                                      ],
+                          "NetworkServiceNetworkRestricted":  [
+                                                                  "PolicyAgent"
+                                                              ],
+                          "UdkSvcGroup":  [
+                                              "UdkUserSvc"
+                                          ],
+                          "DevicesFlow":  [
+                                              "DeviceAssociationBrokerSvc",
+                                              "DevicesFlowUserSvc",
+                                              "ConsentUxUserSvc",
+                                              "DevicePickerUserSvc"
+                                          ],
+                          "termsvcs":  [
+                                           "TermService"
+                                       ],
+                          "CloudIdServiceGroup":  [
+                                                      "cloudidsvc"
+                                                  ],
+                          "AssignedAccessManagerSvc":  [
+                                                           "AssignedAccessManagerSvc"
+                                                       ],
+                          "DialogBlockingService":  [
+                                                        "DialogBlockingService"
+                                                    ],
+                          "netsvcs":  [
+                                          "lanmanserver",
+                                          "IKEEXT",
+                                          "iphlpsvc",
+                                          "seclogon",
+                                          "msiscsi",
+                                          "EapHost",
+                                          "schedule",
+                                          "winmgmt",
+                                          "SessionEnv",
+                                          "wercplsupport",
+                                          "NaturalAuthentication",
+                                          "wlidsvc",
+                                          "UserManager",
+                                          "XblAuthManager",
+                                          "DmEnrollmentSvc",
+                                          "XblGameSave",
+                                          "CertPropSvc",
+                                          "SCPolicySvc",
+                                          "Themes",
+                                          "shpamsvc",
+                                          "WManSvc",
+                                          "TokenBroker",
+                                          "lfsvc",
+                                          "FastUserSwitchingCompatibility",
+                                          "Ias",
+                                          "Irmon",
+                                          "Nla",
+                                          "Ntmssvc",
+                                          "NWCWorkstation",
+                                          "Nwsapagent",
+                                          "Rasauto",
+                                          "Rasman",
+                                          "Remoteaccess",
+                                          "SENS",
+                                          "Sharedaccess",
+                                          "SRService",
+                                          "Tapisrv",
+                                          "Wmi",
+                                          "WmdmPmSp",
+                                          "wuauserv",
+                                          "BITS",
+                                          "ShellHWDetection",
+                                          "LogonHours",
+                                          "PCAudit",
+                                          "helpsvc",
+                                          "uploadmgr",
+                                          "dmwappushservice",
+                                          "wisvc",
+                                          "WpnService",
+                                          "NetSetupSvc",
+                                          "XboxNetApiSvc",
+                                          "UsoSvc",
+                                          "LxpSvc",
+                                          "browser",
+                                          "InstallService",
+                                          "DsmSvc",
+                                          "XboxGipSvc",
+                                          "DcSvc",
+                                          "NcaSvc",
+                                          "AppInfo",
+                                          "PushToInstall",
+                                          "AppMgmt",
+                                          "MsKeyboardFilter",
+                                          "BDESVC"
+                                      ],
+                          "LocalServiceNetworkRestricted":  [
+                                                                "TimeBrokerSvc",
+                                                                "WarpJITSvc",
+                                                                "eventlog",
+                                                                "AudioSrv",
+                                                                "WinHttpAutoProxySvc",
+                                                                "wcmsvc",
+                                                                "LmHosts",
+                                                                "AppIDSvc",
+                                                                "WFDSConMgrSvc",
+                                                                "vmictimesync",
+                                                                "btagservice",
+                                                                "SmsRouter",
+                                                                "NgcCtnrSvc",
+                                                                "icssvc",
+                                                                "RmSvc",
+                                                                "wlpasvc",
+                                                                "DusmSvc",
+                                                                "DHCP"
+                                                            ],
+                          "UnistackSvcGroup":  [
+                                                   "UnistoreSvc",
+                                                   "CloudBackupRestoreSvc",
+                                                   "UserDataSvc",
+                                                   "MessagingService",
+                                                   "WpnUserService",
+                                                   "CDPUserSvc"
+                                               ],
+                          "wusvcs":  [
+
+                                     ],
+                          "GPSvcGroup":  [
+                                             "GPSvc"
+                                         ]
+                      }
+}

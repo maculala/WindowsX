@@ -1,68 +1,62 @@
 # Core X — AGENT_STATE
 
-Обновлено: 2026-12-25 (Europe/Minsk). Зафиксированное состояние: **C80**, тег `vC80` (хеш — `git rev-parse vC80`). Рабочее дерево после коммита чистое.
+Обновлено: 2026-12-25 (Europe/Minsk). Состояние: **C80 + M0 (атрибуция памяти)**; теги `vC80` и `vM0` (см. `git tag`). Рабочее дерево после коммита чистое.
 
 ## 1. Текущие факты
 
-- **ISO:** `build/out/CoreX-11-0_80-c.iso`, 6 036 285 440 байт, SHA-256 `a6991fc719d21112d6a720ef66d953c07c932328fd5149ce3bbc6431598c7895`. Хеш сверен на хосте 25.12.2026 командой `sha256sum build/out/CoreX-11-0_80-c.iso` и совпал с `build/out/CoreX-11-0_80-c.iso.sha256`.
-- **База:** Windows 11 Enterprise LTSC 2024 Evaluation x64, build `26100.1742`.
-- **Оболочка:** WinRust v0.8.8 (по умолчанию включена в установщике). В C80 добавлен 10-й флажок установщика «WinRust shell».
-- **Память (8 ГБ VM, 4 vCPU, WHPX; Task Manager):** C80 **~1,8 ГБ (22 %)**, 49 служб в svchost = **713 МБ**, `SearchHost` 176 МБ и `StartMenuExperienceHost` 100 МБ возвращаются. Ориентир X-Lite Micro 11 24H2 V2 SE на той же VM: **0,8 ГБ, 45 процессов**.
-- **Компоненты:** `CoreXComponents.exe` (Rust Win32 UI, 21 строка «Удалить/Вернуть») + `CoreXComponents.ps1`. В C75 добавлены 8 тумблеров, включая Background services (33 службы).
-- **Payload:** `run/shellpayload-c56` (877 МБ). Закреплённые SHA-256: WinRust.exe `45120ae4…7194c`, BraveSetup.exe `69c5595f…15085`, CoreXComponents.exe `cf6c80e2…e178`, OneDriveSetup.exe `4e52168f…e8212`, GameInputRedist.msi `6bccbc74…f20a`.
-- **MAS_AIO.cmd:** удалён антивирусом хоста из `run/shellpayload-c56` 25.12.2026 в 01:44:45 (Defender, ThreatID 2147916991, ресурс `MAS_AIO.cmd`). В ISO C80 файл присутствует; для пересборки требуется повторная загрузка и SHA-256 pin. Хеш в рабочей копии не снимался.
+- **ISO:** `build/out/CoreX-11-0_80-c.iso`, 6 036 285 440 байт, SHA-256 `a6991fc719d21112d6a720ef66d953c07c932328fd5149ce3bbc6431598c7895` (сверен 25.12.2026).
+- **База:** Windows 11 Enterprise LTSC 2024 Evaluation x64, 26100.1742 (UBR 1742). X-Lite: 26100.2 (UBR 2), 24H2, Professional.
+- **M0 (главное):**
+  - C80 первый бут после `postsetup`: **1701,69 МБ** `Used` (GetPerformanceInfo), 44 `svchost` / 595,58 МБ; после перезагрузки: **1339,59 МБ**, 25 `svchost` / 454,80 МБ.
+  - C79 (тот же ISO, галочка WinRust снята) первый бут: **1825,96 МБ**, 49 `svchost` / 766,30 МБ; после перезагрузки: **1322,75 МБ**, 48 `svchost` / 671,33 МБ.
+  - X-Lite (BIOS): **997,25 МБ**, 24 `svchost` / 485,77 МБ.
+  - После ребута разница C80 vs X-Lite: **+342,3 МБ** `Used` (+340,8 без self-коллектора): ядро +105,1, `svchost` −31,0, остальное ≈ +268 МБ (WinRust-стек 133,1, `StartMenuExperienceHost` 98,9 vs 9,3, `Registry` 98,9 vs 13,8, `TiWorker` 70,5 vs 0 и т.д.).
+  - **Первый бут завышен остаточным kernel pool после `postsetup`:** C80 `KernelPaged` 409,84 → 170,91; C79 396,36 → 104,21; `KernelNonpaged` 179,66 → 75,24 и 176,02 → 55,92. Замеры для отчётов и решений снимать после перезагрузки (или холодным стартом).
+  - **WinRust при установке ставит `SvcHostSplitThresholdInKB = 0x4000000` (64 ГБ)** в `HKLM\SYSTEM\CurrentControlSet\Control` (`run/WinRust/src/install/explorer.rs`, `apply_service_trim`, свой бэкап в `RX_STATE`); эффект после ребута: 48 → 25 `svchost`, −216,5 МБ WS `svchost`. C79 — дефолт `0x380000`; X-Lite — `0x8000000`.
+  - **VBS/HVCI в C80/C79 уже выключены** (`VirtualizationBasedSecurityStatus = 0`, `hypervisorlaunchtype` отсутствует), **`MemoryCompression = False` и `PageCombining = False` у всех трёх** — пункты M1 по VBS/HVCI/`Disable-MMAgent` экономии не дадут (сжатие памяти уже выключено).
+  - **X-Lite не грузится под OVMF UEFI** (таймаут DVD, PXE); замерен в BIOS, C80/C79 — UEFI. Зафиксировано в `xlite.json` (`note`) и отчёте.
+  - **`poolmon.exe` отсутствует** во всех трёх; per-tag pool не собирался. Топ драйверов по paged pool одинаков (DXGKrnl 2,70; Ntfs 2,18; …) — разница ядра не от драйверов.
+  - **Per-user службы** нормализованы (`baseName` без `_<hex>`): C80/C79 — 24 экземпляра (`_4e87f`), X-Lite — 22 (`_213b8`).
+- **Скриншоты/отчёт M0:** `docs/measurements/M0/README.md`, `environment.json`, `summary.md`, JSON (`c80.json`, `c79.json`, `c79-firstboot.json`, `xlite.json`, `xlite-reg.json`, `xlite-svchost-probe.json`), логи `postsetup`, 4 PNG.
+- **qcow2 сохранены:** `run/m0-vms/c80/disk.qcow2` (13 015 515 136 Б), `run/m0-vms/c79/disk.qcow2` (14 589 100 032 Б), `run/m0-vms/xlite/disk.qcow2` (8 325 562 368 Б). Свободно на D: ~29 ГБ.
+- **MAS_AIO.cmd** всё ещё отсутствует в `run/shellpayload-c56` (карантин Defender хоста 25.12 в 01:44); в ISO C80 есть; для пересборки нужно скачать заново и закрепить SHA-256.
 
-## 2. Сделано на Этапе 0 (Фиксация, 25.12.2026)
+## 2. Сделано на Этапе 1 (M0, 25.12.2026)
 
-1. Удалён файл `CON` (`\\?\D:\windowsx\CON`) — через `[IO.File]::Delete` из PowerShell; после удаления `Test-Path` = False, `git status` его не показывает.
-2. Закоммичены изменения C73–C80 в 7 файлах и замеры `docs/measurements/2026-12-24-XLite/` (README + 9 PNG).
-3. Обновлены до C80: `README.md`, `docs/IMPLEMENTATION.md`, `KNOWN_ISSUES.md` (добавлен раздел «2026-12-25 · C73–C80 и открытые дефекты»).
-4. Создан этот файл — `docs/AGENT_STATE.md`.
-5. Поставлен аннотированный тег `vC80` на коммит фиксации.
-6. Проверки:
-   - `sha256sum build/out/CoreX-11-0_80-c.iso` → совпал.
-   - `run/pwsh/pwsh.exe -NoProfile -ExecutionPolicy Bypass -File tests/run.ps1`:
-     - `PASS: PowerShell syntax`;
-     - `Modules: 26`, `Manifest validation: OK`, `PASS: modules, package integrity and rollback`;
-     - Rust: `14 + 4 + 13 + 6 = 37` тестов passed, 0 failed;
-     - `Local tests passed. Checking optional DISM prerequisites separately.` — затем `installer/Build-NT.ps1 -Preflight` упал на `New-Item: image_builder/build.ps1:117 Access to the path 'D:\windowsx\build\logs' is denied` (известное ограничение ACL каталога `build\`, дефект #8 в старом списке). Итоговый exit code `tests/run.ps1` — 1 из-за этого необязательного шага; Rust/Pester-часть зелёная.
+1. `scripts/measure-memory.ps1` (ASCII, PS 5.1, 27 434 байт, SHA-256 `590a49f4…c546`): `GetPerformanceInfo` (P/Invoke psapi, сэмпл до CIM/WMI), все процессы (`PID`, имя, WS, private, session, `isCollector`), маппинг `svchost PID -> службы`, нормализованные имена служб (`baseName`) и `svchostSplitDisable`, `Win32_SystemDriver` + `driverquery /v` (топ paged pool), `poolmon` (наличие/причина), `Win32_DeviceGuard` + `bcdedit` + реестр DeviceGuard, `SvcHostSplitThresholdInKB` из `HKLM\SYSTEM\CurrentControlSet\Control` и `Get-MMAgent`, `osRelease` (UBR/BuildLabEx), pagefile, `GetFirmwareType`/`$env:firmware_type`/Secure Boot, самоповышение прав (UAC) и `-NoElevate`, POST JSON на хост.
+2. `scripts/m0-report-server.py` — раздача `scripts/*.ps1` и приём JSON в `run/m0-reports/`.
+3. `scripts/m0-diff.py` — сводные таблицы (система, userland/kernel, топ процессов, дельты, группы svchost, per-user, запущенные службы, драйверы) → `docs/measurements/M0/summary.md`.
+4. `scripts/m0-probe-svchost.ps1`, `scripts/m0-probe-reg.ps1` — зонды механизма `svchost` и реестра (применены на X-Lite).
+5. Свежие VM (QEMU 11.2, WHPX, q35, 4 vCPU, 8 ГБ, `-cpu host`, UEFI для C80/C79, BIOS для X-Lite): установка C80 (по умолчанию), C79 (тот же ISO, WinRust снят), X-Lite (Enter на выборе ОС/диска). Замеры: C80 02:34 (1-й бут) и 03:42 (после ребута); C79 03:02 (1-й бут, `c79-firstboot.json`) и 03:58 (после ребута); X-Lite 03:27.
+6. Отчёт `docs/measurements/M0/README.md` + артефакты, обновлены `KNOWN_ISSUES.md`, `README.md`, этот файл. Локальный коммит и тег `vM0`.
 
-## 3. Изменённые файлы (C73–C80 + Этап 0)
+Проверки: синтаксис PS 5.1/PS 7 для `scripts/measure-memory.ps1` и зондов — OK; ASCII — 0 не-ASCII строк; смоук-тест коллектора на хосте (`-NoPost -NoElevate`) — JSON валиден PS 5.1, `SvcHostSplitThresholdInKB` прочитан из `Control` (3 670 016, `0x380000` на хосте); `scripts/m0-diff.py` отработал на трёх JSON. Rust-код не менялся; предыдущий полный `tests/run.ps1` (C80) — Rust 37/37, необязательный `Build-NT.ps1 -Preflight` падает на ACL `build\logs`.
 
-Код C73–C80 (закоммичен на Этапе 0):
-- `installer/pe/main.cpp` — 10-й флажок «WinRust shell» (по умолчанию включён), запись `keep_winrust`.
-- `installer/vm/postsetup.cmd` — чтение `keep_winrust`; пропуск WU-блока при `keep_wu=1`; пропуск Edge-purge и удаления ярлыков Edge при `keep_edge=1`; отключение 18 фоновых служб + Xbox/Store/per-user по флагам; `ServicesTrim=1`; ветка `keep_winrust=0` (ярлыки Core X Components).
-- `installer/vm/activate.cmd` — не глушит `wuauserv` при `keep_wu=1`.
-- `installer/vm/trim.cmd` — 3-проходный цикл `taskkill` (C77).
-- `installer/vm/shell/shortcuts.ps1` — ярлык Core X Components на рабочем столе (C75).
-- `settings/CoreXComponents.ps1` — 8 новых тумблеров и функций.
-- `shell/components/src/main.rs` — 21 строка, окно 780×700, шаг 28 px.
+## 3. Изменённые файлы (M0)
 
-Документация Этапа 0:
-- `README.md`, `docs/IMPLEMENTATION.md`, `KNOWN_ISSUES.md`, `docs/AGENT_STATE.md`.
-- `docs/measurements/2026-12-24-XLite/` (README + `c73-06.png`, `c75-04.png`, `c75-06.png`, `c77-05.png`, `c79-05.png`, `c79-07.png`, `c80-04.png`, `xlite-08.png`, `xlite-10.png`).
+- `scripts/measure-memory.ps1`, `scripts/m0-report-server.py`, `scripts/m0-diff.py`, `scripts/m0-probe-svchost.ps1`, `scripts/m0-probe-reg.ps1`.
+- `docs/measurements/M0/` (README.md, environment.json, summary.md, 6 JSON, 2 лога, 4 PNG).
+- `README.md`, `KNOWN_ISSUES.md`, `docs/AGENT_STATE.md`.
 
 ## 4. Риски и открытые вопросы
 
-- **qcow2-диски прошлых VM не сохранились:** в `run/CoreX-11-0_79-c`, `run/CoreX-11-0_80-c`, `run/xlite/vm` только скриншоты и логи. Для M0 нужны свежие установки C80, C79 и X-Lite.
-- **MAS_AIO.cmd** отсутствует в локальном payload (карантин Defender хоста). ISO C80 не затронут. Без файла пересборка ISO невозможна; нужно скачать заново и закрепить SHA-256.
-- **Воспроизводимой сборки C80 нет:** `image_builder/build.ps1` и `image_builder/vm.ps1` устарели (C56), `scripts/vm-launch.ps1` по умолчанию TCG/6144 МБ/C55. Скрипт `Build-CoreX.ps1` — Этап F.
-- **Доки старше C80:** `ARCHITECTURE.md`, `BUILD.md`, `PERFORMANCE.md`, `DEVELOPMENT_LOG.md`, `ROADMAP.md`, `verification/README.md`, `docs/CORE_X_HANDOFF_C55.md`, `docs/CORE_X_FINISH_PLAN.md` — исторические, не обновлялись.
-- **Открытые дефекты 1–11** (полный список — в `KNOWN_ISSUES.md`, раздел «2026-12-25»); закрываются на Этапах A–B. Дополнительно: `Disable-Feature -Remove` в `CoreXComponents.ps1` для Hyper-V/WSL2/Speech; `Restore-BackgroundServices` не запускает службы; `Remove-Edge` удаляет каталоги без бэкапа; `Remove-Defender` через `sc config` не проходит PPL.
-- **`.ps1` без BOM** с кириллицей (`settings/CoreXComponents.ps1`, `system/services/Strip.ps1`, `deployment/Stage.ps1`) — дефект #11.
-- **Проверка тестов:** `tests/run.ps1` завершается с кодом 1 на необязательном `build.ps1 -Preflight` из-за ACL `build\logs`; это не ошибка Rust/Pester-части.
-- **WHPX:** в логах QEMU повторяются `WHPX: Failed to set register 00002095, hr=c0350005`, прогоны при этом завершались (не фатально, но фиксировать в M0).
+- **WinRust — второй владелец настроек:** при установке меняет `SvcHostSplitThresholdInKB`, `DoSvc`, `InventorySvc` и хранит бэкапы в собственном state-ключе (`RX_STATE`). На этапе A решить, как `CoreXEngine`/`baseline-offline.json` с этим уживаются (кто владеет порогом и службами; не перезаписывать бэкап WinRust; либо отключить его сервисный трим в пользу движка).
+- **Методика замеров:** первый бут после `postsetup` завышен (~300 МБ paged pool); для M1/M2/E мерить после перезагрузки/холодным стартом; 3 холодных старта на 8 и 4 ГБ — этап E.
+- **C80 после ребута снят при работающем `TiWorker` (70,5 МБ) и `Registry` 98,9 МБ** — возможное завышение; перепроверить в E.
+- **X-Lite — BIOS, C80/C79 — UEFI**; UEFI-загрузка X-Lite под OVMF не удалась.
+- **`MAS_AIO.cmd`** отсутствует в payload (карантин Defender хоста); вернуть перед сборкой ISO.
+- **Дефекты 1–11** из `KNOWN_ISSUES.md` (раздел C73–C80) открыты; закрываются на Этапах A–B.
+- **Доки старше C80:** `ARCHITECTURE.md`, `BUILD.md`, `PERFORMANCE.md`, `DEVELOPMENT_LOG.md`, `ROADMAP.md`, `verification/README.md`, `docs/CORE_X_HANDOFF_C55.md`, `docs/CORE_X_FINISH_PLAN.md`.
+- **Скрипты M0 на хосте:** `scripts/measure-memory.ps1` без BOM (ASCII) — ок для PS 5.1; `docs/measurements/M0/README.md` и JSON — UTF-8, читаются инструментами, не PS 5.1 напрямую.
 
-## 5. Следующий этап — M0 (Атрибуция RAM). План
+## 5. Следующий этап — A (движок, Vault, `corex-offline.exe`). План
 
-Цель: до проектирования каталога `components.json` точно разложить разницу между ~1,8 ГБ (C80) и ~0,8 ГБ (X-Lite) по userland, svchost, per-user службам и kernel pool.
+Цель (DoD): `components.json` (4 тира, `requires`, `tags`, шаблоны per-user), `vault.wim`, `corex-offline.exe` с unit-тестами и `baseline-offline.json` (Defender — `Start=4` + политики, **без удаления бинарей**), `CoreXEngine.ps1` (`baseline-online.json`, атомарный `state.json`/`history.json`, `-ApplyPlan`, `-UndoLast`, `-RestoreAll`, `-VerifyAll`, `-VerifyDrift`, TrustedInstaller), тонкие `provision`/`postsetup`; закрыть дефекты #1–5, #8, #11; Pester-тесты. В QEMU: `remove all -> Restore All -> VerifyAll` = diff 0 по обоим baseline, `-UndoLast`, сбой без `vault.wim` не портит `state.json`.
 
-1. **Скрипт замера** `scripts/measure-memory.ps1` (совместим с PS 5.1, ASCII или UTF-8 BOM, без внешних зависимостей; вывод — JSON в `C:\Windows\CoreX\measure\*.json` и POST на хост-коллектор):
-   - `GetPerformanceInfo` через P/Invoke: `PhysicalTotal`, `PhysicalAvailable`, `Used = Total - Available`, `CommitTotal`, `KernelPaged`, `KernelNonpaged`, `SystemCache`;
-   - процессы: `PID`, имя, `WorkingSet`, `PrivateBytes` (`Win32_Process` / `Get-Process`), плюс маппинг `svchost PID -> список служб` (`Win32_Service.ProcessId`);
-   - драйверы и kernel pool: `Win32_SystemDriver`, счётчики `\Memory\Pool Paged Bytes`, `Pool Nonpaged Bytes`, `Cache Bytes`; срез загруженных модулей (`driverquery`/`EnumDeviceDrivers`, если доступно);
-   - `VBS/HVCI`: `Win32_DeviceGuard` (`VirtualizationBasedSecurityStatus`, `SecurityServicesRunning`), `bcdedit /enum {current}` (`hypervisorlaunchtype`);
-   - `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\SvcHostSplitThresholdInKB`; `Get-MMAgent` (`MemoryCompression`); версия ОС/build.
-2. **Стенд:** QEMU 8 ГБ RAM / 4 vCPU / WHPX (и отдельно проверить, что WHPX-прогон стабилен; при падении — зафиксировать команду и точный вывод, не подменять цифры). Свежая установка C80, C79 и X-Lite (`run/xlite/Micro11-24H2-V2SE.iso`, 30 ГБ qcow2, BIOS). Вход, 10 минут простоя без открытых окон, затем снятие JSON.
-3. **Анализ и отчёт:** `docs/measurements/M0/` — JSON-срезы `c80.json`, `c79.json`, `xlite.json`, сводная таблица и diff «где потерян 1 ГБ» (userland-процессы, svchost по группам служб, per-user процессы, kernel paged/nonpaged/cache, вклад VBS/HVCI, эффект `SvcHostSplitThresholdInKB` и `MemoryCompression`).
-4. **Критерий готовности:** JSON-отчёты и сводный diff-отчёт в `docs/measurements/M0/`; понятен список главных потребителей RAM; обновлены `docs/AGENT_STATE.md` и при необходимости `KNOWN_ISSUES.md`; локальный коммит.
+Шаги:
+1. Спроектировать `catalog/components.json` по данным M0: модули `svchost`-порог (Tier 1, baseline-ключ `Control\SvcHostSplitThresholdInKB`), оболочка/Shell (3 режима), StartMenu/SearchHost, WinRust-стек, службы по батчам, Defender (без удаления бинарей), WU, Edge, Store/Xbox/Apps (vault), BitLocker/фичи, per-user шаблоны (`WpnUserService`, `CDPUserSvc`, `cbdhsvc`, `OneSyncSvc`, `UdkUserSvc` и т.д. без суффикса). Поля: `id`, `name`, `description`, `category`, `tier`, `phase`, `reversible`, `requires`, `conflicts`, `tags`, `ramCostMb` (из M0, честно помечать одиночные снимки), `rebootRequired`, `restoreSource`, `detect/remove/restore/verify`.
+2. `shell/offline` (Rust CLI `corex-offline.exe`, без PS/.NET в WinPE): `reg load SYSTEM/SOFTWARE`, снятие `baseline-offline.json` (включая `SvcHostSplitThresholdInKB`, `Winlogon\Shell`, старты служб/шаблонов), применение Фазы 0 по `selection.json` + `components.json`, `reg unload`; unit-тесты на фикстурах (hive-файлы/JSON).
+3. `vault.wim` (LZX) из payload (store, OneDriveSetup, WinRust, GameInputRedist, Brave, MAS и т.д.) с манифестом SHA-256; `wimlib-imagex extract` для восстановления.
+4. `CoreXEngine.ps1`: split baseline (offline/online), атомарная запись `.tmp -> replace`, `-ApplyPlan` с графом `requires` и одной перезагрузкой, откат транзакции при сбое, `-UndoLast`, `-RestoreAll`, `-VerifyAll`, `-VerifyDrift`, запуск Tier 4 под TrustedInstaller; тонкие `provision.cmd`/`postsetup.cmd` вызывают движок; `components.cmd`/`selection.json` — единый формат.
+5. Учесть M0: `keep_defender`, `keep_wu`, `keep_features`, `keep_winrust` должны читаться уже в specialize/офлайн-фазе; `ResetBase`/`/Remove` не в дефолтных профилях; `trim.cmd`/IFEO убрать; порог `svchost` — явный модуль, согласованный с WinRust; замер после перезагрузки.
+6. Pester-тесты движка (fake registry/state, vault отсутствует, сбой на середине apply, undo/restore/verify, per-user шаблоны), прогон в QEMU: `remove all -> Restore All -> VerifyAll` diff 0, `-UndoLast`; обновить `KNOWN_ISSUES.md`/`AGENT_STATE.md`, коммит.
